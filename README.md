@@ -1,5 +1,7 @@
 # HRFlow Technologies — Drupal 11 + USWDS
 
+[![Drupal site](https://github.com/anisur-rahman/hrflow-drupal11-uswds/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/anisur-rahman/hrflow-drupal11-uswds/actions/workflows/site.yml)
+
 Enterprise IT consulting website for HRFlow Technologies, built as a native **Drupal 11** site with a custom **USWDS 3** theme, **Single Directory Components**, **Paragraphs**, **Layout Builder**, **Views**, **Media**, **Webform** and a cinematic, black-and-white hero video. It runs locally in **DDEV** on Docker and is covered by **Playwright** and **axe-core** tests at desktop, tablet and mobile sizes.
 
 ![Home page](docs/screenshots/home-desktop.png)
@@ -10,7 +12,7 @@ Enterprise IT consulting website for HRFlow Technologies, built as a native **Dr
 | PHP / database | PHP 8.3, MariaDB 10.11 (DDEV) |
 | Front end | Custom `hrflow_uswds` theme: USWDS 3.14 compiled from source, Twig, 14 SDC components, vanilla JS Drupal behaviors |
 | Content | 46 required pages + 9 portfolio projects, 3 solutions, 4 more insights (62 nodes) |
-| Tests | 143 Playwright tests (desktop, tablet, mobile) incl. axe-core WCAG 2.2 AA scans |
+| Tests | 156 Playwright tests (desktop, tablet, mobile) incl. axe-core WCAG 2.2 AA scans, run in GitHub Actions on every push |
 
 ## Quick start
 
@@ -28,7 +30,7 @@ Run the tests:
 ```sh
 cd web/themes/custom/hrflow_uswds
 npx playwright install chromium
-npm test                           # 143 tests
+npm test                           # 156 tests
 npm run screenshots                # refresh docs/screenshots (representative pages, 3 viewports)
 cd ../../../.. && node scripts/capture-pages.mjs   # all pages → docs/SCREENSHOTS.md gallery
 ```

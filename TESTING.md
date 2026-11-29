@@ -48,6 +48,7 @@ npx playwright show-report                 # HTML report of the last run
 - Local DDEV site (`hrflow-drupal11`): **153 passed, 0 failed** (after adding the sticky header). The other combinations are viewport-specific skips. Screenshot run: 25 passed.
 - Clean install in a separate throwaway DDEV project with an empty database (`install.sh --new`): the first run found two bugs that only appear on new installs. Blocks copied from the previous default theme were not being disabled, and Layout Builder sections were duplicated. Both are fixed in `scripts/seed.php`. A second throwaway project installed from scratch with the fixed scripts: **143 passed, 0 failed**.
 - `install.sh --refresh` run on an already provisioned site rewrote no content (idempotent).
+- GitHub Actions (fresh install on Ubuntu): **156 passed, 0 failed**. The first CI run found a timing-dependent hero bug that local runs had missed; see the regression test "a skipped source does not hide the video control".
 
 Other checks:
 

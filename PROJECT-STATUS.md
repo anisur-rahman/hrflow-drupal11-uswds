@@ -14,7 +14,7 @@ Last updated: 2026-11-28 · Project path: `/Volumes/hrflow-drupal/hrflow-drupal1
 | 6. Content model, Paragraphs, Media, Layout Builder, menus | ✅ Complete |
 | 7. All 46 pages | ✅ Complete (62 nodes, about 17,800 words of unique content) |
 | 8. Portfolio, Views, search, contact | ✅ Complete |
-| 9. Testing | ✅ 143/143 automated tests pass on the local and the clean-install sites; manual accessibility testing outstanding |
+| 9. Testing | ✅ 156/156 automated tests pass locally, on a clean install and in GitHub Actions CI; manual accessibility testing outstanding |
 | 10. Documentation and GitHub preparation | ✅ Docs complete; nothing committed beyond the baseline, nothing pushed |
 
 ## Phase 1: Audit
@@ -100,8 +100,9 @@ See CONTENT-MODEL.md.
 
 | Run | Result |
 |---|---|
-| Local site, Playwright (desktop, tablet, mobile) | 143 passed |
-| Clean install (throwaway project `hrflow-fresh-test2`) | 143 passed |
+| Local site, Playwright (desktop, tablet, mobile) | 156 passed (twice, no flakes) |
+| Clean install (throwaway project `hrflow-fresh-test2`) | 143 passed (before the sticky-header tests) |
+| GitHub Actions CI, fresh install on Linux (run 46227567623) | 156 passed |
 | Screenshots | 25 captured in `docs/screenshots/` |
 | `install.sh --refresh` repeat | no content rewritten |
 | `drush config:status` | no differences |
@@ -131,6 +132,8 @@ See CONTENT-MODEL.md.
 
 - 2026-11-28: sticky header on all pages (transparent over the hero, solid and compact after scrolling, admin-toolbar aware, anchor offset). 10 new tests; suite at 153 passing.
 
+- 2026-11-29: published to GitHub (public). First CI run exposed a hero bug: a `<source>` skipped by its media query fires `error`, which hid the pause/play control on desktop and tablet. Fixed with a deterministic regression test; CI green (156 passed). README CI badge added.
+
 ## Open items and blockers
 
 | Item | Owner | Notes |
@@ -140,6 +143,6 @@ See CONTENT-MODEL.md.
 | Manual accessibility testing | QA | Screen readers, zoom, forced colors, voice control (see ACCESSIBILITY.md). |
 | Contact details | Business | No phone number, address or real email is published. `website@hrflow.example` is a placeholder for the site and notification email. |
 | Production mail | DevOps | Configure SMTP only after approval. |
-| Git commit and GitHub repository | Owner approval | Working tree ready; see DEPLOYMENT.md. |
+| Git commit and GitHub repository | Done | https://github.com/anisur-rahman/hrflow-drupal11-uswds (public) |
 | Throwaway test projects | Owner | `hrflow-fresh-test` and `hrflow-fresh-test2` are stopped in `/Volumes/hrflow-drupal/`. Remove them with `ddev delete -O <name>` and delete the folders when no longer needed. |
 | Original exFAT copy | Owner | `/Volumes/SANDISK SSD/drupal/hrflow-drupal11` is unchanged and now outdated. |
