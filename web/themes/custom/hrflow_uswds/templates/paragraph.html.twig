@@ -1,0 +1,44 @@
+{% set kind = paragraph.bundle %}
+{% set home = home_section|default(false) %}
+<section{{ attributes.addClass('content-section', 'section-' ~ kind, home ? 'home-section' : '') }}{% if section_anchor %} id="{{ section_anchor }}"{% endif %}>
+  <div class="{{ home ? 'grid-container' : '' }}">
+    {% if kind == 'cta' %}
+      {% include 'hrflow_uswds:call-to-action' with {title: heading, description: text, action: action} only %}
+    {% elseif kind == 'hero_image' %}
+      {% include 'hrflow_uswds:hero-image' with {title: heading, summary: text, image: image.url|default(''), alt: image.alt|default(''), action: action, nested: true} only %}
+    {% elseif kind == 'hero_video' %}
+      {% include 'hrflow_uswds:hero-video' with {headline: heading, subtitle: text, mp4: videos['video/mp4']|default(''), webm: videos['video/webm']|default(''), poster: image.url|default(''), primary: action, secondary: secondary_action, nested: true} only %}
+    {% else %}
+      {% if heading %}<h2>{{ heading }}</h2>{% endif %}
+      {% if kind == 'process' %}
+        {% include 'hrflow_uswds:process-timeline' with {steps: entries} only %}
+      {% elseif kind == 'technology_grid' %}
+        <ul class="platform-list usa-list usa-list--unstyled">
+          {% for technology in platforms %}
+            {% include 'hrflow_uswds:technology-logo' with technology only %}
+          {% endfor %}
+        </ul>
+      {% elseif kind == 'statistics' %}
+        {{ content.field_section_text }}
+        <dl class="statistic-grid">
+          {% for statistic in statistics %}
+            <div><dt>{{ statistic.label }}</dt><dd>{{ statistic.value }}</dd></div>
+          {% endfor %}
+        </dl>
+      {% elseif kind == 'faq' %}
+        {% include 'hrflow_uswds:faq-accordion' with {entries: entries} only %}
+      {% else %}
+        <div class="{{ kind in ['two_column', 'image_text'] ? 'section-columns' : '' }}">
+          {{ content.field_section_text }}
+          {{ content.field_hrflow_image }}
+          {{ content.field_secondary_text }}
+          {{ content.field_hero_video }}
+        </div>
+      {% endif %}
+      {% if kind == 'image_text' and action.url|default('') %}<a class="usa-button" href="{{ action.url }}">{{ action.label }}</a>{% endif %}
+      {{ content.field_items }}
+      {{ content.listing }}
+    {% endif %}
+    {{ content|without('field_heading','field_section_text','field_hrflow_image','field_secondary_text','field_hero_video','field_items','field_primary_cta','listing') }}
+  </div>
+</section>

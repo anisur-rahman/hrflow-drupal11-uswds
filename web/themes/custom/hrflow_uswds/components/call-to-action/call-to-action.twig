@@ -1,0 +1,5 @@
+<div class="section-action">
+  <h2>{{ title }}</h2>
+  {% if description|default('') %}<p>{{ description }}</p>{% endif %}
+  {% if action.url|default('') %}<a class="usa-button button-light" href="{{ action.url }}">{{ action.label }}</a>{% endif %}
+</div>

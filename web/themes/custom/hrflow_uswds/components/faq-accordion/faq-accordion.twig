@@ -1,0 +1,9 @@
+<div class="usa-accordion hr-faq">
+  {% for entry in entries %}
+    {% set parts = entry|split('|', 2) %}
+    <details>
+      <summary class="usa-accordion__heading">{{ parts[0] }}</summary>
+      {% if parts[1] is defined %}<div class="usa-accordion__content"><p>{{ parts[1] }}</p></div>{% endif %}
+    </details>
+  {% endfor %}
+</div>

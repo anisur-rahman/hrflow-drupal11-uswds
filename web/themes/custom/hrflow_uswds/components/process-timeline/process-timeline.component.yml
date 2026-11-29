@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
+name: Process timeline
+status: stable
+props:
+  type: object
+  required: [steps]
+  properties:
+    steps:
+      title: Steps
+      type: array
+      items: {type: string}

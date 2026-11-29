@@ -1,0 +1,23 @@
+name: Drupal site
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: ddev/github-action-setup-ddev@v1
+        with:
+          autostart: false
+      - run: bash scripts/install.sh --new
+      - run: bash scripts/install.sh --refresh
+      - run: ddev exec php -l scripts/seed.php
+      - run: ddev exec php -l web/themes/custom/hrflow_uswds/hrflow_uswds.theme
+      - run: npx playwright install --with-deps chromium
+        working-directory: web/themes/custom/hrflow_uswds
+      - run: npm test
+        working-directory: web/themes/custom/hrflow_uswds

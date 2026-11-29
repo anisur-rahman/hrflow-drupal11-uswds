@@ -1,0 +1,11 @@
+<header class="usa-header usa-header--extended site-header{{ immersive ? ' site-header--immersive' : '' }}" data-site-header>
+  <div class="grid-container header-row">
+    <div class="usa-navbar">
+      <a class="brand" href="{{ home_url }}">HRFlow<span>TECHNOLOGIES</span></a>
+      <button class="usa-menu-btn mobile-menu" type="button" data-mobile-menu aria-controls="hrflow-primary-navigation" aria-expanded="false">Menu</button>
+    </div>
+    <nav id="hrflow-primary-navigation" class="site-nav" aria-label="Primary navigation">
+      {% block navigation %}{% endblock %}
+    </nav>
+  </div>
+</header>

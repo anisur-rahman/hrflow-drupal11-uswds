@@ -1,0 +1,13 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
+name: Technology logo
+status: stable
+props:
+  type: object
+  required: [name]
+  properties:
+    name:
+      title: Name
+      type: string
+    image:
+      title: Image
+      type: string

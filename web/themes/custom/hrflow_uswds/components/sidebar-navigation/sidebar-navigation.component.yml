@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
+name: Sidebar navigation
+status: stable
+props:
+  type: object
+  required: [items]
+  properties:
+    label:
+      title: Label
+      type: string
+    items:
+      title: Items
+      type: array
+      items: {type: object}

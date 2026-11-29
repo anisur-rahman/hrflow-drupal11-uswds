@@ -1,0 +1,5 @@
+<ul class="footer-links usa-list usa-list--unstyled">
+  {% for item in items %}
+    <li>{{ link(item.title, item.url) }}</li>
+  {% endfor %}
+</ul>

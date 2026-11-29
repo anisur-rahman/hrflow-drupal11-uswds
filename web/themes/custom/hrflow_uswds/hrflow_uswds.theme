@@ -1,0 +1,227 @@
+<?php
+
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Field\FieldItemInterface;
+use Drupal\Core\Field\FieldItemListInterface;
+use Drupal\media\MediaInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Prepares an access-checked media source with cache dependencies.
+ */
+function hrflow_uswds_media_source(?FieldItemInterface $field, array &$build): array {
+  $media = $field?->entity;
+  if (!$media instanceof MediaInterface) {
+    return [];
+  }
+  $access = $media->access('view', NULL, TRUE);
+  CacheableMetadata::createFromRenderArray($build)
+    ->addCacheableDependency($media)
+    ->addCacheableDependency($access)
+    ->applyTo($build);
+  if (!$access->isAllowed()) {
+    return [];
+  }
+  $name = $media->getSource()->getConfiguration()['source_field'];
+  $item = $media->get($name)->first();
+  $file = $item?->entity;
+  if (!$file) {
+    return [];
+  }
+  CacheableMetadata::createFromRenderArray($build)->addCacheableDependency($file)->applyTo($build);
+  return [
+    'url' => \Drupal::service('file_url_generator')->generateString($file->getFileUri()),
+    'mime' => $file->getMimeType(),
+    'alt' => $item->alt ?? '',
+  ];
+}
+
+/**
+ * Returns the display properties of a Drupal link field.
+ */
+function hrflow_uswds_action(FieldItemListInterface $field, array &$build): array {
+  if ($field->isEmpty()) {
+    return ['url' => '', 'label' => ''];
+  }
+  $item = $field->first();
+  $url = $item->getUrl()->toString(TRUE);
+  CacheableMetadata::createFromRenderArray($build)->addCacheableDependency($url)->applyTo($build);
+  return ['url' => $url->getGeneratedUrl(), 'label' => $item->title ?: $url->getGeneratedUrl()];
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function hrflow_uswds_preprocess_page(array &$variables): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (!$node instanceof NodeInterface || \Drupal::routeMatch()->getRouteName() !== 'entity.node.canonical') {
+    return;
+  }
+  $variables['masthead'] = ['#markup' => ''];
+  $meta = CacheableMetadata::createFromObject($node);
+  $meta->applyTo($variables['masthead']);
+  $title = $node->label();
+  $summary = $node->hasField('field_summary') ? (string) ($node->get('field_summary')->value ?? '') : '';
+  if ($variables['is_front'] && $node->hasField('field_hero_headline')) {
+    $theme = base_path() . \Drupal::theme()->getActiveTheme()->getPath();
+    $sources = [];
+    foreach (['field_hero_webm', 'field_hero_video'] as $name) {
+      if ($node->hasField($name) && ($source = hrflow_uswds_media_source($node->get($name)->first(), $variables['masthead']))) {
+        $sources[$source['mime']] = $source['url'];
+      }
+    }
+    $poster = hrflow_uswds_media_source($node->get('field_hrflow_image')->first(), $variables['masthead']);
+    $variables['masthead'] += [
+      '#type' => 'component',
+      '#component' => 'hrflow_uswds:hero-video',
+      '#props' => [
+        'mp4' => $sources['video/mp4'] ?? (!$sources ? "$theme/videos/homepage.mp4" : ''),
+        'webm' => $sources['video/webm'] ?? '',
+        'poster' => $poster['url'] ?? "$theme/images/data-center.jpg",
+        'placeholder' => !$sources,
+        'headline' => $node->get('field_hero_headline')->value ?: $title,
+        'subtitle' => $summary,
+        'primary' => hrflow_uswds_action($node->get('field_primary_cta'), $variables['masthead']),
+        'secondary' => hrflow_uswds_action($node->get('field_secondary_cta'), $variables['masthead']),
+      ],
+    ];
+    $variables['immersive'] = TRUE;
+  }
+  else {
+    $image = $node->hasField('field_hrflow_image') ? hrflow_uswds_media_source($node->get('field_hrflow_image')->first(), $variables['masthead']) : [];
+    $variables['masthead'] += [
+      '#type' => 'component', '#component' => 'hrflow_uswds:hero-image',
+      '#props' => [
+        'title' => $title, 'summary' => $summary, 'image' => $image['url'] ?? '', 'alt' => $image['alt'] ?? '',
+        'action' => $node->hasField('field_primary_cta') ? hrflow_uswds_action($node->get('field_primary_cta'), $variables['masthead']) : ['url' => '', 'label' => ''],
+      ],
+    ];
+  }
+  unset($variables['masthead']['#markup']);
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function hrflow_uswds_preprocess_html(array &$variables): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface && $node->hasField('field_seo_description') && !$node->get('field_seo_description')->isEmpty()) {
+    $variables['page']['#attached']['html_head'][] = [
+      ['#tag' => 'meta', '#attributes' => ['name' => 'description', 'content' => $node->get('field_seo_description')->value]],
+      'hrflow_description',
+    ];
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function hrflow_uswds_preprocess_node(array &$variables): void {
+  $node = $variables['node'];
+  $variables['card_title'] = $node->label();
+  $variables['summary'] = $node->hasField('field_summary') ? (string) ($node->get('field_summary')->value ?? '') : '';
+  if ($variables['view_mode'] !== 'full') {
+    return;
+  }
+  if ($node->bundle() === 'service' && !$node->get('field_related_services')->isEmpty()) {
+    $sidebar = ['#cache' => []];
+    $items = [];
+    foreach ($node->get('field_related_services')->referencedEntities() as $related) {
+      $access = $related->access('view', NULL, TRUE);
+      CacheableMetadata::createFromRenderArray($sidebar)->addCacheableDependency($related)->addCacheableDependency($access)->applyTo($sidebar);
+      if ($access->isAllowed()) {
+        $url = $related->toUrl()->toString(TRUE);
+        CacheableMetadata::createFromRenderArray($sidebar)->addCacheableDependency($url)->applyTo($sidebar);
+        $items[] = ['url' => $url->getGeneratedUrl(), 'label' => $related->label()];
+      }
+    }
+    if ($items) {
+      $variables['sidebar'] = $sidebar + [
+        '#type' => 'component', '#component' => 'hrflow_uswds:sidebar-navigation',
+        '#props' => ['label' => 'Related services', 'items' => $items],
+      ];
+    }
+    CacheableMetadata::createFromRenderArray($variables['content'])
+      ->merge(CacheableMetadata::createFromRenderArray($sidebar))
+      ->applyTo($variables['content']);
+  }
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id());
+  $variables['extras'] = ['#cache' => ['tags' => ['path_alias_list']]];
+  if ($alias === '/contact') {
+    $form = \Drupal::entityTypeManager()->getStorage('webform')->load('hrflow_consultation');
+    if ($form) {
+      $variables['extras']['consultation'] = ['#type' => 'webform', '#webform' => $form->id()];
+    }
+  }
+  elseif (in_array($alias, ['/portfolio', '/insights'], TRUE)) {
+    $variables['extras']['listing'] = ['#type' => 'view', '#name' => $alias === '/portfolio' ? 'hrflow_project' : 'hrflow_insight', '#display_id' => 'block_1'];
+  }
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function hrflow_uswds_preprocess_paragraph(array &$variables): void {
+  $paragraph = $variables['paragraph'];
+  if (!$paragraph->hasField('field_heading')) {
+    return;
+  }
+  $variables['heading'] = $paragraph->get('field_heading')->value ?? '';
+  if ($paragraph->hasField('field_anchor')) {
+    $anchor = $paragraph->get('field_anchor')->value;
+    $variables['section_anchor'] = preg_match('/^[a-z][a-z0-9-]*$/D', $anchor ?? '') ? $anchor : '';
+  }
+  $variables['text'] = $paragraph->get('field_section_text')->value ?? '';
+  $variables['action'] = $paragraph->hasField('field_primary_cta') ? hrflow_uswds_action($paragraph->get('field_primary_cta'), $variables['content']) : [];
+  if ($paragraph->hasField('field_hrflow_image')) {
+    $variables['image'] = hrflow_uswds_media_source($paragraph->get('field_hrflow_image')->first(), $variables['content']);
+  }
+  if ($paragraph->bundle() === 'hero_video') {
+    $variables['videos'] = [];
+    foreach (['field_hero_webm', 'field_hero_video'] as $name) {
+      $source = hrflow_uswds_media_source($paragraph->get($name)->first(), $variables['content']);
+      if ($source) {
+        $variables['videos'][$source['mime']] = $source['url'];
+      }
+    }
+    $variables['secondary_action'] = hrflow_uswds_action($paragraph->get('field_secondary_cta'), $variables['content']);
+  }
+  if ($paragraph->bundle() === 'technology_grid') {
+    $names = array_filter(array_map('trim', explode(' · ', $variables['text'])));
+    $variables['platforms'] = [];
+    foreach ($names as $index => $name) {
+      $logo = hrflow_uswds_media_source($paragraph->get('field_platform_logos')->get($index), $variables['content']);
+      $variables['platforms'][] = ['name' => $name, 'image' => $logo['url'] ?? ''];
+    }
+  }
+  if ($paragraph->bundle() === 'statistics') {
+    $variables['statistics'] = [];
+    foreach ($paragraph->get('field_statistics')->getValue() as $entry) {
+      $parts = array_map('trim', explode('|', $entry['value'], 2));
+      if (count($parts) === 2 && $parts[0] !== '' && $parts[1] !== '') {
+        $variables['statistics'][] = ['label' => $parts[0], 'value' => $parts[1]];
+      }
+    }
+  }
+  $home = $paragraph->getParentEntity();
+  $variables['home_section'] = $home instanceof NodeInterface && $home->bundle() === 'landing';
+  if ($variables['home_section']) {
+    if ($paragraph->bundle() === 'project_showcase' && $paragraph->get('field_items')->isEmpty()) {
+      $variables['content']['listing'] = ['#type' => 'view', '#name' => 'hrflow_project', '#display_id' => 'block_1'];
+    }
+    if ($paragraph->bundle() === 'text_section' && $paragraph->hasField('field_show_insights') && $paragraph->get('field_show_insights')->value) {
+      $variables['content']['listing'] = ['#type' => 'view', '#name' => 'hrflow_insight', '#display_id' => 'block_1'];
+    }
+  }
+  $variables['entries'] = array_values(array_filter(array_map('trim', preg_split('/\R/', $variables['text']))));
+}
+
+/**
+ * Implements hook_preprocess_breadcrumb().
+ */
+function hrflow_uswds_preprocess_breadcrumb(array &$variables): void {
+  $variables['trail'] = array_map(static fn(array $item): array => [
+    'label' => (string) $item['text'],
+    'url' => (string) ($item['url'] ?? ''),
+  ], $variables['breadcrumb']);
+}

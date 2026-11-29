@@ -1,0 +1,10 @@
+global:
+  css:
+    theme:
+      dist/css/uswds.min.css: { minified: true }
+      dist/css/hrflow.css: { minified: true }
+  js:
+    js/site.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

@@ -1,0 +1,44 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
+name: Cinematic hero
+status: stable
+props:
+  type: object
+  required: [headline]
+  properties:
+    headline:
+      title: Headline
+      type: string
+    subtitle:
+      title: Subtitle
+      type: string
+    mp4:
+      title: Mp4
+      type: string
+    webm:
+      title: Webm
+      type: string
+    poster:
+      title: Poster
+      type: string
+    placeholder:
+      title: Placeholder
+      type: boolean
+    nested:
+      title: Nested
+      type: boolean
+    primary:
+      title: Primary
+      type: object
+      properties:
+        url: {type: string}
+        label: {type: string}
+    secondary:
+      title: Secondary
+      type: object
+      properties:
+        url: {type: string}
+        label: {type: string}
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

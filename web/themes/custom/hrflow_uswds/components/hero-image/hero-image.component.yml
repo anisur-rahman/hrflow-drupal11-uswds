@@ -1,0 +1,28 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
+name: Image hero
+status: stable
+props:
+  type: object
+  required: [title]
+  properties:
+    title:
+      title: Title
+      type: string
+    summary:
+      title: Summary
+      type: string
+    image:
+      title: Image
+      type: string
+    alt:
+      title: Alt
+      type: string
+    nested:
+      title: Nested
+      type: boolean
+    action:
+      title: Action
+      type: object
+      properties:
+        url: {type: string}
+        label: {type: string}

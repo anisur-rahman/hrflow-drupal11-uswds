@@ -1,0 +1,370 @@
+[
+  {
+    "title": "Home",
+    "path": "/home",
+    "group": "Home",
+    "heading": "Enterprise modernization",
+    "summary": "HRFlow Technologies brings application development, cloud operations and content platforms together in one engineering practice.",
+    "detail": "Start with a business workflow, a platform constraint or a modernization deadline. We turn it into a delivery plan with testable releases and clear ownership."
+  },
+  {
+    "title": "Drupal",
+    "path": "/services/drupal",
+    "group": "Drupal",
+    "heading": "Content platforms built to evolve",
+    "summary": "Give editors an accessible publishing platform with structured content, governed workflows and a clearly documented upgrade path.",
+    "detail": "We map content and permissions before choosing modules. Editors validate real publishing tasks before launch, including preview, moderation and recovery from a mistaken change."
+  },
+  {
+    "title": "Drupal Development",
+    "path": "/services/drupal/drupal-development",
+    "group": "Drupal",
+    "heading": "Make complex publishing manageable",
+    "summary": "Build Drupal around the people who publish, review and maintain your content.",
+    "detail": "We define reusable content types, language rules and editorial permissions, then validate the result with common publishing tasks and keyboard testing."
+  },
+  {
+    "title": "Drupal 7 Migration",
+    "path": "/services/drupal/drupal-7-migration",
+    "group": "Drupal",
+    "heading": "Carry forward what matters",
+    "summary": "Move content, files and relationships from Drupal 7 while using the migration to retire outdated structure.",
+    "detail": "We inventory source bundles, map fields and identifiers, rehearse delta imports and reconcile entity counts. Redirect coverage and rollback checkpoints are reviewed before cutover."
+  },
+  {
+    "title": "Drupal 10 Upgrade",
+    "path": "/services/drupal/drupal-10-upgrade",
+    "group": "Drupal",
+    "heading": "Plan the move to Drupal 11",
+    "summary": "Establish a supported dependency baseline and test the features your organization relies on.",
+    "detail": "We run a compatibility assessment of contributed modules, custom PHP and theme code. Staging rehearsals cover database updates, editorial workflows and restoration of the previous release."
+  },
+  {
+    "title": "Drupal 11 Development",
+    "path": "/services/drupal/drupal-11",
+    "group": "Drupal",
+    "heading": "Start with an upgradeable foundation",
+    "summary": "Build a current Drupal platform with structured authoring, accessible interfaces and reusable components.",
+    "detail": "Composer pins the release graph, configuration moves through review and Single Directory Components keep presentation close to its schema and assets."
+  },
+  {
+    "title": "Drupal Multisite",
+    "path": "/services/drupal/multisite",
+    "group": "Drupal",
+    "heading": "Share code with clear boundaries",
+    "summary": "Coordinate a fleet of Drupal sites with release schedules and editorial policies suited to each site.",
+    "detail": "We evaluate shared deployments against separate installations, document database and file isolation, and test updates against a representative site in each configuration."
+  },
+  {
+    "title": "AI Engineering",
+    "path": "/services/ai-engineering",
+    "group": "AI Engineering",
+    "heading": "Build AI around measurable tasks",
+    "summary": "Use AI where a clearly defined workflow, quality baseline and escalation path make its value measurable.",
+    "detail": "We work from representative examples, define evaluation rubrics with domain owners and carry those checks into release reviews and production monitoring."
+  },
+  {
+    "title": "Generative AI",
+    "path": "/services/ai-engineering/generative-ai",
+    "group": "AI Engineering",
+    "heading": "Evaluate generated output before rollout",
+    "summary": "Design generation workflows for drafting, summarization and structured extraction with clear human review points.",
+    "detail": "We compare models against task-specific examples and measure citation accuracy, output format and latency. Reviewers get the source material and an easy way to correct results."
+  },
+  {
+    "title": "Agentic AI",
+    "path": "/services/ai-engineering/agentic-ai",
+    "group": "AI Engineering",
+    "heading": "Keep workflow automation bounded",
+    "summary": "Design assistants for multi-step business workflows with explicit action limits and approval points.",
+    "detail": "We define permitted tools and data scopes, record decisions, cap execution and route actions with external consequences to a human approver."
+  },
+  {
+    "title": "Retrieval-Augmented Generation (RAG)",
+    "path": "/services/ai-engineering/rag-applications",
+    "group": "AI Engineering",
+    "heading": "Connect answers to source material",
+    "summary": "Build question-answering systems that retrieve authorized material and show where an answer came from.",
+    "detail": "We assess document freshness, permissions and chunking. Evaluation measures whether the right passages were retrieved, whether citations support the answer and when the system should abstain."
+  },
+  {
+    "title": "Machine Learning",
+    "path": "/services/ai-engineering/machine-learning",
+    "group": "AI Engineering",
+    "heading": "Test against a defensible baseline",
+    "summary": "Build predictive models with attention to data quality, leakage and measurable business outcomes.",
+    "detail": "We establish the baseline and split data in a way that mirrors production. Error analysis by segment informs thresholds, retraining and the decision to launch."
+  },
+  {
+    "title": "MLOps",
+    "path": "/services/ai-engineering/mlops",
+    "group": "AI Engineering",
+    "heading": "Make model releases repeatable",
+    "summary": "Operate models with versioned artifacts, reproducible evaluation and accountable promotion between environments.",
+    "detail": "We connect model registry entries to training data, evaluation results and release approval. Monitoring and documented rollback support day-to-day operation."
+  },
+  {
+    "title": "Cloud and DevOps",
+    "path": "/services/cloud-devops",
+    "group": "Cloud & DevOps",
+    "heading": "Run applications with confidence",
+    "summary": "Modernize the environments, deployment pipelines and operating practices behind your software.",
+    "detail": "We agree on service objectives, map ownership and measure recovery time in a representative exercise before launch."
+  },
+  {
+    "title": "AWS Cloud",
+    "path": "/services/cloud-devops/aws",
+    "group": "Cloud & DevOps",
+    "heading": "Build a governed AWS footprint",
+    "summary": "Organize workloads around account boundaries, identity, observability and cost ownership.",
+    "detail": "We start with workload requirements, then define network access, least-privilege roles and backup retention. Resource tags and spending alerts give teams visibility into operating cost."
+  },
+  {
+    "title": "Kubernetes and Amazon EKS",
+    "path": "/services/cloud-devops/kubernetes-eks",
+    "group": "Cloud & DevOps",
+    "heading": "Operate containers at the right scale",
+    "summary": "Design EKS environments around workloads that benefit from orchestration and predictable release controls.",
+    "detail": "We establish resource requests, rollout health probes, capacity policies and workload identities. A deployment rehearsal shows how the team handles a failed release."
+  },
+  {
+    "title": "Docker",
+    "path": "/services/cloud-devops/docker",
+    "group": "Cloud & DevOps",
+    "heading": "Make application environments repeatable",
+    "summary": "Package applications in reproducible images that development and deployment environments can share.",
+    "detail": "We structure build stages, pin inputs and review image contents. Local workflows include database dependencies and clear instructions for rebuilding images."
+  },
+  {
+    "title": "CI/CD",
+    "path": "/services/cloud-devops/ci-cd",
+    "group": "Cloud & DevOps",
+    "heading": "Make small releases routine",
+    "summary": "Introduce build, test and deployment pipelines with understandable gates and traceable artifacts.",
+    "detail": "We build once, promote the same artifact and capture approval at the production boundary. Teams practice reverting a release without rebuilding it."
+  },
+  {
+    "title": "Infrastructure Automation",
+    "path": "/services/cloud-devops/infrastructure-automation",
+    "group": "Cloud & DevOps",
+    "heading": "Review infrastructure as code",
+    "summary": "Make provisioning repeatable with reviewed changes and documented ownership of state.",
+    "detail": "We separate reusable modules from environment parameters, guard state and check for drift. Destructive changes are surfaced during plan review."
+  },
+  {
+    "title": "Software Development",
+    "path": "/services/software-development",
+    "group": "Software Development",
+    "heading": "Deliver software teams can maintain",
+    "summary": "Build applications and integrations around the work users need to complete and the systems they already use.",
+    "detail": "We make contracts and acceptance criteria explicit, release in increments and hand over source, operational documentation and decision records."
+  },
+  {
+    "title": "Python Development",
+    "path": "/services/software-development/python",
+    "group": "Software Development",
+    "heading": "Build reliable Python services",
+    "summary": "Use Python for APIs, data workflows and business automation that need clear boundaries and repeatable runs.",
+    "detail": "We validate inputs at service boundaries, record job results and design retries around idempotency. Deployment documentation covers environment and dependency management."
+  },
+  {
+    "title": "PHP Development",
+    "path": "/services/software-development/php",
+    "group": "Software Development",
+    "heading": "Modernize PHP applications incrementally",
+    "summary": "Improve PHP services while keeping existing business workflows available through the transition.",
+    "detail": "We map legacy dependencies, add coverage around essential transactions and upgrade in small changes with observable behavior and rollback options."
+  },
+  {
+    "title": "Vue.js Development",
+    "path": "/services/software-development/vue-js",
+    "group": "Software Development",
+    "heading": "Build maintainable Vue applications",
+    "summary": "Create responsive Vue interfaces for business workflows, dashboards and connected tools.",
+    "detail": "We validate component states for loading, errors and incomplete data, then test the full keyboard flow and document API integration boundaries."
+  },
+  {
+    "title": "React Development",
+    "path": "/services/software-development/react",
+    "group": "Software Development",
+    "heading": "Make complex workflows clear in React",
+    "summary": "Design React applications around understandable state, reachable controls and predictable interactions.",
+    "detail": "We model form and navigation states, define component contracts and test key workflows with assistive technology and realistic network delays."
+  },
+  {
+    "title": "API Development",
+    "path": "/services/software-development/api-development",
+    "group": "Software Development",
+    "heading": "Treat interfaces as long-lived contracts",
+    "summary": "Design APIs for dependable integration, migration and diagnostics across teams.",
+    "detail": "We document payloads and error cases, agree on versioning and use contract tests to verify assumptions shared by producers and consumers."
+  },
+  {
+    "title": "SharePoint Online",
+    "path": "/services/sharepoint-eforms",
+    "group": "SharePoint & eForms",
+    "heading": "Give teams a governed place to collaborate",
+    "summary": "Structure sites, document libraries and permissions around how people find and maintain information.",
+    "detail": "We map ownership and access, establish lifecycle rules and test content discovery with actual collaboration tasks."
+  },
+  {
+    "title": "SharePoint Migration",
+    "path": "/services/sharepoint-eforms/sharepoint-migration",
+    "group": "SharePoint & eForms",
+    "heading": "Move information with its context",
+    "summary": "Transfer documents, metadata and access rules through a staged SharePoint migration.",
+    "detail": "We profile sources, sample version histories and reconcile outcomes by library. Cutover planning includes a freeze window, support ownership and exception handling."
+  },
+  {
+    "title": "SharePoint Framework (SPFx)",
+    "path": "/services/sharepoint-eforms/spfx",
+    "group": "SharePoint & eForms",
+    "heading": "Extend SharePoint inside its governance model",
+    "summary": "Create SPFx experiences that fit existing Microsoft 365 identity and publishing workflows.",
+    "detail": "We review API permission scopes, deployment catalogs and compatibility with host pages. Handoff includes release packaging and ownership of dependencies."
+  },
+  {
+    "title": "Adobe eForms",
+    "path": "/services/sharepoint-eforms/adobe-eforms",
+    "group": "SharePoint & eForms",
+    "heading": "Translate document workflows into clear forms",
+    "summary": "Modernize Adobe forms and the routing, approvals and record handling that surround them.",
+    "detail": "We inventory fields and rules, test complex conditions and validate reading order and error feedback. Records owners decide what must remain in PDF."
+  },
+  {
+    "title": "Mobile Development",
+    "path": "/services/mobile-development",
+    "group": "Mobile Development",
+    "heading": "Build for work away from the desk",
+    "summary": "Design mobile applications around small screens, variable connectivity and practical field conditions.",
+    "detail": "We test interrupted tasks, permissions and synchronization on representative devices and document support and distribution requirements."
+  },
+  {
+    "title": "iOS Development",
+    "path": "/services/mobile-development/ios",
+    "group": "Mobile Development",
+    "heading": "Create dependable iOS workflows",
+    "summary": "Build iPhone and iPad interfaces that follow platform conventions and support assistive technology.",
+    "detail": "We validate Dynamic Type, VoiceOver and task continuity, then rehearse TestFlight delivery and document ongoing App Store responsibilities."
+  },
+  {
+    "title": "Android Development",
+    "path": "/services/mobile-development/android",
+    "group": "Mobile Development",
+    "heading": "Design for the Android devices users carry",
+    "summary": "Build Android applications that handle screen variation, device capabilities and connection changes.",
+    "detail": "We agree on a device matrix, test permission recovery and offline behavior, and prepare release checks for supported Android versions."
+  },
+  {
+    "title": "Hosting and Support",
+    "path": "/services/hosting-support",
+    "group": "Hosting & Support",
+    "heading": "Give every release an operating plan",
+    "summary": "Keep applications current with a support model grounded in clear ownership and observable service health.",
+    "detail": "We document incident escalation, maintenance windows, telemetry and backup restoration. Operational reviews track recurring issues and follow-up work."
+  },
+  {
+    "title": "Maintenance",
+    "path": "/services/hosting-support/maintenance",
+    "group": "Hosting & Support",
+    "heading": "Reduce surprises during routine changes",
+    "summary": "Keep application dependencies and platform configurations current through planned maintenance.",
+    "detail": "We triage updates, test in a representative environment and record acceptance and rollback steps. A service history helps teams track recurring failures."
+  },
+  {
+    "title": "Security",
+    "path": "/services/hosting-support/security",
+    "group": "Hosting & Support",
+    "heading": "Make application protection part of delivery",
+    "summary": "Improve access controls, dependency hygiene, monitoring and recovery through maintainable engineering practices.",
+    "detail": "We review roles and secrets handling, prioritize remediation with owners and verify that patches, alerts and recovery procedures work in staging."
+  },
+  {
+    "title": "Technology Consulting",
+    "path": "/services/hosting-support/consulting",
+    "group": "Hosting & Support",
+    "heading": "Make the next platform decision with evidence",
+    "summary": "Turn technical constraints and stakeholder goals into an actionable modernization roadmap.",
+    "detail": "We compare options against cost, staffing and integration needs, document tradeoffs and define a small first release that tests the riskiest assumptions."
+  },
+  {
+    "title": "About Us",
+    "path": "/about",
+    "group": "Company",
+    "heading": "Engineering across the platform lifecycle",
+    "summary": "HRFlow Technologies is an independent consulting practice focused on enterprise software, Drupal modernization, AI, and cloud engineering.",
+    "detail": "We bring editorial, engineering and operations requirements into the same planning process so teams can own what they receive."
+  },
+  {
+    "title": "Technology Stack",
+    "path": "/technology-stack",
+    "group": "Company",
+    "heading": "Tools we build with",
+    "summary": "Our technology choices reflect the problem, the team’s operating model and the expected lifespan of the solution.",
+    "detail": "Drupal and PHP support structured publishing. Python supports data services and automation. AWS, Kubernetes and Docker support deployments where their operating costs and benefits fit the workload."
+  },
+  {
+    "title": "Our Approach",
+    "path": "/our-approach",
+    "group": "Company",
+    "heading": "Move from discovery to ownership",
+    "summary": "We start by identifying the users, constraints and outcomes that will guide the delivery.",
+    "detail": "Discovery produces a prioritized scope. Architecture makes risks visible. Delivery uses short, reviewed increments. Handover includes documentation, operating responsibilities and a recovery rehearsal."
+  },
+  {
+    "title": "Portfolio",
+    "path": "/portfolio",
+    "group": "Company",
+    "heading": "Representative engineering engagements",
+    "summary": "Explore illustrative project briefs covering common modernization and delivery challenges.",
+    "detail": "Each brief describes a scenario and proposed delivery approach. The examples make no claims about past clients or completed engagements."
+  },
+  {
+    "title": "Insights",
+    "path": "/insights",
+    "group": "Company",
+    "heading": "Technical perspectives for delivery teams",
+    "summary": "Read practical guidance on content migration, release reliability and evaluating AI-enabled workflows.",
+    "detail": "Articles focus on decisions teams can verify through staging exercises, baseline measures and evidence recorded during delivery."
+  },
+  {
+    "title": "Drupal Migration Guide",
+    "path": "/drupal-migration-guide",
+    "group": "Company",
+    "heading": "A rehearsal-first migration plan",
+    "summary": "Start by inventorying content types, translations, media, redirects and custom functionality before selecting a migration sequence.",
+    "detail": "Map identifiers and relationships, rehearse a full and incremental import, compare samples and counts, then run editorial and accessibility checks. At cutover, capture a backup, freeze writes, run the delta and monitor redirects and errors."
+  },
+  {
+    "title": "Contact Us",
+    "path": "/contact",
+    "group": "Company",
+    "heading": "Discuss your project",
+    "summary": "Tell us about the systems, workflows or platforms you want to improve.",
+    "detail": "Share the business goal, any deadline and the constraints that shape the project. Use the form for an initial overview and keep credentials and sensitive records out of your message."
+  },
+  {
+    "title": "Privacy Policy",
+    "path": "/privacy",
+    "group": "Company",
+    "heading": "Draft for business and legal review",
+    "summary": "This draft describes topics HRFlow Technologies must confirm before publishing a final privacy policy.",
+    "detail": "The contact form requests contact details and a project description. The final policy should identify the data controller, purposes, hosting and mail providers, retention periods and the process for privacy requests."
+  },
+  {
+    "title": "Terms of Use",
+    "path": "/terms",
+    "group": "Company",
+    "heading": "Draft for business and legal review",
+    "summary": "These draft terms cover informational use of the website and require review before publication.",
+    "detail": "Site content is provided for general information. A signed agreement should define consulting scope, deliverables, acceptance, and responsibilities. Counsel should confirm ownership, governing law and liability terms."
+  },
+  {
+    "title": "Accessibility Statement",
+    "path": "/accessibility",
+    "group": "Company",
+    "heading": "Draft for business review",
+    "summary": "HRFlow Technologies aims to provide a site people can navigate with a keyboard, assistive technology and different display settings.",
+    "detail": "Use the contact form to report a barrier. Include the page, the task you were attempting and the browser or assistive technology if you wish. Share the information needed to reproduce the issue while protecting personal data."
+  }
+]

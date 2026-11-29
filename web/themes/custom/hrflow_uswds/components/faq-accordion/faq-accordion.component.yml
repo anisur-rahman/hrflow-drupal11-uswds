@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
+name: FAQ accordion
+status: stable
+props:
+  type: object
+  required: [entries]
+  properties:
+    entries:
+      title: Entries
+      type: array
+      items: {type: string}

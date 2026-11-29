@@ -1,0 +1,29 @@
+<section class="usa-hero cinematic{{ nested|default(false) ? ' cinematic--nested' : '' }}" data-cinematic>
+  {% if placeholder|default(false) and poster|default('') %}<img class="hero-media" src="{{ poster }}" alt="" fetchpriority="high">{% endif %}
+  {% if mp4|default('') or webm|default('') %}
+    <video class="hero-media{{ placeholder|default(false) ? ' hero-media--placeholder' : '' }}" muted loop playsinline preload="none"{% if poster|default('') %} poster="{{ poster }}"{% endif %} aria-hidden="true">
+      {% if webm|default('') %}<source src="{{ webm }}" type="video/webm">{% endif %}
+      {% if mp4|default('') %}<source src="{{ mp4 }}" type="video/mp4">{% endif %}
+    </video>
+  {% elseif poster|default('') %}
+    <img class="hero-media" src="{{ poster }}" alt="" fetchpriority="high">
+  {% endif %}
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="grid-container hero-copy">
+    <p class="hero-kicker">Enterprise technology consulting</p>
+    {% if nested|default(false) %}<h2>{{ headline }}</h2>{% else %}<h1>{{ headline }}</h1>{% endif %}
+    {% if subtitle|default('') %}<p class="hero-summary">{{ subtitle }}</p>{% endif %}
+    {% if primary.url|default('') or secondary.url|default('') %}
+      <div class="hero-actions">
+        {% if primary.url|default('') %}<a class="usa-button button-light" href="{{ primary.url }}">{{ primary.label }}</a>{% endif %}
+        {% if secondary.url|default('') %}<a class="usa-button usa-button--outline button-inverse" href="{{ secondary.url }}">{{ secondary.label }}</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+  {% if mp4|default('') or webm|default('') %}
+    <div class="hero-controls">
+      {% if placeholder|default(false) %}<small>Placeholder footage</small>{% endif %}
+      <button type="button" class="usa-button usa-button--outline button-inverse" data-video-control hidden>Play background video</button>
+    </div>
+  {% endif %}
+</section>

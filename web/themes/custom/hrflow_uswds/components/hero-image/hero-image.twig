@@ -1,0 +1,10 @@
+<div class="interior-hero{{ nested|default(false) ? ' interior-hero--nested' : '' }}">
+  <div class="{{ nested|default(false) ? '' : 'grid-container' }} interior-hero-row">
+    <div>
+      {% if nested|default(false) %}<h2>{{ title }}</h2>{% else %}<h1>{{ title }}</h1>{% endif %}
+      {% if summary|default('') %}<p>{{ summary }}</p>{% endif %}
+      {% if action.url|default('') %}<a class="usa-button" href="{{ action.url }}">{{ action.label }}</a>{% endif %}
+    </div>
+    {% if image|default('') %}<img src="{{ image }}" alt="{{ alt|default('') }}">{% endif %}
+  </div>
+</div>

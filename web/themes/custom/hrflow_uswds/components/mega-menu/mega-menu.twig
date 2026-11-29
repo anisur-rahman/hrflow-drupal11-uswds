@@ -1,0 +1,37 @@
+{% import _self as navigation %}
+{% macro links(items) %}
+  <ul class="usa-list usa-list--unstyled">
+    {% for item in items %}
+      <li>
+        {{ link(item.title, item.url, item.in_active_trail and not item.below ? {'class': 'in-active-trail'} : {}) }}
+        {% if item.below %}{{ _self.links(item.below) }}{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+<ul class="usa-nav__primary usa-accordion site-nav-list">
+  {% for item in items %}
+    {% set panel = 'hrflow-menu-' ~ loop.index %}
+    <li class="usa-nav__primary-item">
+      {% if item.below %}
+        <button type="button" class="usa-accordion__button usa-nav__link" data-menu-trigger aria-expanded="false" aria-controls="{{ panel }}">{{ item.title }} <span aria-hidden="true">+</span></button>
+        <div id="{{ panel }}" class="usa-megamenu site-mega" data-menu-panel>
+          <div class="grid-container">
+            {{ link(item.title ~ ' overview', item.url, {class: 'mega-overview'}) }}
+            <ul class="mega-grid usa-list usa-list--unstyled">
+              {% for group in item.below %}
+                <li>
+                  {{ link(group.title, group.url, {class: 'mega-heading'}) }}
+                  {% if group.below %}{{ navigation.links(group.below) }}{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% else %}
+        {{ link(item.title, item.url, {class: 'usa-nav__link'}) }}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
