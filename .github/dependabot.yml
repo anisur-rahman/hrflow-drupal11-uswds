@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      drupal-core:
+        patterns: ["drupal/core*"]
+      drupal-contrib:
+        patterns: ["drupal/*"]
+        exclude-patterns: ["drupal/core*"]
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /web/themes/custom/hrflow_uswds
+    schedule:
+      interval: weekly
+    groups:
+      playwright:
+        patterns: ["@playwright/*", "@axe-core/*"]
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

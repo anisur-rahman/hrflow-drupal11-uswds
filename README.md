@@ -16,54 +16,97 @@ Enterprise IT consulting website for HRFlow Technologies, built as a native **Dr
 
 ## Quick start
 
-Requirements: Docker Desktop (or OrbStack/Colima), DDEV ≥ 1.24, Node 20+ for running tests on the host. The project must live on an APFS/ext4 volume, **not exFAT** (see [INSTALLATION.md](INSTALLATION.md)).
+Requirements: Docker Desktop (or OrbStack/Colima), DDEV ≥ 1.24, and Node 20+ for running tests on the host. The project must live on an APFS/ext4 volume, **not exFAT** (see [docs/INSTALLATION.md](docs/INSTALLATION.md)).
 
 ```sh
-git clone <repository-url> hrflow-drupal11 && cd hrflow-drupal11
+git clone https://github.com/anisur-rahman/hrflow-drupal11-uswds.git hrflow-drupal11
+cd hrflow-drupal11
 bash scripts/install.sh --new      # empty database only; refuses to touch an existing one
 ddev launch                        # https://hrflow-drupal11.ddev.site
 ddev drush user:login              # one-time admin login link
 ```
 
-Run the tests:
+### Everyday commands
 
-```sh
-cd web/themes/custom/hrflow_uswds
-npx playwright install chromium
-npm test                           # 156 tests
-npm run screenshots                # refresh docs/screenshots (representative pages, 3 viewports)
-cd ../../../.. && node scripts/capture-pages.mjs   # all pages → docs/SCREENSHOTS.md gallery
-```
-
-## What's where
-
-| Path | Purpose |
+| Command | What it does |
 |---|---|
-| `scripts/install.sh` | One-command install (`--new`) or idempotent re-provisioning (`--refresh`) |
-| `scripts/seed.php` | Provisions content types, Paragraphs, taxonomies, Views, Webform, menus, SEO and seed content |
-| `seed/content/*.json` | Page content (one file per area); `seed/pages.json` is the 46-page inventory |
-| `config/sync/` | Exported Drupal configuration (635 files) |
-| `web/themes/custom/hrflow_uswds/` | Theme: `scss/`, `components/` (SDC), `templates/`, `js/`, `tests/` |
-| `scripts/hero-footage/` | Reproducible renderer and encoder for the generated hero loop |
-| `docs/screenshots/` | Reference screenshots (desktop, tablet, mobile) |
+| `ddev seed` | Re-run the idempotent provisioning (content model, menus, Views, seed content) |
+| `ddev theme-build [--dev]` | Compile USWDS + Sass (`--dev` adds source maps) |
+| `ddev test [args]` | Run the Playwright and axe-core suite (156 tests); arguments go to Playwright |
+| `ddev screenshots` | Recapture all 65 pages into [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) |
+| `ddev drush config:export -y` | Export configuration to `config/sync/` |
+
+## Project structure
+
+```
+hrflow-drupal11-uswds/
+├── README.md                   You are here
+├── AGENTS.md                   Conventions for developers and AI coding agents
+├── CHANGELOG.md                Notable changes
+├── CONTRIBUTING.md             Workflow, branch and pull request checklist
+├── SECURITY.md                 How to report a vulnerability
+├── composer.json / .lock       Drupal 11 core, contrib modules, Drush
+│
+├── .ddev/
+│   ├── config.yaml             PHP 8.3, nginx-fpm, MariaDB 10.11, Node 22
+│   └── commands/               ddev seed · theme-build · test · screenshots
+├── .github/
+│   ├── workflows/site.yml      CI: lint → fresh install → idempotency → config → Playwright
+│   ├── ISSUE_TEMPLATE/         Bug report and feature request forms
+│   ├── pull_request_template.md
+│   └── dependabot.yml          Composer, npm and Actions updates
+│
+├── config/sync/                Exported Drupal configuration (source of truth for config)
+├── docs/                       Documentation index, guides and screenshots
+│   ├── README.md               Documentation index
+│   ├── INSTALLATION.md  ARCHITECTURE.md  DESIGN-SYSTEM.md  CONTENT-MODEL.md
+│   ├── ACCESSIBILITY.md  TESTING.md  DEPLOYMENT.md
+│   ├── PROJECT-STATUS.md  IMPLEMENTATION-PLAN.md
+│   ├── SCREENSHOTS.md          Gallery of all 65 pages
+│   └── screenshots/            Reference captures (desktop, tablet, mobile, all pages)
+│
+├── scripts/
+│   ├── install.sh              --new (empty database) or --refresh (idempotent)
+│   ├── seed.php                Provisions content model, Views, Webform, menus, SEO, content
+│   ├── capture-pages.mjs       Full-site screenshot gallery
+│   └── hero-footage/           Renderer and encoder for the generated hero loop
+├── seed/
+│   ├── pages.json              The 46 required pages (inventory checked by seed and tests)
+│   ├── content/*.json          Page content, one file per area, plus taxonomy.json
+│   └── media/projects/         Portfolio screenshots from the public repositories
+│
+└── web/                        Drupal docroot (core and contrib are Composer-managed, not committed)
+    └── themes/custom/hrflow_uswds/
+        ├── hrflow_uswds.info.yml · .libraries.yml · .theme (preprocess → component props)
+        ├── components/         14 Single Directory Components (yml · twig · css · js)
+        ├── templates/          layout/ content/ paragraphs/ navigation/ views/ misc/
+        ├── scss/               _uswds-theme.scss (tokens) · _hrflow.scss · site.scss
+        ├── js/site.js          Reveal-on-scroll behavior
+        ├── images/ videos/     Section imagery, hero poster and loop renditions
+        ├── tests/              Playwright + axe-core specs
+        ├── build.mjs           Sass build → dist/ (not committed)
+        └── playwright.config.mjs
+```
 
 ## Documentation
 
-- [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) — screenshots of all 65 pages (desktop and mobile)
-- [INSTALLATION.md](INSTALLATION.md) — local setup, commands, troubleshooting
-- [ARCHITECTURE.md](ARCHITECTURE.md) — system design and diagrams
-- [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) — USWDS tokens, typography, components, hero
-- [CONTENT-MODEL.md](CONTENT-MODEL.md) — content types, Paragraphs, Views, editor guide
-- [ACCESSIBILITY.md](ACCESSIBILITY.md) — WCAG 2.2 AA approach, results, manual testing still required
-- [TESTING.md](TESTING.md) — test suite, coverage and how to extend it
-- [DEPLOYMENT.md](DEPLOYMENT.md) — production checklist and deployment workflow
-- [PROJECT-STATUS.md](PROJECT-STATUS.md) — phase-by-phase status, results and open items
-- [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) — audit findings and plan
-- [AGENTS.md](AGENTS.md) — conventions for developers and AI coding agents
+Start at the [documentation index](docs/README.md).
+
+| Guide | Covers |
+|---|---|
+| [Installation](docs/INSTALLATION.md) | Local setup, commands, troubleshooting |
+| [Architecture](docs/ARCHITECTURE.md) | System design, diagrams and key decisions |
+| [Design system](docs/DESIGN-SYSTEM.md) | USWDS tokens, typography, components, cinematic hero |
+| [Content model](docs/CONTENT-MODEL.md) | Content types, Paragraphs, Views, editor guide |
+| [Accessibility](docs/ACCESSIBILITY.md) | WCAG 2.2 AA approach, results, manual testing still required |
+| [Testing](docs/TESTING.md) | Test suite, coverage, how to extend it |
+| [Deployment](docs/DEPLOYMENT.md) | Production checklist and deployment workflow |
+| [Project status](docs/PROJECT-STATUS.md) | Phase-by-phase status, results and open items |
+| [Screenshots](docs/SCREENSHOTS.md) | All 65 pages, desktop and mobile |
 
 ## Important notes
 
-- **Hero footage is a generated placeholder.** The loop in `web/themes/custom/hrflow_uswds/videos/` is original abstract footage rendered by `scripts/hero-footage/`. Replace it with licensed footage through **Content → Home → Edit** (see [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md#replacing-the-hero-footage)).
+- **Hero footage is a generated placeholder.** The loop in `web/themes/custom/hrflow_uswds/videos/` is original abstract footage rendered by `scripts/hero-footage/`. Replace it with licensed footage through **Content → Home → Edit** (see [Replacing the hero footage](docs/DESIGN-SYSTEM.md#replacing-the-hero-footage)).
 - **Legal pages are drafts.** Privacy Policy, Terms of Use and Accessibility Statement carry a visible "Draft — requires review" notice and bracketed items to confirm.
 - **Portfolio entries describe public repositories honestly**: each is labelled as a working demonstration, reference runbook or proposed concept. No client names, testimonials or metrics are invented.
 - This is a private company website. It does not use the U.S. government banner or seals.

@@ -62,6 +62,10 @@ Refresh is idempotent. It installs missing modules, corrects configuration and u
 
 | Task | Command |
 |---|---|
+| Re-run provisioning (idempotent) | `ddev seed` |
+| Build theme CSS (`--dev` for source maps) | `ddev theme-build` |
+| Run the test suite | `ddev test` (arguments go to Playwright) |
+| Recapture all page screenshots | `ddev screenshots` |
 | Start / stop | `ddev start` / `ddev stop` |
 | Drush | `ddev drush <command>` |
 | Clear caches | `ddev drush cr` |

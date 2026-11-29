@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+## Description: Run the Playwright and axe-core suite against this DDEV site (args go to Playwright)
+## Usage: test [playwright-args]
+## Example: "ddev test" or "ddev test tests/hero.spec.mjs --project=mobile"
+
+set -euo pipefail
+cd "$DDEV_APPROOT/web/themes/custom/hrflow_uswds"
+[[ -d node_modules ]] || npm ci --no-audit --no-fund
+export HRFLOW_BASE_URL="${HRFLOW_BASE_URL:-$DDEV_PRIMARY_URL}"
+npx playwright test --grep-invert screenshot "$@"

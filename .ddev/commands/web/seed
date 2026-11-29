@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+## Description: Re-run the idempotent HRFlow provisioning (content model, Views, menus, seed content)
+## Usage: seed
+## Example: "ddev seed"
+
+set -euo pipefail
+drush php:script scripts/seed.php
+drush cache:rebuild

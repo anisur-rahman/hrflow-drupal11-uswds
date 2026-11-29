@@ -61,7 +61,9 @@
 /.ddev/providers/
 /.ddev/web-build/
 /.ddev/db-build/
-/.ddev/commands/
+/.ddev/commands/**/*.example
+/.ddev/commands/**/README.txt
+/.ddev/commands/*/solrtail*
 /.ddev/addon-metadata/
 /.ddev/homeadditions/
 /.ddev/*.example

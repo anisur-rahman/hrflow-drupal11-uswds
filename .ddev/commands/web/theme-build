@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+## Description: Compile the hrflow_uswds theme (USWDS + Sass); --dev adds source maps
+## Usage: theme-build [--dev]
+## Example: "ddev theme-build" or "ddev theme-build --dev"
+
+set -euo pipefail
+cd web/themes/custom/hrflow_uswds
+[[ -d node_modules ]] || npm ci --no-audit --no-fund
+if [[ "${1:-}" == "--dev" ]]; then npm run build:dev; else npm run build; fi
+drush --root=/var/www/html cache:rebuild

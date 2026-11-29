@@ -15,19 +15,20 @@ Guidance for developers and AI coding agents working in this repository.
 
 | Change | Edit | Then |
 |---|---|---|
-| Styles, tokens | `web/themes/custom/hrflow_uswds/scss/` or `components/*/*.css` | `npm run build` (for SCSS), `ddev drush cr` |
+| Styles, tokens | `web/themes/custom/hrflow_uswds/scss/` or `components/*/*.css` | `ddev theme-build` |
 | Markup | `components/*/*.twig` or `templates/**` | `ddev drush cr` |
 | Entity → props mapping | `hrflow_uswds.theme` | `ddev drush cr` |
-| Content model, Views, Webform, menus, SEO config | `scripts/seed.php` (keep it idempotent) | `ddev drush php:script scripts/seed.php`, then `ddev drush config:export -y` |
+| Content model, Views, Webform, menus, SEO config | `scripts/seed.php` (keep it idempotent) | `ddev seed`, then `ddev drush config:export -y` |
 | Seed content | `seed/content/*.json` | Re-run the seed. Only nodes unedited since the last seed are updated. |
-| Tests | `web/themes/custom/hrflow_uswds/tests/` | `npm test` |
+| Tests | `web/themes/custom/hrflow_uswds/tests/` | `ddev test` |
+| Documentation | `docs/` (index: `docs/README.md`) | keep links relative |
 
 ## Conventions
 
 - **Components:** one directory per SDC with `*.component.yml` (schema with titles and types for every prop), `*.twig`, optional `*.css`/`*.js`. Props are plain strings, booleans and arrays; build them in preprocess, not in Twig. Quote YAML strings that contain commas.
 - **JavaScript:** Drupal behaviors with `once()`, no frameworks, and respect `prefers-reduced-motion`.
 - **CSS:** use the `--hr-*` custom properties and USWDS `units()`. Square corners. Dark sections use the `.section--dark` / `.section--ink` modifiers.
-- **Accessibility:** one h1 per page; never skip heading levels; any new interactive pattern needs keyboard support and a Playwright test; `npm test` must stay green (axe runs in every viewport).
+- **Accessibility:** one h1 per page; never skip heading levels; any new interactive pattern needs keyboard support and a Playwright test; `ddev test` must stay green (axe runs in every viewport).
 - **Seed safety:** create when missing and update only when unchanged. Use `hrflow_seedable()` for nodes, version markers (third-party settings or state) for configuration, and deterministic UUIDs for menu links.
 - **Coding standards:** Drupal coding standards for PHP (typed functions, docblocks), Twig without logic beyond presentation.
 
@@ -35,10 +36,10 @@ Guidance for developers and AI coding agents working in this repository.
 
 ```sh
 ddev exec php -l scripts/seed.php web/themes/custom/hrflow_uswds/hrflow_uswds.theme
-ddev drush php:script scripts/seed.php && ddev drush cr
+ddev seed
 ddev drush watchdog:show --severity=Error --count=20
-cd web/themes/custom/hrflow_uswds && npm run build && npm test
+ddev theme-build && ddev test
 ddev drush config:export -y && git diff --stat config/sync
 ```
 
-Update PROJECT-STATUS.md with what changed, what was tested and anything still open.
+Update `docs/PROJECT-STATUS.md` and `CHANGELOG.md` with what changed, what was tested and anything still open.

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+## Description: Capture every page at desktop and mobile size and rebuild docs/SCREENSHOTS.md
+## Usage: screenshots
+## Example: "ddev screenshots"
+
+set -euo pipefail
+cd "$DDEV_APPROOT"
+export HRFLOW_BASE_URL="${HRFLOW_BASE_URL:-$DDEV_PRIMARY_URL}"
+node scripts/capture-pages.mjs
