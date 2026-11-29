@@ -9,6 +9,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 - DDEV commands: `ddev seed`, `ddev theme-build [--dev]`, `ddev test`, `ddev screenshots`.
 - GitHub issue forms, a pull request template and Dependabot (Composer, npm, Actions).
 - CI status badge in the README.
+- Branch protection on `main`: no force pushes or deletion; the `acceptance` check is required; linear history.
 
 ## 2026-11-29
 

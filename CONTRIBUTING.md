@@ -35,6 +35,15 @@ ddev launch
 4. Commit in small, focused commits with an imperative subject line (for example "Fix hero control on desktop").
 5. Open a pull request. The template lists what reviewers check. CI must be green.
 
+## Branch protection
+
+`main` is protected:
+
+- Force pushes and branch deletion are blocked.
+- Pull requests need the **`acceptance`** CI check (fresh install, idempotency, config and Playwright + axe) to pass on a branch that is up to date with `main`.
+- History must stay linear (squash or rebase merges), and review conversations must be resolved before merging.
+- Repository administrators can still push small changes directly; everything else goes through a pull request.
+
 ## Standards
 
 - **Accessibility:** WCAG 2.2 AA. One h1 per page, no skipped heading levels, keyboard support and a test for every interactive pattern, and visible focus. `ddev test` runs axe on every viewport.
