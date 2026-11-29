@@ -14,7 +14,7 @@ test.describe('Views and search', () => {
     await page.getByLabel('Keyword').fill('iOS');
     await page.getByRole('button', { name: 'Apply filters' }).click();
     await expect(page.locator('.service-card')).toHaveCount(1);
-    await expect(page.getByRole('link', { name: 'iOS Development' })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: 'iOS Development' })).toBeVisible();
   });
 
   test('portfolio listing filters by status and technology', async ({ page }) => {
@@ -23,11 +23,11 @@ test.describe('Views and search', () => {
     await page.getByLabel('Status').selectOption({ label: 'Proposed concept' });
     await page.getByRole('button', { name: 'Apply filters' }).click();
     await expect(page.locator('.project-card')).toHaveCount(1);
-    await expect(page.getByRole('link', { name: 'HRFlow Mobile' })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: 'HRFlow Mobile' })).toBeVisible();
     await page.goto('/portfolio');
     await page.getByLabel('Technology').selectOption({ label: 'Kubernetes' });
     await page.getByRole('button', { name: 'Apply filters' }).click();
-    await expect(page.getByRole('link', { name: 'Acquia BLT Multisite to AWS EKS' })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: 'Acquia BLT Multisite to AWS EKS' })).toBeVisible();
   });
 
   test('featured projects and latest insights appear on the home page', async ({ page }) => {
@@ -50,7 +50,7 @@ test.describe('Views and search', () => {
   test('related services and related projects render on service pages', async ({ page }) => {
     await page.goto('/services/ai-engineering/rag-applications');
     await expect(page.getByRole('heading', { name: 'Related projects' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'HRFlow AI Knowledge Hub' })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: 'HRFlow AI Knowledge Hub' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Related services' })).toBeVisible();
     await expect(page.getByRole('navigation', { name: /AI Engineering services/ }).getByRole('link', { name: 'Retrieval-Augmented Generation (RAG)' })).toHaveAttribute('aria-current', 'page');
   });

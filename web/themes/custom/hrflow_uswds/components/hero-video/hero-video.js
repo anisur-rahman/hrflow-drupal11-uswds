@@ -41,7 +41,19 @@
         video.muted = true;
         video.addEventListener('playing', () => { video.classList.add('is-playing'); render(); });
         video.addEventListener('pause', render);
-        video.addEventListener('error', () => { control.hidden = true; }, true);
+        // Hide the control only when playback has truly failed. A <source>
+        // skipped because its media query does not match also fires "error",
+        // so individual source errors are ignored unless no source is left.
+        const failed = () => {
+          if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+            control.hidden = true;
+          }
+        };
+        video.addEventListener('error', failed);
+        const sources = video.querySelectorAll('source');
+        if (sources.length) {
+          sources[sources.length - 1].addEventListener('error', () => window.setTimeout(failed, 0));
+        }
         control.hidden = false;
         control.addEventListener('click', () => {
           userPaused = !video.paused;

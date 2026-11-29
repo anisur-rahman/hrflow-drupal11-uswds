@@ -44,6 +44,18 @@ test.describe('cinematic hero', () => {
     await expect(page.getByRole('button', { name: 'Play background video' })).toBeVisible();
   });
 
+  test('a skipped source does not hide the video control', async ({ page }) => {
+    // Browsers fire "error" on a <source> whose media query does not match.
+    // That must not be treated as a playback failure.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const control = page.getByRole('button', { name: 'Play background video' });
+    await expect(control).toBeVisible();
+    await page.locator('[data-cinematic-video] source[media]').dispatchEvent('error');
+    await page.waitForTimeout(100);
+    await expect(control).toBeVisible();
+  });
+
   test('loading the video causes no layout shift', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.addInitScript(() => {
