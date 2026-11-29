@@ -1,0 +1,30 @@
+uuid: 0d7be0ca-d857-4a81-9f53-0d807a2c3ac4
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_article_type
+field_name: field_article_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: article
+      label: Article
+    -
+      value: guide
+      label: Guide
+    -
+      value: field_note
+      label: 'Field note'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

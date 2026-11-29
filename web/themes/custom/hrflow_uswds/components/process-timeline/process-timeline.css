@@ -1,0 +1,13 @@
+.process-timeline { max-width: none; margin: 0; padding: 0; counter-reset: usa-numbered-list; }
+@media (min-width: 64em) {
+  .process-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0 2rem; }
+  .process-timeline .process-timeline__step { padding: 4.5rem 0 0; border-left: 0; border-top: 2px solid currentColor; }
+  .process-timeline .process-timeline__step::before { top: -1.4rem; left: 0; }
+  .process-timeline .process-timeline__step::after { display: none; }
+}
+.process-timeline .process-timeline__step { position: relative; padding-bottom: 2.5rem; border-color: currentColor; }
+.process-timeline .process-timeline__step::before { background: var(--hr-white); color: var(--hr-ink); box-shadow: 0 0 0 .25rem var(--hr-ink); font-weight: 800; }
+:is(.section--dark, .section--ink) .process-timeline .process-timeline__step::before { background: var(--hr-dark); color: var(--hr-white); box-shadow: 0 0 0 .25rem var(--hr-white); }
+:is(.section--light) .process-timeline .process-timeline__step::before { background: var(--hr-light); }
+.process-timeline__title { margin: 0 0 .5rem; font-size: 1.3rem; }
+.process-timeline__text { margin: 0; opacity: .85; line-height: 1.6; }

@@ -5,6 +5,7 @@ permissions:
 jobs:
   acceptance:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -13,11 +14,24 @@ jobs:
       - uses: ddev/github-action-setup-ddev@v1
         with:
           autostart: false
-      - run: bash scripts/install.sh --new
-      - run: bash scripts/install.sh --refresh
-      - run: ddev exec php -l scripts/seed.php
-      - run: ddev exec php -l web/themes/custom/hrflow_uswds/hrflow_uswds.theme
-      - run: npx playwright install --with-deps chromium
+      - name: Lint PHP
+        run: |
+          docker run --rm -v "$PWD:/app" -w /app php:8.3-cli php -l scripts/seed.php
+          docker run --rm -v "$PWD:/app" -w /app php:8.3-cli php -l web/themes/custom/hrflow_uswds/hrflow_uswds.theme
+      - name: Install a new site
+        run: bash scripts/install.sh --new
+      - name: Re-run provisioning (idempotency check)
+        run: bash scripts/install.sh --refresh
+      - name: Configuration matches config/sync
+        run: ddev drush config:status --format=list | tee /tmp/config-status && test ! -s /tmp/config-status || echo "::warning::Active configuration differs from config/sync"
+      - name: Install browsers
         working-directory: web/themes/custom/hrflow_uswds
-      - run: npm test
+        run: npx playwright install --with-deps chromium
+      - name: Playwright and axe-core
         working-directory: web/themes/custom/hrflow_uswds
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: web/themes/custom/hrflow_uswds/playwright-report

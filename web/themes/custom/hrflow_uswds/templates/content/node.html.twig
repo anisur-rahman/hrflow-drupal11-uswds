@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * Node display. Teasers render the bundle's card component; full pages render
+ * Layout Builder output or fields, with an optional sidebar and listings.
+ */
+#}
+{% if card %}
+  {% set component = card.component %}
+  {% include 'hrflow_uswds:' ~ component with card|filter((v, k) => k != 'component') only %}
+{% else %}
+  <article{{ attributes.addClass('node', 'node--' ~ node.bundle|clean_class) }}>
+    {{ title_prefix }}{{ title_suffix }}
+    {% set has_aside = aside.section|default([])|render|striptags|trim or technologies|default([]) %}
+    <div class="page-layout{{ has_aside ? ' page-layout--sidebar' : '' }}">
+      <div class="page-layout__main flow">
+        {{ content|without('field_hrflow_image', 'field_related_services', 'links') }}
+        {% if listing is defined and not contact_layout|default(false) %}
+          <section class="node__listing" aria-labelledby="listing-heading">
+            <h2 id="listing-heading" class="listing-heading">{{ listing_heading|default('Browse') }}</h2>
+            {{ listing }}
+          </section>
+        {% endif %}
+      </div>
+      {% if contact_layout|default(false) %}
+        <div class="node__form">
+          <h2>Tell us about your project</h2>
+          {{ listing }}
+        </div>
+      {% endif %}
+      {% if has_aside %}
+        <aside class="page-layout__aside" aria-label="Section">
+          {% if aside.section|default([])|render|striptags|trim %}<div class="aside-block">{{ aside.section }}</div>{% endif %}
+          {% if technologies|default([]) %}
+            <div class="aside-block">
+              <h2>Technologies</h2>
+              <ul class="tag-list">{% for technology in technologies %}<li><span class="usa-tag usa-tag--outline">{{ technology }}</span></li>{% endfor %}</ul>
+            </div>
+          {% endif %}
+          <div class="aside-block aside-cta">
+            <h2>Start a conversation</h2>
+            <p>Share the constraint you are working through and we will suggest a first step.</p>
+            <a class="usa-button" href="{{ path('<front>') }}contact">Discuss your project</a>
+          </div>
+        </aside>
+      {% endif %}
+    </div>
+    {% for block in after|default({}) %}
+      {% set rendered = block|render %}
+      {% if rendered|striptags|trim %}<div class="node__after">{{ rendered }}</div>{% endif %}
+    {% endfor %}
+  </article>
+{% endif %}

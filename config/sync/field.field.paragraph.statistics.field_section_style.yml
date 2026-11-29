@@ -1,0 +1,21 @@
+uuid: e7f34deb-6d71-433e-91f7-de0b9fcdb6f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_style
+    - paragraphs.paragraphs_type.statistics
+  module:
+    - options
+id: paragraph.statistics.field_section_style
+field_name: field_section_style
+entity_type: paragraph
+bundle: statistics
+label: Background
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

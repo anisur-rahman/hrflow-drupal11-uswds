@@ -1,0 +1,20 @@
+uuid: 47dcde5a-60e7-454a-bd25-24a003d701b7
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - hrflow_uswds
+id: hrflow_messages
+theme: hrflow_uswds
+region: highlighted
+weight: -10
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: ''
+  label_display: ''
+  provider: system
+visibility: {  }

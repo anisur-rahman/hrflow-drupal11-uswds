@@ -1,0 +1,103 @@
+[
+  {
+    "path": "/about",
+    "title": "About Us",
+    "type": "page",
+    "kicker": "Company",
+    "summary": "HRFlow Technologies is an independent engineering practice for organizations modernizing content platforms, AI workflows, cloud infrastructure and enterprise applications.",
+    "body": "<p>HRFlow Technologies works with teams that have outgrown their current platforms but cannot afford a disruptive rebuild. We plan modernization in stages, deliver working software early, and leave behind systems your own people can run.</p><p>We are a private consulting practice. We are not a government agency and are not affiliated with one, although we apply the same accessibility and quality standards that public-sector digital services follow, including WCAG 2.2 and the U.S. Web Design System.</p><h2>What we believe</h2><ul><li><strong>Show the work.</strong> Our portfolio links to public repositories, and each project states plainly what was built and what was not.</li><li><strong>Design for the hand-over.</strong> Documentation, configuration in version control and rehearsed runbooks are part of every delivery.</li><li><strong>Accessibility is engineering.</strong> It is designed, implemented and tested continuously, not checked at the end.</li><li><strong>Prefer reversible decisions.</strong> We test the riskiest assumption first and keep options open until evidence closes them.</li></ul>",
+    "sections": [
+      {"type": "statistics", "style": "dark", "kicker": "At a glance", "heading": "The practice in numbers", "items": [["7", "Practice areas"], ["35", "Service and practice pages"], ["8", "Public reference repositories"], ["4", "Delivery stages in every engagement"]]},
+      {"type": "two_column", "heading": "How we work with your team", "left": "<h3>Embedded, not outsourced</h3><p>We join your planning, use your tools and pair with your engineers. Decisions are written down where your team can find them later.</p>", "right": "<h3>Small, senior and accountable</h3><p>The people who scope the work do the work. You always know who is responsible for each deliverable and how it will be verified.</p>"},
+      {"type": "cta", "heading": "Start with a conversation", "text": "Tell us about the platform, deadline or decision in front of you.", "primary": ["Discuss Your Project", "node:/contact"], "secondary": ["See our approach", "node:/our-approach"]}
+    ]
+  },
+  {
+    "path": "/technology-stack",
+    "title": "Technology Stack",
+    "type": "page",
+    "kicker": "Company",
+    "listing": "technology",
+    "summary": "The platforms, languages, cloud services and quality tools we use, grouped by where they fit in a modern delivery.",
+    "body": "<p>We choose tools for the problem and the team that will maintain the result. The directory below lists the technologies we use in client-style work and in the public projects behind our portfolio, grouped by category. Each technology is a Drupal taxonomy term, so this list is maintained by editors and used to tag services and projects.</p><h2>How the pieces fit</h2><ul><li><strong>Publishing and workflow:</strong> Drupal, Layout Builder, Paragraphs and Single Directory Components.</li><li><strong>Applications and APIs:</strong> Python with FastAPI, PHP with Symfony, and Vue.js or React with TypeScript.</li><li><strong>Infrastructure:</strong> Docker, Kubernetes on Amazon EKS, ECS, Lambda and Terraform, delivered through GitHub Actions.</li><li><strong>AI:</strong> Amazon Bedrock or local models through Ollama, with pgvector for retrieval.</li><li><strong>Quality:</strong> Playwright, axe-core, PHPUnit and pytest on every change.</li></ul>"
+  },
+  {
+    "path": "/our-approach",
+    "title": "Our Approach",
+    "type": "page",
+    "kicker": "Company",
+    "summary": "Four stages, applied the same way whether the work is a Drupal migration, an AI assistant or a Kubernetes platform.",
+    "body": "<p>Every engagement follows the same rhythm: understand the problem, make the expensive decisions carefully, deliver in small verified steps, and transfer ownership. The detail changes with the technology; the discipline does not.</p>",
+    "sections": [
+      {"type": "process", "style": "light", "kicker": "Delivery stages", "heading": "Discover, design, deliver, transfer", "steps": [
+        ["Discover", "Interviews, system walkthroughs and data review. Output: a discovery brief with users, constraints, risks and how success will be measured."],
+        ["Design", "Architecture decisions recorded with alternatives considered, and a spike that tests the riskiest assumption. Output: an agreed first-release scope."],
+        ["Deliver", "Increments every one to two weeks with code review, automated tests, accessibility checks and a demo. Output: working software in a staging environment."],
+        ["Transfer", "Runbooks, admin training, a rehearsed release and a support plan. Output: a team that can operate the system without us."]
+      ]},
+      {"type": "features", "kicker": "Principles", "heading": "What stays constant", "items": [
+        ["Measure before optimizing.", "Baselines for performance, quality or accuracy come before tuning."],
+        ["Automate the checks.", "Tests, accessibility scans and security checks run on every change."],
+        ["Write decisions down.", "Architecture decision records explain why, not just what."],
+        ["Rehearse what can go wrong.", "Cutovers, rollbacks and restores are practised before they are needed."]
+      ]},
+      {"type": "faq", "heading": "Questions about how we work", "items": [
+        ["Do you work in fixed price or time and materials?", "Discovery is usually fixed scope. Delivery is planned in increments with an agreed budget and regular re-planning."],
+        ["How often will we see progress?", "At least every two weeks, as a working demonstration in a shared environment."],
+        ["What if priorities change mid-project?", "The backlog is re-prioritized with you at each increment; that flexibility is the point of working this way."]
+      ]}
+    ]
+  },
+  {
+    "path": "/portfolio",
+    "title": "Portfolio",
+    "type": "page",
+    "kicker": "Our work",
+    "listing": "portfolio",
+    "summary": "Public projects that demonstrate how we build, each linked to its repository and labelled with what it actually is.",
+    "body": "<p>These projects are working demonstrations, reference runbooks and proposed concepts published on GitHub. They use fictional organizations and sample data. Each case study states its status so you can judge the evidence yourself; none of them is presented as a client engagement or a production deployment.</p><p>Filter by status or technology to find the work closest to your situation.</p>"
+  },
+  {
+    "path": "/insights",
+    "title": "Insights",
+    "type": "page",
+    "kicker": "Resources",
+    "listing": "insights",
+    "summary": "Guides and field notes on migration, release engineering, AI evaluation and accessible delivery.",
+    "body": "<p>Practical writing from the work: what we check, in what order, and why. Articles are written for engineers and technical leads who have to make the decision or do the work.</p>"
+  },
+  {
+    "path": "/contact",
+    "title": "Contact Us",
+    "type": "page",
+    "kicker": "Contact",
+    "listing": "consultation",
+    "summary": "Tell us about your project. We reply by email, normally within two business days, with questions and a suggested first step.",
+    "seo": "Contact HRFlow Technologies about a Drupal, AI, cloud, software, SharePoint or mobile project.",
+    "body": "<h2>What happens next</h2><ol><li>We read your inquiry and reply by email with clarifying questions.</li><li>If it is a fit, we arrange a short call to understand the context.</li><li>We send a written proposal for a first step, usually a short discovery.</li></ol><h2>Before you write</h2><p>Please do not include passwords, credentials or confidential personal information in the form. We will ask for anything sensitive through an appropriate channel once an engagement is agreed.</p><p>Read how we handle your details in our <a href=\"/privacy\">Privacy Policy</a>.</p>"
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy Policy",
+    "type": "page",
+    "kicker": "Legal · Draft for review",
+    "summary": "How HRFlow Technologies collects, uses and protects information submitted through this website.",
+    "body": "<div class=\"content-notice\"><p><strong>Draft — requires business and legal review before publication.</strong> This text describes how the website is configured. It is not legal advice and has not been reviewed by counsel. Confirm each statement, add jurisdiction-specific terms and remove this notice before launch.</p></div><h2>Information we collect</h2><p>When you submit the project consultation form we collect your name, company name, email address, phone number if provided, the service area and budget range you select, your project description and your consent confirmation. Our web server also records standard technical logs such as IP address, browser type and pages requested.</p><h2>How we use it</h2><p>We use form submissions only to respond to your inquiry and to discuss a possible engagement. We do not sell personal information or use it for advertising.</p><h2>Where it is stored and for how long</h2><p>Submissions are stored in the website's database and sent by email to our consulting team. The site is configured to delete submissions automatically after 365 days. <em>[Confirm the hosting provider, email provider, their locations and the final retention period.]</em></p><h2>Cookies</h2><p>The public website does not set advertising or analytics cookies. Session cookies are used only when an administrator signs in. <em>[Update this section if analytics are added.]</em></p><h2>Your choices</h2><p>You can ask us to access, correct or delete the information you submitted by contacting us through the <a href=\"/contact\">contact form</a>. <em>[Add any rights required in the jurisdictions where you operate and the response timeframe.]</em></p><h2>Changes</h2><p>We will update this page when our practices change and show the date of the latest revision. <em>[Add the effective date.]</em></p>"
+  },
+  {
+    "path": "/terms",
+    "title": "Terms of Use",
+    "type": "page",
+    "kicker": "Legal · Draft for review",
+    "summary": "Terms that apply to using this website. Consulting engagements are governed by separate written agreements.",
+    "body": "<div class=\"content-notice\"><p><strong>Draft — requires business and legal review before publication.</strong> This placeholder outlines topics usually covered. It is not legal advice. Replace it with counsel-approved terms and remove this notice before launch.</p></div><h2>Use of this website</h2><p>You may browse this website and share links to its pages. Do not attempt to disrupt the site, access areas that are not public, or submit content that is unlawful or that you do not have the right to share.</p><h2>Information on this site</h2><p>Service descriptions, articles and portfolio case studies are provided for general information. Portfolio projects are public demonstrations, reference material or concepts as labelled on each page; they are not descriptions of client engagements or guarantees of results.</p><h2>Consulting engagements</h2><p>Any consulting work is governed by a separate written agreement that sets out scope, fees, ownership of work product, confidentiality and acceptance. Nothing on this website forms such an agreement.</p><h2>Third-party links</h2><p>Links to repositories and external sites are provided for convenience. We are not responsible for content on sites we do not control.</p><h2>Liability and governing law</h2><p><em>[Counsel to provide limitation of liability, disclaimer and governing law provisions.]</em></p>"
+  },
+  {
+    "path": "/accessibility",
+    "title": "Accessibility Statement",
+    "type": "page",
+    "kicker": "Legal · Draft for review",
+    "summary": "Our commitment to an accessible website, how we test it, known limitations and how to report a barrier.",
+    "body": "<div class=\"content-notice\"><p><strong>Draft — requires review before publication.</strong> The testing status below reflects automated checks only. Manual testing with assistive technology has not yet been completed, so this statement does not claim conformance.</p></div><h2>Our goal</h2><p>We aim for this website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA and to be usable with a keyboard, screen readers, screen magnification and voice control. As a private company we are not subject to Section 508, but we use its criteria and the U.S. Web Design System as references.</p><h2>How we test</h2><ul><li>Automated checks with axe-core run in Playwright on desktop, tablet and mobile viewports for representative pages on every change.</li><li>Keyboard navigation of the header, mega menu, video control, accordions and the consultation form is covered by automated tests.</li><li>Manual testing with VoiceOver, NVDA and JAWS, at 200% and 400% zoom, and with Windows high-contrast mode is planned before launch.</li></ul><h2>Design decisions that support access</h2><ul><li>A skip link, landmarks and a single, descriptive level-one heading on every page.</li><li>The home page background video starts paused for visitors who prefer reduced motion, can be paused at any time, and has no audio.</li><li>Text and interactive elements meet WCAG contrast ratios on black, white and gray backgrounds.</li><li>Form fields have visible labels, required fields are identified in text, and errors are described next to the field and summarized at the top of the form.</li></ul><h2>Known limitations</h2><p>Some portfolio screenshots are images of application interfaces; their alternative text describes the screen rather than every detail. <em>[Update this list after manual testing.]</em></p><h2>Report a barrier</h2><p>If you encounter a barrier, tell us what page you were on, what you were trying to do and the browser or assistive technology you used. Use the <a href=\"/contact\">contact form</a> and we will respond and work on a fix.</p><p><em>[Add the date this statement was last reviewed.]</em></p>"
+  }
+]

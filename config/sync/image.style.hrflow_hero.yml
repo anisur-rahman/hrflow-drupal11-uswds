@@ -1,0 +1,15 @@
+uuid: eea09fe9-7ae6-4f08-be60-13fa3e423760
+langcode: en
+status: true
+dependencies: {  }
+name: hrflow_hero
+label: 'Hero (1920 wide)'
+effects:
+  34a011bd-d206-442b-8872-739197158120:
+    uuid: 34a011bd-d206-442b-8872-739197158120
+    id: image_scale
+    weight: 0
+    data:
+      width: 1920
+      height: null
+      upscale: false

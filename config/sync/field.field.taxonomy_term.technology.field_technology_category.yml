@@ -1,0 +1,21 @@
+uuid: 258df536-7b6c-49a7-9ebe-64994070b016
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_technology_category
+    - taxonomy.vocabulary.technology
+  module:
+    - options
+id: taxonomy_term.technology.field_technology_category
+field_name: field_technology_category
+entity_type: taxonomy_term
+bundle: technology
+label: Category
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

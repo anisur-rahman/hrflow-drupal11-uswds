@@ -1,14 +1,19 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Sidebar navigation
+description: USWDS side navigation for section siblings or related pages.
 status: stable
 props:
   type: object
   required: [items]
   properties:
-    label:
-      title: Label
-      type: string
+    label: {title: Accessible label, type: string}
+    heading: {title: Visible heading, type: string}
     items:
       title: Items
       type: array
-      items: {type: object}
+      items:
+        type: object
+        properties:
+          url: {type: string}
+          label: {type: string}
+          current: {type: boolean}

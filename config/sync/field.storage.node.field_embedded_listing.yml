@@ -1,0 +1,36 @@
+uuid: e9ba0662-46fb-4008-b947-b067a4f0b944
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_embedded_listing
+field_name: field_embedded_listing
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: portfolio
+      label: 'Portfolio listing'
+    -
+      value: insights
+      label: 'Insights listing'
+    -
+      value: technology
+      label: 'Technology directory'
+    -
+      value: services
+      label: 'Services directory'
+    -
+      value: consultation
+      label: 'Project consultation form'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

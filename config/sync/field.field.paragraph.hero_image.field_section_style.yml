@@ -1,0 +1,21 @@
+uuid: 798c1167-5f7b-433b-893d-f3090aa209d3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_style
+    - paragraphs.paragraphs_type.hero_image
+  module:
+    - options
+id: paragraph.hero_image.field_section_style
+field_name: field_section_style
+entity_type: paragraph
+bundle: hero_image
+label: Background
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

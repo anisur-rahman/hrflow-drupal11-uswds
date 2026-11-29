@@ -1,0 +1,42 @@
+uuid: d6a94c6e-c93a-4c4a-80ce-fea9ef72ebc8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.landing.body
+    - field.field.node.landing.field_hero_headline
+    - field.field.node.landing.field_hero_mobile
+    - field.field.node.landing.field_hero_video
+    - field.field.node.landing.field_hero_webm
+    - field.field.node.landing.field_hrflow_image
+    - field.field.node.landing.field_kicker
+    - field.field.node.landing.field_primary_cta
+    - field.field.node.landing.field_related_services
+    - field.field.node.landing.field_secondary_cta
+    - field.field.node.landing.field_sections
+    - field.field.node.landing.field_seo_description
+    - field.field.node.landing.field_summary
+    - field.field.node.landing.field_technology_tags
+    - node.type.landing
+id: node.landing.teaser
+targetEntityType: node
+bundle: landing
+mode: teaser
+content: {  }
+hidden:
+  body: true
+  field_hero_headline: true
+  field_hero_mobile: true
+  field_hero_video: true
+  field_hero_webm: true
+  field_hrflow_image: true
+  field_kicker: true
+  field_primary_cta: true
+  field_related_services: true
+  field_secondary_cta: true
+  field_sections: true
+  field_seo_description: true
+  field_summary: true
+  field_technology_tags: true
+  links: true

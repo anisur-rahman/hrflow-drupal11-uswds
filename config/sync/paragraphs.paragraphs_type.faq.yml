@@ -1,0 +1,10 @@
+uuid: 2d7d90eb-94fa-4d2e-a5f5-d3cc57fff76b
+langcode: en
+status: true
+dependencies: {  }
+id: faq
+label: 'FAQ Accordion'
+icon_uuid: null
+icon_default: null
+description: 'Questions and answers in a USWDS accordion.'
+behavior_plugins: {  }

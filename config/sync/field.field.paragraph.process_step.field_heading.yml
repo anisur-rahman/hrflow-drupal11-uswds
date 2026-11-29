@@ -1,0 +1,19 @@
+uuid: 3483518b-eb44-47bb-9915-639ef4978c69
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.process_step
+id: paragraph.process_step.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: process_step
+label: Step
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,21 @@
+uuid: 57531b7e-9369-45bd-a1cc-eb77e2273139
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1noCXlegCr5HFehQRF1ViXy1jhU1jZ_sNN99a8Sj5jo
+id: front
+label: 'Front page'
+tags:
+  title: '[site:name] | AI, Cloud and Drupal Engineering'
+  description: 'HRFlow Technologies helps enterprises modernize with AI engineering, cloud and DevOps, Drupal and secure software development.'
+  canonical_url: '[site:url]'
+  og_url: '[site:url]'
+  og_title: '[site:name]'
+  og_description: 'Enterprise engineering for AI, cloud, Drupal and digital modernization.'
+  schema_organization_type: Organization
+  schema_organization_name: '[site:name]'
+  schema_organization_url: '[site:url]'
+  schema_organization_description: '[site:slogan]'
+  schema_organization_same_as: 'https://github.com/anisur-rahman'
+  shortlink: '[site:url]'

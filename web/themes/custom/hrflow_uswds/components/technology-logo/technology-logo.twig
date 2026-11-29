@@ -1,4 +1,13 @@
-<li class="platform-item">
-  {% if image|default('') %}<img src="{{ image }}" alt="" loading="lazy" width="36" height="36">{% endif %}
-  <span>{{ name }}</span>
+{% set words = name|split(' ') %}
+{% set monogram = words|length > 1 ? (words[0]|first ~ words[1]|first) : name|slice(0, 2) %}
+<li class="tech-tile">
+  {% if image|default('') %}
+    <img class="tech-tile__logo" src="{{ image }}" alt="" loading="lazy" width="40" height="40">
+  {% else %}
+    <span class="tech-tile__mark" aria-hidden="true">{{ monogram|upper }}</span>
+  {% endif %}
+  <span class="tech-tile__text">
+    {% if url|default('') %}<a class="tech-tile__name" href="{{ url }}">{{ name }}</a>{% else %}<span class="tech-tile__name">{{ name }}</span>{% endif %}
+    {% if category|default('') %}<span class="tech-tile__category">{{ category }}</span>{% endif %}
+  </span>
 </li>

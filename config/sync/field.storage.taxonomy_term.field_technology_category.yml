@@ -1,0 +1,42 @@
+uuid: 7ae38e13-17f8-465a-9042-6662ff5aab96
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - taxonomy
+id: taxonomy_term.field_technology_category
+field_name: field_technology_category
+entity_type: taxonomy_term
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: platform
+      label: 'Content platforms'
+    -
+      value: language
+      label: 'Languages and frameworks'
+    -
+      value: cloud
+      label: 'Cloud and infrastructure'
+    -
+      value: ai
+      label: 'AI and data'
+    -
+      value: microsoft
+      label: 'Microsoft 365 and Adobe'
+    -
+      value: mobile
+      label: Mobile
+    -
+      value: quality
+      label: 'Quality and delivery'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

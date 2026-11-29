@@ -1,43 +1,21 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Cinematic hero
+description: Full-bleed background video hero with poster fallback, gradient shade, accessible pause control and reduced-motion support.
 status: stable
 props:
   type: object
   required: [headline]
   properties:
-    headline:
-      title: Headline
-      type: string
-    subtitle:
-      title: Subtitle
-      type: string
-    mp4:
-      title: Mp4
-      type: string
-    webm:
-      title: Webm
-      type: string
-    poster:
-      title: Poster
-      type: string
-    placeholder:
-      title: Placeholder
-      type: boolean
-    nested:
-      title: Nested
-      type: boolean
-    primary:
-      title: Primary
-      type: object
-      properties:
-        url: {type: string}
-        label: {type: string}
-    secondary:
-      title: Secondary
-      type: object
-      properties:
-        url: {type: string}
-        label: {type: string}
+    headline: {title: Headline, type: string}
+    subtitle: {title: Supporting text, type: string}
+    kicker: {title: Eyebrow, type: string}
+    mp4: {title: MP4 URL, type: string}
+    mp4_mobile: {title: Mobile MP4 URL, type: string}
+    webm: {title: WebM URL, type: string}
+    poster: {title: Poster image URL, type: string}
+    nested: {title: Rendered inside page content (h2 heading), type: boolean}
+    primary: {type: object, properties: {url: {type: string}, label: {type: string}}}
+    secondary: {type: object, properties: {url: {type: string}, label: {type: string}}}
 libraryOverrides:
   dependencies:
     - core/drupal

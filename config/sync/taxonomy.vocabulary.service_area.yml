@@ -1,0 +1,9 @@
+uuid: a07b9ff3-6b29-42aa-8f20-1498be943aa0
+langcode: en
+status: true
+dependencies: {  }
+name: 'Service areas'
+vid: service_area
+description: 'Practice areas used to group services in the directory and mega menu.'
+weight: 0
+new_revision: false

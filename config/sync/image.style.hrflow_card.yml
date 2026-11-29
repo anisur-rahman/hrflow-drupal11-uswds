@@ -1,0 +1,15 @@
+uuid: e6d2741b-9bf3-42df-a0bb-2ab9f1b60cd2
+langcode: en
+status: true
+dependencies: {  }
+name: hrflow_card
+label: 'Card (800×500)'
+effects:
+  87edd43b-73ce-4edc-82e3-10fab67a07e8:
+    uuid: 87edd43b-73ce-4edc-82e3-10fab67a07e8
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 800
+      height: 500
+      anchor: center-top

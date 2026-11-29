@@ -1,0 +1,50 @@
+uuid: 6b5b78d3-78bf-416a-9406-a8c0d054832b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.project.body
+    - field.field.node.project.field_architecture
+    - field.field.node.project.field_featured
+    - field.field.node.project.field_hrflow_image
+    - field.field.node.project.field_implementation
+    - field.field.node.project.field_kicker
+    - field.field.node.project.field_lessons
+    - field.field.node.project.field_primary_cta
+    - field.field.node.project.field_problem
+    - field.field.node.project.field_project_status
+    - field.field.node.project.field_related_services
+    - field.field.node.project.field_repository
+    - field.field.node.project.field_screenshots
+    - field.field.node.project.field_sections
+    - field.field.node.project.field_seo_description
+    - field.field.node.project.field_solution
+    - field.field.node.project.field_summary
+    - field.field.node.project.field_technology_tags
+    - node.type.project
+id: node.project.teaser
+targetEntityType: node
+bundle: project
+mode: teaser
+content: {  }
+hidden:
+  body: true
+  field_architecture: true
+  field_featured: true
+  field_hrflow_image: true
+  field_implementation: true
+  field_kicker: true
+  field_lessons: true
+  field_primary_cta: true
+  field_problem: true
+  field_project_status: true
+  field_related_services: true
+  field_repository: true
+  field_screenshots: true
+  field_sections: true
+  field_seo_description: true
+  field_solution: true
+  field_summary: true
+  field_technology_tags: true
+  links: true

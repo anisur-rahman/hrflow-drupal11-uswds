@@ -1,0 +1,24 @@
+uuid: 434c74ee-1a79-4f18-8fba-1feede0e6fa4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.two_column.field_anchor
+    - field.field.paragraph.two_column.field_heading
+    - field.field.paragraph.two_column.field_kicker
+    - field.field.paragraph.two_column.field_secondary_text
+    - field.field.paragraph.two_column.field_section_style
+    - field.field.paragraph.two_column.field_section_text
+    - paragraphs.paragraphs_type.two_column
+id: paragraph.two_column.default
+targetEntityType: paragraph
+bundle: two_column
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_kicker: true
+  field_secondary_text: true
+  field_section_style: true
+  field_section_text: true

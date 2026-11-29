@@ -1,0 +1,13 @@
+links:
+  -
+    path: /
+    priority: '1.0'
+    changefreq: weekly
+  -
+    path: /services
+    priority: '0.8'
+    changefreq: monthly
+  -
+    path: /solutions
+    priority: '0.6'
+    changefreq: monthly

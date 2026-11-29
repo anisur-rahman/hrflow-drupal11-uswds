@@ -1,10 +1,15 @@
-<nav class="usa-breadcrumb grid-container" aria-label="Breadcrumb">
-  <ol class="usa-breadcrumb__list">
-    {% for item in trail %}
-      <li class="usa-breadcrumb__list-item">
-        {% if item.url %}<a class="usa-breadcrumb__link" href="{{ item.url }}"><span>{{ item.label }}</span></a>
-        {% else %}<span aria-current="page">{{ item.label }}</span>{% endif %}
-      </li>
-    {% endfor %}
-  </ol>
+<nav class="usa-breadcrumb site-breadcrumb" aria-label="Breadcrumb">
+  <div class="grid-container">
+    <ol class="usa-breadcrumb__list">
+      {% for item in trail %}
+        <li class="usa-breadcrumb__list-item{{ loop.last and not item.url ? ' usa-current' : '' }}">
+          {% if item.url and not loop.last %}
+            <a class="usa-breadcrumb__link" href="{{ item.url }}"><span>{{ item.label }}</span></a>
+          {% else %}
+            <span aria-current="page">{{ item.label }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
 </nav>

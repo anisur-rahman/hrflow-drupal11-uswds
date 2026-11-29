@@ -1,0 +1,24 @@
+uuid: 0a11226a-ec05-45c7-830f-bf72c0a2db5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hero_webm
+    - media.type.video
+    - paragraphs.paragraphs_type.hero_video
+id: paragraph.hero_video.field_hero_webm
+field_name: field_hero_webm
+entity_type: paragraph
+bundle: hero_video
+label: 'Video (WebM)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      video: video
+field_type: entity_reference

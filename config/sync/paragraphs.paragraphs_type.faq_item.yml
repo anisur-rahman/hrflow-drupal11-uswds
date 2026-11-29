@@ -1,0 +1,10 @@
+uuid: 5f59bff9-9f30-47f4-a407-6212313770e2
+langcode: en
+status: true
+dependencies: {  }
+id: faq_item
+label: 'FAQ item'
+icon_uuid: null
+icon_default: null
+description: 'Question and answer (used inside FAQ Accordion).'
+behavior_plugins: {  }

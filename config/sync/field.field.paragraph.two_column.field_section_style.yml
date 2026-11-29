@@ -1,0 +1,21 @@
+uuid: 7469d9a0-bc2e-43bd-8b11-3a760357a922
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_style
+    - paragraphs.paragraphs_type.two_column
+  module:
+    - options
+id: paragraph.two_column.field_section_style
+field_name: field_section_style
+entity_type: paragraph
+bundle: two_column
+label: Background
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

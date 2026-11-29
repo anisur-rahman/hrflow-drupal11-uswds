@@ -1,0 +1,21 @@
+uuid: 2cb5984a-f0f7-428b-b98c-d08a90c969be
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_style
+    - paragraphs.paragraphs_type.project_showcase
+  module:
+    - options
+id: paragraph.project_showcase.field_section_style
+field_name: field_section_style
+entity_type: paragraph
+bundle: project_showcase
+label: Background
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

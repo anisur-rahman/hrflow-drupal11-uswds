@@ -1,0 +1,10 @@
+uuid: 21bb8357-fe7b-4d4d-96f9-ef314ce3e19d
+langcode: en
+status: true
+dependencies: {  }
+id: two_column
+label: 'Two Column Content'
+icon_uuid: null
+icon_default: null
+description: 'Two columns of formatted text.'
+behavior_plugins: {  }

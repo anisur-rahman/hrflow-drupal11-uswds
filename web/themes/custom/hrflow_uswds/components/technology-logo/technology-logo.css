@@ -1,0 +1,11 @@
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hr-line); border-left: 1px solid var(--hr-line); }
+.tech-tile { display: flex; align-items: center; gap: 1rem; margin: 0; padding: 1.35rem 1.25rem; border-right: 1px solid var(--hr-line); border-bottom: 1px solid var(--hr-line); transition: background-color .25s var(--hr-ease), color .25s; }
+.tech-tile:hover { background: var(--hr-ink); color: var(--hr-white); }
+.tech-tile__mark { display: grid; place-items: center; flex: 0 0 2.75rem; height: 2.75rem; border: 2px solid currentColor; font-size: .9rem; font-weight: 900; letter-spacing: -.02em; }
+.tech-tile__logo { flex: 0 0 2.5rem; filter: grayscale(1); }
+.tech-tile__text { display: flex; flex-direction: column; min-width: 0; }
+.tech-tile__name { font-weight: 800; color: inherit; text-decoration: none; }
+a.tech-tile__name:hover { text-decoration: underline; }
+.tech-tile__category { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+:is(.section--dark, .section--ink) .tech-grid, :is(.section--dark, .section--ink) .tech-tile { border-color: var(--hr-line-dark); }
+:is(.section--dark, .section--ink) .tech-tile:hover { background: var(--hr-white); color: var(--hr-black); }

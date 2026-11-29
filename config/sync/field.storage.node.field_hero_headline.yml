@@ -1,0 +1,21 @@
+uuid: f4717ead-bae3-4977-b488-35a5908a5ca9
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_hero_headline
+field_name: field_hero_headline
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

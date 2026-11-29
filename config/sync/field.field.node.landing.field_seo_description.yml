@@ -1,0 +1,19 @@
+uuid: 42dbcdbe-229d-4843-b765-48c8a40289ff
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_seo_description
+    - node.type.landing
+id: node.landing.field_seo_description
+field_name: field_seo_description
+entity_type: node
+bundle: landing
+label: 'Search description'
+description: 'Meta and Open Graph description, up to about 160 characters. The summary is used when empty.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

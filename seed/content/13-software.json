@@ -1,0 +1,172 @@
+[
+  {
+    "path": "/services/software-development",
+    "title": "Software Development",
+    "type": "service",
+    "area": "Software Development",
+    "featured": true,
+    "summary": "Business applications, internal tools and APIs in Python, PHP, Vue.js and React, built with tests, typed interfaces and accessible front ends.",
+    "technologies": ["Python", "FastAPI", "PHP", "Vue.js", "React", "TypeScript", "PostgreSQL"],
+    "related": ["/services/cloud-devops/ci-cd", "/services/mobile-development", "/services/ai-engineering"],
+    "body": "<p>Most enterprise software is a workflow: a form, an approval, a record, a report. We build those workflows as maintainable applications with a typed API, a clear data model and a front end that works with a keyboard and a screen reader.</p><p>We choose the stack for the team that will own it. Python and FastAPI suit data-heavy services and AI integration; PHP and Symfony suit teams already running Drupal; Vue.js and React cover interactive front ends. Every project ships with automated tests, containerized environments and documentation.</p>",
+    "sections": [
+      {"type": "service_grid", "kicker": "Software development services", "heading": "Choose where to start", "items": ["/services/software-development/python", "/services/software-development/php", "/services/software-development/vue-js", "/services/software-development/react", "/services/software-development/api-development"]},
+      {"type": "process", "heading": "How an application engagement runs", "steps": [
+        ["Workflow mapping", "Walk through the work people do today and the records it produces."],
+        ["Data and API design", "Define the data model and API contract before building screens."],
+        ["Iterative delivery", "Ship working slices every one to two weeks with tests and demos."],
+        ["Handover", "Documentation, runbooks and a deployment pipeline your team owns."]
+      ]},
+      {"type": "faq", "heading": "Software development questions", "items": [
+        ["Do you build from scratch or extend existing systems?", "Both. We often extend an existing system with a new API or interface rather than replacing it."],
+        ["Who owns the code?", "Ownership is set out in the engagement agreement. Our default is that clients own the code written for them."],
+        ["How do you make applications accessible?", "Semantic HTML, keyboard testing, automated axe-core checks in CI and manual screen reader review of key journeys."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/software-development/python",
+    "title": "Python Development",
+    "type": "service",
+    "area": "Software Development",
+    "summary": "Typed Python services with FastAPI, SQLAlchemy and Pydantic for business data, document processing and AI integration.",
+    "technologies": ["Python", "FastAPI", "PostgreSQL", "pytest", "Docker"],
+    "related": ["/services/software-development/api-development", "/services/ai-engineering/machine-learning", "/services/sharepoint-eforms/adobe-eforms"],
+    "body": "<p>Python is our default for services that process data or documents, call AI models or need a fast, well-documented HTTP API. We use FastAPI with Pydantic models for validation, SQLAlchemy for data access, and pytest for unit and integration tests.</p><p>Our public projects show this stack in practice: an <a href=\"/portfolio/hrflow-python-vue3\">HR management application</a> with a Vue 3 front end, an <a href=\"/portfolio/hrflow-adobe-multipage-forms\">Adobe forms submission API</a> and the <a href=\"/portfolio/hrflow-ai-knowledge-hub\">AI Knowledge Hub</a> back end.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Typed APIs.", "FastAPI services with request and response models and generated OpenAPI documentation."],
+        ["Data layer.", "SQLAlchemy models, migrations and transaction handling for consistent writes."],
+        ["Background processing.", "Queues and workers for documents, imports and scheduled jobs."],
+        ["Test suite.", "pytest coverage of business rules, API contracts and database behaviour."]
+      ]},
+      {"type": "process", "heading": "Python delivery", "steps": [
+        ["Contract", "Agree endpoints, schemas and error responses."],
+        ["Implement", "Build services with validation and transactions."],
+        ["Test", "Unit, integration and contract tests in CI."],
+        ["Package", "Containerize and deploy with health checks."]
+      ]},
+      {"type": "faq", "heading": "Python questions", "items": [
+        ["FastAPI or Django?", "FastAPI for APIs and services; Django when you need its admin and full-stack conventions."],
+        ["Can Python integrate with our PHP or Drupal site?", "Yes, through REST or GraphQL APIs, queues or shared databases where appropriate."],
+        ["How do you handle long-running tasks?", "With queue-backed workers so API requests stay fast."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/software-development/php",
+    "title": "PHP Development",
+    "type": "service",
+    "area": "Software Development",
+    "summary": "Modern PHP 8 applications, Symfony components and Drupal modules with static analysis, tests and Composer-managed dependencies.",
+    "technologies": ["PHP", "Symfony", "Composer", "PHPUnit", "Drupal"],
+    "related": ["/services/drupal/drupal-development", "/services/software-development/api-development", "/services/hosting-support/maintenance"],
+    "body": "<p>PHP 8 is a fast, typed language with a mature ecosystem. We write PHP with strict types, dependency injection and static analysis, whether the code is a Drupal module, a Symfony service or an integration layer between systems.</p><p>For legacy PHP applications we add tests around existing behaviour first, then refactor in small steps, upgrade the PHP version and move dependencies under Composer.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Custom modules and services.", "Drupal modules and Symfony services with clear interfaces and dependency injection."],
+        ["Legacy modernization.", "Characterization tests, incremental refactoring and PHP version upgrades."],
+        ["Integrations.", "Typed clients for external APIs with retries, logging and timeouts."],
+        ["Quality tooling.", "PHPUnit, PHPStan and coding-standard checks in the pipeline."]
+      ]},
+      {"type": "process", "heading": "PHP engagement", "steps": [
+        ["Review", "Assess code, dependencies and PHP version support."],
+        ["Protect", "Add tests around behaviour that must not change."],
+        ["Improve", "Refactor and upgrade in small, reviewed steps."],
+        ["Automate", "Run analysis and tests on every pull request."]
+      ]},
+      {"type": "faq", "heading": "PHP questions", "items": [
+        ["Can you upgrade an application from PHP 7?", "Yes. We use static analysis to find incompatibilities and upgrade behind tests."],
+        ["Do you work outside Drupal?", "Yes. We build Symfony applications and standalone PHP services."],
+        ["How do you secure PHP applications?", "Input validation, parameterized queries, output escaping, dependency auditing and least-privilege configuration."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/software-development/vue-js",
+    "title": "Vue.js Development",
+    "type": "service",
+    "area": "Software Development",
+    "summary": "Vue 3 and TypeScript interfaces for dashboards, forms and internal tools, built on typed API clients and accessible components.",
+    "technologies": ["Vue.js", "TypeScript", "JavaScript", "Node.js", "Playwright"],
+    "related": ["/services/software-development/python", "/services/software-development/react", "/services/software-development/api-development"],
+    "body": "<p>Vue 3 with the Composition API and TypeScript is a productive choice for interactive business applications. We build Vue front ends with typed API clients, form validation that mirrors server rules, and components that follow accessible patterns for dialogs, menus and tables.</p><p>Our <a href=\"/portfolio/hrflow-python-vue3\">HRFlow Python and Vue 3</a> and <a href=\"/portfolio/hrflow-ai-knowledge-hub\">AI Knowledge Hub</a> projects both use Vue 3 front ends over FastAPI services.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Application shell.", "Vue 3, Vite and TypeScript with routing, state and authentication."],
+        ["Accessible components.", "Forms, tables and dialogs with keyboard support and correct ARIA."],
+        ["Typed API layer.", "Clients generated or written from the OpenAPI contract."],
+        ["Browser tests.", "Playwright journeys for the workflows that matter most."]
+      ]},
+      {"type": "process", "heading": "Vue delivery", "steps": [
+        ["Design", "Agree screens, states and the API contract."],
+        ["Build", "Implement views and components with TypeScript."],
+        ["Test", "Component and end-to-end tests across browsers."],
+        ["Release", "Static builds deployed through the pipeline."]
+      ]},
+      {"type": "faq", "heading": "Vue.js questions", "items": [
+        ["Vue or React?", "Both are excellent. We follow your team's experience; for new teams Vue is often quicker to learn."],
+        ["Can Vue be used inside Drupal?", "Yes, for interactive widgets. For full pages we usually prefer Twig components for performance and accessibility."],
+        ["Do you use a component library?", "When it is accessible and themeable. Otherwise we build a small library on design tokens."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/software-development/react",
+    "title": "React Development",
+    "type": "service",
+    "area": "Software Development",
+    "summary": "React and TypeScript applications with predictable state, accessible components and tests that follow real user journeys.",
+    "technologies": ["React", "TypeScript", "JavaScript", "Node.js", "Playwright"],
+    "related": ["/services/software-development/vue-js", "/services/software-development/api-development", "/services/sharepoint-eforms/spfx"],
+    "body": "<p>React is widely used for complex interfaces and is the basis of SharePoint Framework web parts. We build React applications in TypeScript with clear data-fetching patterns, components that meet accessibility guidelines, and tests that exercise behaviour rather than implementation details.</p><p>We also bring React skills to SharePoint: SPFx web parts are React components deployed into Microsoft 365.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Application architecture.", "Routing, data fetching, caching and error handling patterns."],
+        ["Component library.", "Accessible, documented components built on design tokens."],
+        ["Performance budget.", "Bundle analysis, code splitting and lazy loading."],
+        ["Testing.", "Unit tests for logic and Playwright tests for journeys."]
+      ]},
+      {"type": "process", "heading": "React delivery", "steps": [
+        ["Plan", "Agree architecture, state management and the API contract."],
+        ["Build", "Implement features as tested components."],
+        ["Optimize", "Measure performance and accessibility on real devices."],
+        ["Release", "Deploy through CI with preview environments for review."]
+      ]},
+      {"type": "faq", "heading": "React questions", "items": [
+        ["Do you use Next.js?", "When server rendering or routing conventions help. For internal tools a Vite single-page app is often enough."],
+        ["Can you take over an existing React codebase?", "Yes. We start with an audit, add tests around critical paths and improve incrementally."],
+        ["How do you ensure accessibility in React?", "Semantic elements first, tested keyboard behaviour, focus management and automated axe checks."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/software-development/api-development",
+    "title": "API Development",
+    "type": "service",
+    "area": "Software Development",
+    "summary": "Well-documented REST and GraphQL APIs with explicit contracts, versioning, authentication and monitoring.",
+    "technologies": ["REST", "GraphQL", "OpenAPI", "FastAPI", "PHP", "Node.js"],
+    "related": ["/services/software-development/python", "/services/ai-engineering/agentic-ai", "/services/hosting-support/security"],
+    "body": "<p>An API is a promise to every system that calls it. We design the contract first, in OpenAPI or a GraphQL schema, review it with the teams who will consume it, and only then implement. Contracts are tested in CI so that accidental breaking changes fail the build.</p><p>Every API we deliver includes authentication, rate limiting, structured errors, request logging and documentation that consumers can read without asking us.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["API contract.", "OpenAPI or GraphQL schema reviewed with consumers before implementation."],
+        ["Secure implementation.", "Authentication, authorization, input validation and rate limits."],
+        ["Versioning policy.", "How changes are introduced, deprecated and communicated."],
+        ["Developer documentation.", "Reference docs, examples and a sandbox environment."]
+      ]},
+      {"type": "process", "heading": "API delivery", "steps": [
+        ["Design", "Model resources and operations with consumers."],
+        ["Contract test", "Generate tests and mocks from the contract."],
+        ["Implement", "Build endpoints that satisfy the contract."],
+        ["Operate", "Monitor latency, errors and usage per consumer."]
+      ]},
+      {"type": "faq", "heading": "API questions", "items": [
+        ["REST or GraphQL?", "REST for stable resource APIs and broad compatibility; GraphQL when many clients need different shapes of the same data."],
+        ["Can Drupal be the API?", "Yes. Drupal's JSON:API module exposes content with its access rules intact."],
+        ["How do you avoid breaking consumers?", "Contract tests in CI, additive changes by default and versioned breaking changes with a deprecation period."]
+      ]}
+    ]
+  }
+]

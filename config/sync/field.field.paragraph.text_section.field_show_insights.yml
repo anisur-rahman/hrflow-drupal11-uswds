@@ -1,0 +1,21 @@
+uuid: b0b4de8a-e3f8-4bdc-b976-b9e9d94820ca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_insights
+    - paragraphs.paragraphs_type.text_section
+id: paragraph.text_section.field_show_insights
+field_name: field_show_insights
+entity_type: paragraph
+bundle: text_section
+label: 'Show the latest insights'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,36 +1,36 @@
-{% import _self as navigation %}
-{% macro links(items) %}
-  <ul class="usa-list usa-list--unstyled">
-    {% for item in items %}
-      <li>
-        {{ link(item.title, item.url, item.in_active_trail and not item.below ? {'class': 'in-active-trail'} : {}) }}
-        {% if item.below %}{{ _self.links(item.below) }}{% endif %}
-      </li>
-    {% endfor %}
-  </ul>
-{% endmacro %}
-
-<ul class="usa-nav__primary usa-accordion site-nav-list">
+<ul class="mega-nav" data-mega-nav>
   {% for item in items %}
-    {% set panel = 'hrflow-menu-' ~ loop.index %}
-    <li class="usa-nav__primary-item">
+    {% set panel = 'hrflow-mega-' ~ loop.index %}
+    {% set current = item.in_active_trail ? ' is-active-trail' : '' %}
+    <li class="mega-nav__item{{ item.below ? ' mega-nav__item--parent' : '' }}">
       {% if item.below %}
-        <button type="button" class="usa-accordion__button usa-nav__link" data-menu-trigger aria-expanded="false" aria-controls="{{ panel }}">{{ item.title }} <span aria-hidden="true">+</span></button>
-        <div id="{{ panel }}" class="usa-megamenu site-mega" data-menu-panel>
-          <div class="grid-container">
-            {{ link(item.title ~ ' overview', item.url, {class: 'mega-overview'}) }}
-            <ul class="mega-grid usa-list usa-list--unstyled">
+        <button type="button" class="mega-nav__link mega-nav__trigger{{ current }}" aria-expanded="false" aria-controls="{{ panel }}" data-menu-trigger>
+          {{ item.title }}<span class="mega-nav__chevron" aria-hidden="true"></span>
+        </button>
+        <div id="{{ panel }}" class="mega-panel" data-menu-panel>
+          <div class="grid-container mega-panel__inner">
+            <div class="mega-panel__intro">
+              <p class="mega-panel__title">{{ item.title }}</p>
+              {{ link('View all ' ~ item.title|lower, item.url, {class: ['text-link', 'mega-panel__all']}) }}
+            </div>
+            <ul class="mega-panel__columns">
               {% for group in item.below %}
-                <li>
-                  {{ link(group.title, group.url, {class: 'mega-heading'}) }}
-                  {% if group.below %}{{ navigation.links(group.below) }}{% endif %}
+                <li class="mega-panel__group">
+                  {{ link(group.title, group.url, {class: ['mega-panel__heading'] }) }}
+                  {% if group.below %}
+                    <ul class="mega-panel__links">
+                      {% for child in group.below %}
+                        <li>{{ link(child.title, child.url, {class: child.in_active_trail ? ['is-active-trail'] : []}) }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
                 </li>
               {% endfor %}
             </ul>
           </div>
         </div>
       {% else %}
-        {{ link(item.title, item.url, {class: 'usa-nav__link'}) }}
+        {{ link(item.title, item.url, {class: ['mega-nav__link', item.in_active_trail ? 'is-active-trail' : '']}) }}
       {% endif %}
     </li>
   {% endfor %}

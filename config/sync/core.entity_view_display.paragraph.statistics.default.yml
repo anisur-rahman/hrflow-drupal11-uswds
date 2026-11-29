@@ -1,0 +1,24 @@
+uuid: 2c3ab9d8-0d48-41ea-bd2b-500807cecb58
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.statistics.field_anchor
+    - field.field.paragraph.statistics.field_heading
+    - field.field.paragraph.statistics.field_kicker
+    - field.field.paragraph.statistics.field_section_style
+    - field.field.paragraph.statistics.field_section_text
+    - field.field.paragraph.statistics.field_statistic_items
+    - paragraphs.paragraphs_type.statistics
+id: paragraph.statistics.default
+targetEntityType: paragraph
+bundle: statistics
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_kicker: true
+  field_section_style: true
+  field_section_text: true
+  field_statistic_items: true

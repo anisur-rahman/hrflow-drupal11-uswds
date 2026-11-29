@@ -1,10 +1,20 @@
-<div class="interior-hero{{ nested|default(false) ? ' interior-hero--nested' : '' }}">
-  <div class="{{ nested|default(false) ? '' : 'grid-container' }} interior-hero-row">
-    <div>
-      {% if nested|default(false) %}<h2>{{ title }}</h2>{% else %}<h1>{{ title }}</h1>{% endif %}
-      {% if summary|default('') %}<p>{{ summary }}</p>{% endif %}
-      {% if action.url|default('') %}<a class="usa-button" href="{{ action.url }}">{{ action.label }}</a>{% endif %}
+{% set nested = nested|default(false) %}
+<div class="page-hero{{ image|default('') ? ' page-hero--image' : '' }}{{ nested ? ' page-hero--nested' : '' }}">
+  <div class="grid-container page-hero__inner">
+    <div class="page-hero__text">
+      {% if kicker|default('') %}<p class="page-hero__kicker">{{ kicker }}</p>{% endif %}
+      {% if nested %}<h2 class="page-hero__title">{{ title }}</h2>{% else %}<h1 class="page-hero__title">{{ title }}</h1>{% endif %}
+      {% if summary|default('') %}<p class="page-hero__summary">{{ summary }}</p>{% endif %}
+      {% if meta|default('') %}<p class="page-hero__meta">{{ meta }}</p>{% endif %}
+      {% if action.url|default('') or secondary.url|default('') %}
+        <div class="page-hero__actions">
+          {% if action.url|default('') %}<a class="usa-button button-light" href="{{ action.url }}">{{ action.label }}</a>{% endif %}
+          {% if secondary.url|default('') %}<a class="usa-button button-inverse" href="{{ secondary.url }}">{{ secondary.label }}</a>{% endif %}
+        </div>
+      {% endif %}
     </div>
-    {% if image|default('') %}<img src="{{ image }}" alt="{{ alt|default('') }}">{% endif %}
+    {% if image|default('') %}
+      <figure class="page-hero__media"><img src="{{ image }}" alt="{{ alt|default('') }}" width="1200" height="900" fetchpriority="high"></figure>
+    {% endif %}
   </div>
 </div>

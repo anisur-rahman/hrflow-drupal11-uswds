@@ -1,0 +1,52 @@
+// USWDS settings: the HRFlow black-and-white token set.
+// Hex values map to USWDS system tokens:
+//   #1b1b1b gray-90 · #565c65 gray-cool-60 · #f0f0f0 gray-5 · #000 black · #fff white
+@use "uswds-core" with (
+  $theme-image-path: "../img",
+  $theme-font-path: "../fonts",
+  $theme-show-notifications: false,
+  $theme-show-compile-warnings: false,
+
+  $theme-font-type-sans: "public-sans",
+  $theme-font-role-heading: "sans",
+  $theme-font-role-body: "sans",
+  $theme-font-role-ui: "sans",
+  $theme-font-role-alt: "sans",
+  $theme-style-body-element: true,
+  $theme-body-font-size: "sm",
+  $theme-body-line-height: 5,
+  $theme-global-paragraph-styles: true,
+  $theme-global-link-styles: true,
+  $theme-global-content-styles: true,
+
+  $theme-color-base-lightest: "gray-5",
+  $theme-color-base-lighter: "gray-10",
+  $theme-color-base-light: "gray-cool-30",
+  $theme-color-base: "gray-cool-60",
+  $theme-color-base-dark: "gray-cool-70",
+  $theme-color-base-darker: "gray-90",
+  $theme-color-base-darkest: "black",
+  $theme-color-base-ink: "gray-90",
+  $theme-color-primary-lighter: "gray-5",
+  $theme-color-primary-light: "gray-cool-30",
+  $theme-color-primary: "gray-90",
+  $theme-color-primary-vivid: "black",
+  $theme-color-primary-dark: "black",
+  $theme-color-primary-darker: "black",
+  $theme-link-color: "gray-90",
+  $theme-link-visited-color: "gray-90",
+  $theme-link-hover-color: "gray-cool-60",
+  $theme-link-active-color: "black",
+  $theme-focus-color: "blue-40v",
+  $theme-focus-width: 1,
+  $theme-focus-offset: 0.5,
+
+  $theme-button-border-radius: 0,
+  $theme-card-border-radius: 0,
+  $theme-input-max-width: "none",
+  $theme-header-max-width: "widescreen",
+  $theme-grid-container-max-width: "widescreen",
+  $theme-site-margins-width: 4,
+  $theme-site-margins-mobile-width: 2,
+  $theme-hero-image: "../images/hero-poster.jpg"
+);

@@ -1,0 +1,19 @@
+uuid: c4a8fecb-0bbb-4b7a-ad46-e8c48d58b30f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.video_section
+id: paragraph.video_section.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: video_section
+label: Heading
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

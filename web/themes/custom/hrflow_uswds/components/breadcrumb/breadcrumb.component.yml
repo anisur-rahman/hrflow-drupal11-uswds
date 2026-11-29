@@ -1,5 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Breadcrumb
+description: USWDS breadcrumb on the dark page band. The final item is the current page.
 status: stable
 props:
   type: object
@@ -8,4 +9,8 @@ props:
     trail:
       title: Trail
       type: array
-      items: {type: object}
+      items:
+        type: object
+        properties:
+          label: {type: string}
+          url: {type: string}

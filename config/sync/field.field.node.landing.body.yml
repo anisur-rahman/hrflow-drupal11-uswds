@@ -1,0 +1,24 @@
+uuid: 7022246b-c1be-4bd6-afb6-ed48b0b017f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.landing
+  module:
+    - text
+id: node.landing.body
+field_name: body
+entity_type: node
+bundle: landing
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

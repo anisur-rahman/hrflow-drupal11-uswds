@@ -1,0 +1,24 @@
+uuid: 353fd101-4739-472a-8ed8-67d45245b9a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_related_services
+    - node.type.insight
+    - node.type.service
+id: node.insight.field_related_services
+field_name: field_related_services
+entity_type: node
+bundle: insight
+label: 'Related services'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      service: service
+field_type: entity_reference

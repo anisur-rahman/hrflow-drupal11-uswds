@@ -1,16 +1,18 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Site header
+description: Site masthead with brand and the primary navigation slot. Transparent over the cinematic hero when immersive.
 status: stable
 props:
   type: object
   required: [home_url]
   properties:
-    home_url:
-      title: Home url
-      type: string
-    immersive:
-      title: Immersive
-      type: boolean
+    home_url: {title: Home URL, type: string}
+    immersive: {title: Overlay the hero, type: boolean}
+    site_name: {title: Site name, type: string}
 slots:
   navigation:
-    title: Drupal menu
+    title: Primary navigation (Drupal main menu)
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

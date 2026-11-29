@@ -1,0 +1,5 @@
+{# One search result: content type, linked title and summary. #}
+<p class="search-result__type">{{ fields.type.content|striptags|trim }}</p>
+<h3>{{ fields.title.content }}</h3>
+{% set summary = fields.field_summary.content|default('')|striptags|trim %}
+{% if summary %}<p>{{ summary }}</p>{% endif %}

@@ -1,0 +1,16 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block header %}
+  {% if heading or kicker %}
+    <header class="section__header{{ listing is defined ? ' section__header--split' : '' }} reveal">
+      <div>
+        {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+        {% if heading %}<h2 class="section__title" id="{{ heading_id }}">{{ heading }}</h2>{% endif %}
+      </div>
+      {% if listing is defined and text %}<div class="lead">{{ text }}</div>{% endif %}
+    </header>
+  {% endif %}
+{% endblock %}
+{% block body %}
+  {% if text and listing is not defined %}<div class="prose feature-list reveal">{{ text }}</div>{% endif %}
+  {% if listing is defined %}<div class="reveal">{{ listing }}</div>{% endif %}
+{% endblock %}

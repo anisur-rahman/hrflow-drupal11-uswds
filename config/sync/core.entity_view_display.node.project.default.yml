@@ -1,0 +1,72 @@
+uuid: 1ca2d78a-b395-4ab5-be86-c095c8fe4d1a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.project.body
+    - field.field.node.project.field_architecture
+    - field.field.node.project.field_featured
+    - field.field.node.project.field_hrflow_image
+    - field.field.node.project.field_implementation
+    - field.field.node.project.field_kicker
+    - field.field.node.project.field_lessons
+    - field.field.node.project.field_primary_cta
+    - field.field.node.project.field_problem
+    - field.field.node.project.field_project_status
+    - field.field.node.project.field_related_services
+    - field.field.node.project.field_repository
+    - field.field.node.project.field_screenshots
+    - field.field.node.project.field_sections
+    - field.field.node.project.field_seo_description
+    - field.field.node.project.field_solution
+    - field.field.node.project.field_summary
+    - field.field.node.project.field_technology_tags
+    - node.type.project
+  module:
+    - entity_reference_revisions
+    - layout_builder
+    - text
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.project.default
+targetEntityType: node
+bundle: project
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_architecture: true
+  field_featured: true
+  field_hrflow_image: true
+  field_implementation: true
+  field_kicker: true
+  field_lessons: true
+  field_primary_cta: true
+  field_problem: true
+  field_project_status: true
+  field_related_services: true
+  field_repository: true
+  field_screenshots: true
+  field_seo_description: true
+  field_solution: true
+  field_summary: true
+  field_technology_tags: true
+  layout_builder__layout: true
+  links: true

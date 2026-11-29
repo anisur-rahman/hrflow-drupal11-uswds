@@ -1,0 +1,21 @@
+uuid: 68ef7b72-4df2-4ffb-9b91-eed76c69c5d3
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: rpwvgyEURXLz_JjgMCrkS1rUv-0k3L79BpO-ReN7fDI
+id: node
+label: Content
+tags:
+  title: '[node:title] | [site:name]'
+  description: '[node:field_seo_description]'
+  canonical_url: '[node:url]'
+  og_type: website
+  og_url: '[node:url]'
+  og_title: '[node:title]'
+  og_description: '[node:field_seo_description]'
+  og_updated_time: '[node:changed:html_datetime]'
+  schema_web_page_type: WebPage
+  schema_web_page_name: '[node:title]'
+  schema_web_page_description: '[node:field_seo_description]'
+  schema_web_page_url: '[node:url]'

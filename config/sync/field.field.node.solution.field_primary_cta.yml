@@ -1,0 +1,23 @@
+uuid: 6289b7cf-df23-4f9d-945f-6ff87f64c815
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_primary_cta
+    - node.type.solution
+  module:
+    - link
+id: node.solution.field_primary_cta
+field_name: field_primary_cta
+entity_type: node
+bundle: solution
+label: 'Primary action'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

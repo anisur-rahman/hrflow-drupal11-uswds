@@ -1,0 +1,23 @@
+uuid: 97becd87-0a08-4785-8d12-65d1f3946125
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project
+  module:
+    - node
+id: hrflow_project
+label: 'Portfolio projects'
+type: 'canonical_entities:node'
+pattern: '/portfolio/[node:title]'
+selection_criteria:
+  56353aaa-7132-420d-912d-94ffed000642:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      project: project
+selection_logic: and
+weight: 0
+relationships: {  }

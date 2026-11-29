@@ -1,0 +1,11 @@
+uuid: 1b182fee-e601-4f48-a73c-e2aec134f262
+langcode: en
+status: true
+dependencies: {  }
+name: Project
+type: project
+description: 'A portfolio project with a structured case study.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

@@ -1,0 +1,11 @@
+{# Insight article: readable measure, then the latest insights. #}
+<article{{ attributes.addClass('node', 'node--insight', 'article') }}>
+  {{ title_prefix }}{{ title_suffix }}
+  <div class="article__body">
+    {{ content|without('field_hrflow_image', 'field_related_services', 'links', 'field_technology_tags') }}
+  </div>
+  {% for block in after|default({}) %}
+    {% set rendered = block|render %}
+    {% if rendered|striptags|trim %}<div class="node__after">{{ rendered }}</div>{% endif %}
+  {% endfor %}
+</article>

@@ -1,0 +1,11 @@
+uuid: b3a9ed01-5a69-4187-8efe-d423f5fd87f9
+langcode: en
+status: true
+dependencies: {  }
+name: Solution
+type: solution
+description: 'A cross-practice delivery pattern. Layout Builder is enabled.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

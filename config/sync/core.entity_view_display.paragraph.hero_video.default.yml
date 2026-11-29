@@ -1,0 +1,32 @@
+uuid: 60420acf-7698-4879-98d6-81785623e46d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero_video.field_anchor
+    - field.field.paragraph.hero_video.field_heading
+    - field.field.paragraph.hero_video.field_hero_video
+    - field.field.paragraph.hero_video.field_hero_webm
+    - field.field.paragraph.hero_video.field_hrflow_image
+    - field.field.paragraph.hero_video.field_kicker
+    - field.field.paragraph.hero_video.field_primary_cta
+    - field.field.paragraph.hero_video.field_secondary_cta
+    - field.field.paragraph.hero_video.field_section_style
+    - field.field.paragraph.hero_video.field_section_text
+    - paragraphs.paragraphs_type.hero_video
+id: paragraph.hero_video.default
+targetEntityType: paragraph
+bundle: hero_video
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_hero_video: true
+  field_hero_webm: true
+  field_hrflow_image: true
+  field_kicker: true
+  field_primary_cta: true
+  field_secondary_cta: true
+  field_section_style: true
+  field_section_text: true

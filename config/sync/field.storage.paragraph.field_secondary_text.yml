@@ -1,0 +1,19 @@
+uuid: 82c055fc-0a3b-4c24-9e0f-384346f9d20b
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_secondary_text
+field_name: field_secondary_text
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

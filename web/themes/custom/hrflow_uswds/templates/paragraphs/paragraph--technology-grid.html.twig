@@ -1,0 +1,8 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block body %}
+  <ul class="tech-grid reveal" aria-label="{{ heading|default('Technologies') }}">
+    {% for technology in technologies %}
+      {% include 'hrflow_uswds:technology-logo' with technology only %}
+    {% endfor %}
+  </ul>
+{% endblock %}

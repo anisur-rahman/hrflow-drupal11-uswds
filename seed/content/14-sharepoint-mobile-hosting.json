@@ -1,0 +1,310 @@
+[
+  {
+    "path": "/services/sharepoint-eforms",
+    "title": "SharePoint Online",
+    "type": "service",
+    "area": "SharePoint and eForms",
+    "menu_title": "SharePoint and eForms",
+    "featured": true,
+    "summary": "Intranets, document libraries and request forms on SharePoint Online, provisioned as code and organized around how people find information.",
+    "technologies": ["SharePoint Online", "Microsoft 365", "PnP PowerShell", "SharePoint Framework (SPFx)", "Adobe Acrobat"],
+    "related": ["/services/ai-engineering/rag-applications", "/services/software-development/react", "/services/hosting-support/consulting"],
+    "body": "<p>SharePoint Online works well when sites, libraries and permissions are designed around tasks rather than org charts. We plan the information architecture with the people who use it, then provision sites, navigation, lists, forms and branding from version-controlled definitions so the build can be repeated and reviewed.</p><p>This practice also covers migration from file shares and older SharePoint versions, SharePoint Framework development for custom web parts, and Adobe electronic forms for processes that require a PDF record. See our <a href=\"/portfolio/hrflow-sharepoint-intranet\">SharePoint employee portal</a> for a provisioned-as-code example.</p>",
+    "sections": [
+      {"type": "service_grid", "kicker": "SharePoint and eForms services", "heading": "Choose where to start", "items": ["/services/sharepoint-eforms/sharepoint-migration", "/services/sharepoint-eforms/spfx", "/services/sharepoint-eforms/adobe-eforms"]},
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Information architecture.", "Hub and site structure, navigation, content types and metadata."],
+        ["Provisioning as code.", "PnP PowerShell scripts and JSON definitions for repeatable site builds."],
+        ["Request forms.", "List-backed forms for leave, IT support, expenses and similar workflows."],
+        ["Governance.", "Permission model, site lifecycle and owner responsibilities documented."]
+      ]},
+      {"type": "faq", "heading": "SharePoint questions", "items": [
+        ["Can SharePoint replace our shared drives?", "Often, yes, with libraries organized by purpose, metadata for findability and a migration that removes duplicates."],
+        ["Why provision sites with code?", "So that test and production match, changes are reviewed and new sites follow the same standard."],
+        ["Can AI answer questions from SharePoint content?", "Yes, with retrieval that respects SharePoint permissions. We design those integrations carefully."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/sharepoint-eforms/sharepoint-migration",
+    "title": "SharePoint Migration",
+    "type": "service",
+    "area": "SharePoint and eForms",
+    "summary": "Move file shares and older SharePoint sites into SharePoint Online with cleaned-up structure, mapped permissions and verified content.",
+    "technologies": ["SharePoint Online", "PnP PowerShell", "Microsoft 365"],
+    "related": ["/services/drupal/drupal-7-migration", "/services/hosting-support/consulting", "/services/sharepoint-eforms/spfx"],
+    "body": "<p>A SharePoint migration is a chance to leave behind years of duplicated folders, broken permissions and orphaned sites. We inventory the source, agree what moves and what is archived, map permissions to groups rather than individuals, and verify the result before users are switched over.</p><p>Migrations are run in waves, with each department's owners reviewing their content in the new structure before the old location becomes read-only.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Source inventory.", "Sites, libraries, sizes, owners, permissions and last-modified activity."],
+        ["Target design.", "Site and library structure, metadata and group-based permissions."],
+        ["Wave plan.", "Migration batches with owners, dates and acceptance checks."],
+        ["Verification.", "File counts, permission checks and owner sign-off per wave."]
+      ]},
+      {"type": "process", "heading": "Migration waves", "steps": [
+        ["Inventory", "Scan sources and identify stale, duplicate and sensitive content."],
+        ["Design", "Agree the target structure and permission model with owners."],
+        ["Migrate", "Move content in waves and verify each one."],
+        ["Retire", "Set sources to read-only, then archive on an agreed date."]
+      ]},
+      {"type": "faq", "heading": "Migration questions", "items": [
+        ["Will links to documents break?", "Links inside documents may. We report affected files and redirect where SharePoint allows."],
+        ["Can we keep version history?", "For SharePoint sources, usually yes. For file shares, the current version is migrated."],
+        ["How do you handle sensitive content?", "We flag it during inventory and agree handling with your records and security owners before moving it."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/sharepoint-eforms/spfx",
+    "title": "SharePoint Framework (SPFx)",
+    "type": "service",
+    "area": "SharePoint and eForms",
+    "summary": "Custom SharePoint and Teams web parts and extensions in React and TypeScript, packaged, tested and deployed through your app catalog.",
+    "technologies": ["SharePoint Framework (SPFx)", "React", "TypeScript", "Microsoft 365"],
+    "related": ["/services/software-development/react", "/services/sharepoint-eforms", "/services/software-development/api-development"],
+    "body": "<p>When out-of-the-box web parts are not enough, the SharePoint Framework lets you add custom components that run inside SharePoint pages and Microsoft Teams with the user's own permissions.</p><p>We build SPFx web parts and extensions in React and TypeScript, call Microsoft Graph and your own APIs securely, follow Fluent UI accessibility patterns and deploy packages through a pipeline to the tenant or site app catalog.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Web parts and extensions.", "React components with property panes and responsive layouts."],
+        ["Secure data access.", "Microsoft Graph and API calls with scoped permissions."],
+        ["Packaging pipeline.", "Automated builds and deployment to the app catalog."],
+        ["Admin guide.", "Installation, configuration and update instructions."]
+      ]},
+      {"type": "process", "heading": "SPFx delivery", "steps": [
+        ["Requirements", "Confirm a custom component is needed and what it must do."],
+        ["Build", "Develop and test in the SharePoint workbench."],
+        ["Package", "Bundle and version the solution package."],
+        ["Deploy", "Release to the app catalog with admin approval of API permissions."]
+      ]},
+      {"type": "faq", "heading": "SPFx questions", "items": [
+        ["Will custom web parts survive SharePoint updates?", "SPFx is Microsoft's supported extensibility model; we keep packages on supported SPFx versions."],
+        ["Can the same web part run in Teams?", "Yes. SPFx components can be exposed as Teams tabs and personal apps."],
+        ["Do web parts need admin approval?", "Deployment and Graph permissions require tenant admin approval, which we plan for."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/sharepoint-eforms/adobe-eforms",
+    "title": "Adobe eForms",
+    "type": "service",
+    "area": "SharePoint and eForms",
+    "summary": "Accessible, validated multi-page PDF forms with calculations and secure submission to your database or workflow.",
+    "technologies": ["Adobe Acrobat", "AcroForms", "Python", "FastAPI", "PostgreSQL"],
+    "related": ["/services/software-development/python", "/services/sharepoint-eforms", "/services/ai-engineering/generative-ai"],
+    "body": "<p>Some processes still need a PDF: a signed record, an offline workflow or a regulatory format. Adobe AcroForms can validate fields, calculate values, guide users page by page and submit data to a server, without a forms server product.</p><p>We author forms with meaningful field names, tooltips and tab order for screen readers, add Acrobat JavaScript for validation and calculation, and build the receiving API so every submission is validated again on the server and stored in one transaction. Our <a href=\"/portfolio/hrflow-adobe-multipage-forms\">five-page onboarding form</a> demonstrates the approach.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Form authoring.", "Multi-page AcroForms with validation, calculations and conditional fields."],
+        ["Accessibility tagging.", "Tooltips, reading order, tab order and tagged structure for assistive technology."],
+        ["Submission API.", "A server endpoint that re-validates and stores data transactionally."],
+        ["Web equivalent.", "An HTML version of the same form for users who cannot use Acrobat."]
+      ]},
+      {"type": "process", "heading": "Forms delivery", "steps": [
+        ["Analyse", "Review the paper or legacy form and the data it must produce."],
+        ["Author", "Build fields, validation and navigation in Acrobat."],
+        ["Integrate", "Connect submission to the API and database."],
+        ["Test", "Check calculations, validation and screen reader behaviour."]
+      ]},
+      {"type": "faq", "heading": "eForms questions", "items": [
+        ["Do users need Acrobat Pro?", "No. Filling and submitting works in the free Acrobat Reader; authoring needs Acrobat Pro."],
+        ["Are PDF forms accessible?", "They can be, when tagged and tested. We also offer an HTML version of the same form."],
+        ["Can forms work offline?", "Yes. Users can fill and save offline, then submit when connected."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/mobile-development",
+    "title": "Mobile Development",
+    "type": "service",
+    "area": "Mobile Development",
+    "featured": true,
+    "summary": "Native iOS and Android applications designed for small screens, unreliable connections and the realities of field work.",
+    "technologies": ["Swift", "SwiftUI", "Kotlin", "Jetpack Compose", "REST"],
+    "related": ["/services/software-development/api-development", "/services/hosting-support/security", "/services/software-development"],
+    "body": "<p>Mobile users work in bright light, with one hand, on slow networks and with interruptions. We design for those conditions first: offline-capable data, short tasks, large touch targets and support for platform accessibility features such as Dynamic Type, VoiceOver and TalkBack.</p><p>We build native applications with Swift and SwiftUI on iOS and Kotlin with Jetpack Compose on Android, backed by the same APIs as your web applications. Our <a href=\"/portfolio/hrflow-mobile\">HRFlow Mobile concept</a> shows how we would extend an HR platform to field staff.</p>",
+    "sections": [
+      {"type": "service_grid", "kicker": "Mobile services", "heading": "Choose a platform", "items": ["/services/mobile-development/ios", "/services/mobile-development/android"]},
+      {"type": "process", "heading": "How a mobile engagement runs", "steps": [
+        ["Field research", "Observe where and how the app will be used."],
+        ["Prototype", "Test interactive prototypes on real devices."],
+        ["Build", "Develop native apps against a stable API with automated tests."],
+        ["Release", "Store submission, staged rollout and crash monitoring."]
+      ]},
+      {"type": "faq", "heading": "Mobile questions", "items": [
+        ["Native or cross-platform?", "Native gives the best accessibility and platform integration. Cross-platform can suit simpler apps with one team; we discuss the trade-off openly."],
+        ["Can the app work offline?", "Yes. We store data locally and synchronize with conflict handling when connected."],
+        ["Do you publish to the app stores?", "We prepare and submit builds under your developer accounts and handle review feedback."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/mobile-development/ios",
+    "title": "iOS Development",
+    "type": "service",
+    "area": "Mobile Development",
+    "summary": "Swift and SwiftUI applications for iPhone and iPad that respect platform conventions and accessibility settings.",
+    "technologies": ["Swift", "SwiftUI", "REST"],
+    "related": ["/services/mobile-development/android", "/services/software-development/api-development", "/services/hosting-support/security"],
+    "body": "<p>iOS users expect apps to behave like iOS: standard navigation, system gestures, Dynamic Type, Dark Mode and full VoiceOver support. SwiftUI makes much of that the default when used carefully.</p><p>We build iOS apps in Swift and SwiftUI with a clear separation between views, state and networking, secure storage in the Keychain, and unit and UI tests run on every change.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["SwiftUI application.", "Native screens with platform navigation and accessibility."],
+        ["Offline data.", "Local persistence and background synchronization."],
+        ["Secure storage.", "Credentials in the Keychain and certificate validation for APIs."],
+        ["Release pipeline.", "Automated builds, TestFlight distribution and App Store submission."]
+      ]},
+      {"type": "process", "heading": "iOS delivery", "steps": [
+        ["Design", "Native interaction patterns and accessibility from the start."],
+        ["Build", "Swift and SwiftUI with tested view models."],
+        ["Beta", "TestFlight builds with real users."],
+        ["Launch", "Phased release and crash monitoring."]
+      ]},
+      {"type": "faq", "heading": "iOS questions", "items": [
+        ["Which iOS versions do you support?", "Usually the current and previous major versions; we confirm against your users' devices."],
+        ["Can apps be distributed privately?", "Yes, through Apple Business Manager or enterprise distribution, depending on eligibility."],
+        ["How do you test accessibility?", "With VoiceOver, Dynamic Type at large sizes and the Accessibility Inspector."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/mobile-development/android",
+    "title": "Android Development",
+    "type": "service",
+    "area": "Mobile Development",
+    "summary": "Kotlin and Jetpack Compose applications that perform well across Android devices, screen sizes and network conditions.",
+    "technologies": ["Kotlin", "Jetpack Compose", "REST"],
+    "related": ["/services/mobile-development/ios", "/services/software-development/api-development", "/services/cloud-devops/ci-cd"],
+    "body": "<p>Android runs on a wide range of devices, from current flagships to older phones on slow networks. We build with Kotlin and Jetpack Compose, test on a representative device matrix and keep app size and battery use in check.</p><p>Apps support TalkBack, font scaling and high-contrast settings, store sensitive data with the Android Keystore and use the same API contracts as your web and iOS clients.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Compose application.", "Material-based screens adapted to your design system."],
+        ["Device coverage.", "Testing across screen sizes, Android versions and performance tiers."],
+        ["Secure storage.", "Keystore-backed credentials and encrypted local data."],
+        ["Release pipeline.", "Automated builds, internal testing tracks and staged Play Store rollout."]
+      ]},
+      {"type": "process", "heading": "Android delivery", "steps": [
+        ["Design", "Adapt the experience to Android conventions."],
+        ["Build", "Kotlin and Compose with tested view models."],
+        ["Test", "Device matrix, TalkBack and performance profiling."],
+        ["Launch", "Staged rollout with crash and ANR monitoring."]
+      ]},
+      {"type": "faq", "heading": "Android questions", "items": [
+        ["How many devices do you test on?", "A representative matrix agreed from your analytics, plus emulators for edge cases."],
+        ["Can the app be managed by our MDM?", "Yes. We support managed configurations and private Play Store distribution."],
+        ["Kotlin or Java?", "Kotlin for new work. We can maintain existing Java code and migrate gradually."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/hosting-support",
+    "title": "Hosting and Support",
+    "type": "service",
+    "area": "Hosting and Support",
+    "featured": true,
+    "summary": "Ongoing maintenance, security updates, monitoring and advice so your platforms stay current, secure and well understood.",
+    "technologies": ["Drupal", "AWS", "Docker", "GitHub Actions", "Composer"],
+    "related": ["/services/cloud-devops", "/services/drupal/drupal-10-upgrade", "/services/hosting-support/security"],
+    "body": "<p>Launch is the start of a platform's life, not the end of the project. Applications need security updates, dependency upgrades, monitoring, backups that are tested and someone who understands the system when something unexpected happens.</p><p>We provide support on hosting you control, whether that is a managed Drupal host such as Acquia or Pantheon, or your own AWS account. Agreements define response targets, maintenance windows, what is included and how changes are approved.</p>",
+    "sections": [
+      {"type": "service_grid", "kicker": "Hosting and support services", "heading": "Choose where to start", "items": ["/services/hosting-support/maintenance", "/services/hosting-support/security", "/services/hosting-support/consulting"]},
+      {"type": "process", "heading": "How support starts", "steps": [
+        ["Onboarding audit", "Review code, hosting, backups, monitoring and access."],
+        ["Stabilize", "Fix urgent risks and bring dependencies current."],
+        ["Routine", "Monthly maintenance window, reporting and backlog review."],
+        ["Improve", "Plan upgrades and improvements with your roadmap."]
+      ]},
+      {"type": "faq", "heading": "Support questions", "items": [
+        ["Do you host sites yourselves?", "We operate on infrastructure you own or contract, so you keep control of accounts, data and billing."],
+        ["Can you support a site you did not build?", "Yes. Onboarding starts with an audit so we understand the system before taking responsibility for it."],
+        ["What response times do you offer?", "Response targets are agreed per engagement based on the platform's criticality."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/hosting-support/maintenance",
+    "title": "Maintenance",
+    "type": "service",
+    "area": "Hosting and Support",
+    "summary": "Scheduled core, module and dependency updates, tested before release, with backups verified and a written record of every change.",
+    "technologies": ["Drupal", "Composer", "Drush", "GitHub Actions", "Playwright"],
+    "related": ["/services/hosting-support/security", "/services/drupal/drupal-10-upgrade", "/services/cloud-devops/ci-cd"],
+    "body": "<p>Small, regular updates are safer than large, occasional ones. Our maintenance service applies core and dependency updates on a schedule, runs the full test suite and visual checks in staging, and releases during an agreed window with a backup taken first.</p><p>Each month you receive a short report: what was updated, what was tested, any issues found and what we recommend next.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Included", "heading": "What maintenance covers", "items": [
+        ["Updates.", "Core, module, library and container base image updates."],
+        ["Testing.", "Automated tests and accessibility checks before every release."],
+        ["Backups.", "Backup schedule reviewed and restores tested periodically."],
+        ["Reporting.", "Monthly summary of changes, risks and recommendations."]
+      ]},
+      {"type": "process", "heading": "Monthly cycle", "steps": [
+        ["Update", "Apply updates on a branch and review changelogs."],
+        ["Test", "Run automated suites and spot-check editorial workflows."],
+        ["Release", "Deploy in the maintenance window with a fresh backup."],
+        ["Report", "Summarize what changed and what is coming."]
+      ]},
+      {"type": "faq", "heading": "Maintenance questions", "items": [
+        ["What about urgent security releases?", "Security releases are applied outside the regular cycle according to their severity."],
+        ["Do you update content?", "Maintenance covers the platform. Content changes can be added as a separate service."],
+        ["Are major upgrades included?", "Major version upgrades are planned separately so they get the testing they need."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/hosting-support/security",
+    "title": "Security",
+    "type": "service",
+    "area": "Hosting and Support",
+    "summary": "Security reviews, hardening, dependency monitoring and incident readiness for web platforms and the infrastructure behind them.",
+    "technologies": ["Drupal", "AWS", "Docker", "Terraform", "GitHub Actions"],
+    "related": ["/services/hosting-support/maintenance", "/services/cloud-devops/infrastructure-automation", "/services/ai-engineering/agentic-ai"],
+    "body": "<p>Most web compromises exploit known weaknesses: outdated components, excessive permissions, exposed secrets and weak configuration. We reduce that exposure systematically and make sure you can detect and respond when something goes wrong.</p><p>Reviews cover application code, configuration, user roles, hosting, network exposure, secrets handling and logging. Findings are ranked by risk with a clear remediation for each, and fixes are verified rather than assumed.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Security review.", "Ranked findings across code, configuration, infrastructure and access."],
+        ["Hardening.", "Least-privilege roles, secure headers, secrets management and network restrictions."],
+        ["Dependency monitoring.", "Automated alerts for vulnerable packages and container images."],
+        ["Incident readiness.", "Logging, alerting and an incident response runbook with contacts."]
+      ]},
+      {"type": "process", "heading": "Security engagement", "steps": [
+        ["Scope", "Agree systems, methods and rules of engagement."],
+        ["Review", "Assess code, configuration and infrastructure."],
+        ["Remediate", "Fix findings by risk and verify each fix."],
+        ["Prepare", "Set up monitoring and rehearse incident response."]
+      ]},
+      {"type": "faq", "heading": "Security questions", "items": [
+        ["Is this a penetration test?", "Our reviews are configuration and code focused. Where independent penetration testing is required, we coordinate with your chosen provider."],
+        ["Can you help with compliance frameworks?", "We map controls to your framework and provide evidence; certification remains with your organization and auditors."],
+        ["How quickly are Drupal security releases applied?", "Under a support agreement, according to the severity and the response targets agreed."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/hosting-support/consulting",
+    "title": "Technology Consulting",
+    "type": "service",
+    "area": "Hosting and Support",
+    "summary": "Independent advice on platform choices, architecture, vendor proposals and modernization roadmaps, grounded in hands-on delivery.",
+    "technologies": ["Drupal", "AWS", "SharePoint Online", "Amazon Bedrock"],
+    "related": ["/services/drupal", "/services/cloud-devops", "/services/ai-engineering"],
+    "body": "<p>Some decisions are expensive to reverse: choosing a CMS, committing to a cloud architecture, adopting an AI vendor or accepting a large proposal. We help you make them with evidence, comparing options against your requirements, constraints and team capacity.</p><p>Engagements are short and focused, and end with a written recommendation, the reasoning behind it and the risks of each alternative.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Options analysis.", "A comparison of approaches against agreed criteria."],
+        ["Architecture review.", "Assessment of an existing or proposed design, with risks ranked."],
+        ["Proposal review.", "An independent read of vendor proposals and estimates."],
+        ["Roadmap.", "A sequenced plan that delivers value early and reduces risk."]
+      ]},
+      {"type": "process", "heading": "Consulting engagement", "steps": [
+        ["Frame", "Agree the decision to be made and the criteria."],
+        ["Investigate", "Interview stakeholders and review systems and documents."],
+        ["Analyse", "Compare options and test critical assumptions."],
+        ["Recommend", "Present a written recommendation and next steps."]
+      ]},
+      {"type": "faq", "heading": "Consulting questions", "items": [
+        ["Are you tied to particular vendors?", "No. We are independent and recommend what fits your situation."],
+        ["Can you help write a request for proposals?", "Yes, including requirements, evaluation criteria and technical questions for bidders."],
+        ["Do you continue into delivery?", "If you choose. A consulting engagement does not commit you to further work."]
+      ]}
+    ]
+  }
+]

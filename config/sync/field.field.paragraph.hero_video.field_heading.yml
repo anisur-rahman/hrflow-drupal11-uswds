@@ -1,0 +1,19 @@
+uuid: 0a19033e-a37f-4215-ac07-8f625ca0be34
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.hero_video
+id: paragraph.hero_video.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: hero_video
+label: Heading
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

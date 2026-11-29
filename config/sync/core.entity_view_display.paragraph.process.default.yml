@@ -1,0 +1,24 @@
+uuid: 779b0eda-dd6e-441d-a423-6f537b1119fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.process.field_anchor
+    - field.field.paragraph.process.field_heading
+    - field.field.paragraph.process.field_kicker
+    - field.field.paragraph.process.field_section_style
+    - field.field.paragraph.process.field_section_text
+    - field.field.paragraph.process.field_steps
+    - paragraphs.paragraphs_type.process
+id: paragraph.process.default
+targetEntityType: paragraph
+bundle: process
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_kicker: true
+  field_section_style: true
+  field_section_text: true
+  field_steps: true

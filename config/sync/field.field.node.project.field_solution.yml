@@ -1,0 +1,22 @@
+uuid: 152a377e-57e2-4b32-90a4-f052c106351a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_solution
+    - node.type.project
+  module:
+    - text
+id: node.project.field_solution
+field_name: field_solution
+entity_type: node
+bundle: project
+label: 'Technical solution'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

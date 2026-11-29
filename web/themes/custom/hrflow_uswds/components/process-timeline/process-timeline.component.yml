@@ -1,5 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Process timeline
+description: Numbered engagement steps built on the USWDS process list.
 status: stable
 props:
   type: object
@@ -8,4 +9,8 @@ props:
     steps:
       title: Steps
       type: array
-      items: {type: string}
+      items:
+        type: object
+        properties:
+          title: {type: string}
+          text: {type: string}

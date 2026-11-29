@@ -1,0 +1,24 @@
+uuid: 439a47ae-c01a-4835-97f8-4a48a09b5fbc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hrflow_image
+    - media.type.image
+    - paragraphs.paragraphs_type.image_text
+id: paragraph.image_text.field_hrflow_image
+field_name: field_hrflow_image
+entity_type: paragraph
+bundle: image_text
+label: Image
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

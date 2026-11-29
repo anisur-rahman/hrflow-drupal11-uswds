@@ -1,13 +1,12 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Technology logo
+description: Technology tile. Shows an editor-supplied logo when present, otherwise a typographic monogram, so no third-party marks are bundled.
 status: stable
 props:
   type: object
   required: [name]
   properties:
-    name:
-      title: Name
-      type: string
-    image:
-      title: Image
-      type: string
+    name: {title: Name, type: string}
+    image: {title: Logo URL, type: string}
+    category: {title: Category, type: string}
+    url: {title: Link, type: string}

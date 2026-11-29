@@ -1,0 +1,19 @@
+uuid: 8d688c26-9298-4343-b3e7-e1c6307d5c5e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_problem
+field_name: field_problem
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

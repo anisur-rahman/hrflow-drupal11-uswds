@@ -1,0 +1,94 @@
+uuid: 5adf2f6f-4a06-447b-b288-8d1b9c729b2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.node.service.default
+    - core.entity_view_display.node.solution.default
+    - filter.format.basic_html
+    - media.type.image
+    - media.type.video
+    - node.type.insight
+    - node.type.landing
+    - node.type.page
+    - node.type.project
+    - node.type.service
+    - node.type.solution
+    - taxonomy.vocabulary.tags
+    - taxonomy.vocabulary.technology
+  module:
+    - contextual
+    - file
+    - filter
+    - layout_builder
+    - media
+    - navigation
+    - node
+    - path
+    - system
+    - taxonomy
+_core:
+  default_config_hash: og55Zu0F-q-X8zG0Ohrls49zws6IrmmosZS-30Es8vw
+id: content_editor
+label: 'Content editor'
+weight: 2
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'access media overview'
+  - 'access navigation'
+  - 'administer menu'
+  - 'administer url aliases'
+  - 'configure editable service node layout overrides'
+  - 'configure editable solution node layout overrides'
+  - 'create image media'
+  - 'create insight content'
+  - 'create landing content'
+  - 'create page content'
+  - 'create project content'
+  - 'create service content'
+  - 'create solution content'
+  - 'create terms in tags'
+  - 'create terms in technology'
+  - 'create url aliases'
+  - 'create video media'
+  - 'delete own files'
+  - 'delete own insight content'
+  - 'delete own landing content'
+  - 'delete own page content'
+  - 'delete own project content'
+  - 'delete own service content'
+  - 'delete own solution content'
+  - 'edit any image media'
+  - 'edit any insight content'
+  - 'edit any landing content'
+  - 'edit any page content'
+  - 'edit any project content'
+  - 'edit any service content'
+  - 'edit any solution content'
+  - 'edit any video media'
+  - 'edit own image media'
+  - 'edit own video media'
+  - 'edit terms in tags'
+  - 'edit terms in technology'
+  - 'revert all revisions'
+  - 'revert insight revisions'
+  - 'revert landing revisions'
+  - 'revert page revisions'
+  - 'revert project revisions'
+  - 'revert service revisions'
+  - 'revert solution revisions'
+  - 'use text format basic_html'
+  - 'view all media revisions'
+  - 'view all revisions'
+  - 'view insight revisions'
+  - 'view landing revisions'
+  - 'view own unpublished content'
+  - 'view page revisions'
+  - 'view project revisions'
+  - 'view service revisions'
+  - 'view solution revisions'
+  - 'view the administration theme'

@@ -1,0 +1,24 @@
+uuid: e64f4559-6267-45a0-b8e6-cf89bdff7ada
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.technology_grid.field_anchor
+    - field.field.paragraph.technology_grid.field_heading
+    - field.field.paragraph.technology_grid.field_kicker
+    - field.field.paragraph.technology_grid.field_section_style
+    - field.field.paragraph.technology_grid.field_section_text
+    - field.field.paragraph.technology_grid.field_technology_tags
+    - paragraphs.paragraphs_type.technology_grid
+id: paragraph.technology_grid.default
+targetEntityType: paragraph
+bundle: technology_grid
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_kicker: true
+  field_section_style: true
+  field_section_text: true
+  field_technology_tags: true

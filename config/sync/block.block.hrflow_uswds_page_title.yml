@@ -1,0 +1,20 @@
+uuid: f3494eca-b81d-4617-afca-1fb012a114bc
+langcode: en
+status: false
+dependencies:
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: hrflow_uswds_page_title
+theme: hrflow_uswds
+region: header
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

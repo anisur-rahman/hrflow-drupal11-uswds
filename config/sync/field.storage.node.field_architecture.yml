@@ -1,0 +1,19 @@
+uuid: f92ab5ad-1062-430b-acec-7d68d74536a1
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_architecture
+field_name: field_architecture
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,22 @@
+uuid: d449a62d-734d-4322-a6c3-f8796a412331
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_text
+    - paragraphs.paragraphs_type.project_showcase
+  module:
+    - text
+id: paragraph.project_showcase.field_section_text
+field_name: field_section_text
+entity_type: paragraph
+bundle: project_showcase
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

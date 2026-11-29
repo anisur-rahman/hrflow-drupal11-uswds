@@ -1,0 +1,24 @@
+uuid: 8e7b6d0d-8add-46aa-95aa-bd7bfb848b82
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_screenshots
+    - media.type.image
+    - node.type.project
+id: node.project.field_screenshots
+field_name: field_screenshots
+entity_type: node
+bundle: project
+label: Screenshots
+description: 'The first screenshot is used on the project card.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

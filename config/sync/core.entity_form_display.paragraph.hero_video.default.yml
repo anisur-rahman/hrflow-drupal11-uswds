@@ -1,0 +1,103 @@
+uuid: 56c84266-ab54-4ba0-a7d3-c937916343d3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero_video.field_anchor
+    - field.field.paragraph.hero_video.field_heading
+    - field.field.paragraph.hero_video.field_hero_video
+    - field.field.paragraph.hero_video.field_hero_webm
+    - field.field.paragraph.hero_video.field_hrflow_image
+    - field.field.paragraph.hero_video.field_kicker
+    - field.field.paragraph.hero_video.field_primary_cta
+    - field.field.paragraph.hero_video.field_secondary_cta
+    - field.field.paragraph.hero_video.field_section_style
+    - field.field.paragraph.hero_video.field_section_text
+    - paragraphs.paragraphs_type.hero_video
+  module:
+    - link
+    - media_library
+    - text
+id: paragraph.hero_video.default
+targetEntityType: paragraph
+bundle: hero_video
+mode: default
+content:
+  field_anchor:
+    type: string_textfield
+    weight: 41
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_hero_video:
+    type: media_library_widget
+    weight: 3
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_hero_webm:
+    type: media_library_widget
+    weight: 5
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_hrflow_image:
+    type: media_library_widget
+    weight: 2
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_kicker:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_primary_cta:
+    type: link_default
+    weight: 4
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_secondary_cta:
+    type: link_default
+    weight: 6
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_section_style:
+    type: options_select
+    weight: 40
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_section_text:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,10 @@
+uuid: 9a1c5101-b954-43b4-bc9c-ed3a2b858b14
+langcode: en
+status: true
+dependencies: {  }
+id: hero_video
+label: 'Hero Video'
+icon_uuid: null
+icon_default: null
+description: 'Full-bleed background video with headline and actions.'
+behavior_plugins: {  }

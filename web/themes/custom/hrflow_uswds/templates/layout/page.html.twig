@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Page shell: header, masthead (cinematic hero or page hero), content, footer.
+ */
+#}
+<a class="usa-skipnav" href="#main-content">Skip to main content</a>
+{% embed 'hrflow_uswds:header' with {home_url: path('<front>'), immersive: immersive|default(false), navigation: page.header} only %}
+  {% block navigation %}{{ navigation }}{% endblock %}
+{% endembed %}
+{% set tasks = page.tasks|render %}
+<main id="main-content" class="site-main{{ immersive ? ' site-main--immersive' : '' }}" tabindex="-1">
+  {% if immersive %}
+    {{ masthead }}
+  {% else %}
+    <div class="page-top">
+      {{ page.breadcrumb }}
+      {% if masthead['#type'] is defined %}{{ masthead }}{% else %}<div class="grid-container utility-title">{{ page.title }}</div>{% endif %}
+    </div>
+  {% endif %}
+  {% if tasks|striptags|trim %}<div class="grid-container editorial-tools">{{ tasks }}</div>{% endif %}
+  {# Status messages are lazy-built placeholders, so the region is always printed. #}
+  <div class="grid-container messages-region">{{ page.highlighted }}</div>
+  {% if immersive %}
+    <div class="landing-content">{{ page.content }}</div>
+  {% else %}
+    <div class="grid-container interior-content">{{ page.content }}</div>
+  {% endif %}
+</main>
+{% embed 'hrflow_uswds:footer' with {home_url: path('<front>'), contact_url: path('<front>') ~ 'contact', github_url: 'https://github.com/anisur-rahman', navigation: page.footer} only %}
+  {% block navigation %}{{ navigation }}{% endblock %}
+{% endembed %}

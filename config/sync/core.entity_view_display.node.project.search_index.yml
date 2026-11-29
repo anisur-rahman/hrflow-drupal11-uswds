@@ -1,0 +1,110 @@
+uuid: 5b985492-5be2-4f6d-9d9a-423b20ffcc7b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_index
+    - field.field.node.project.body
+    - field.field.node.project.field_architecture
+    - field.field.node.project.field_featured
+    - field.field.node.project.field_hrflow_image
+    - field.field.node.project.field_implementation
+    - field.field.node.project.field_kicker
+    - field.field.node.project.field_lessons
+    - field.field.node.project.field_primary_cta
+    - field.field.node.project.field_problem
+    - field.field.node.project.field_project_status
+    - field.field.node.project.field_related_services
+    - field.field.node.project.field_repository
+    - field.field.node.project.field_screenshots
+    - field.field.node.project.field_sections
+    - field.field.node.project.field_seo_description
+    - field.field.node.project.field_solution
+    - field.field.node.project.field_summary
+    - field.field.node.project.field_technology_tags
+    - node.type.project
+  module:
+    - entity_reference_revisions
+    - text
+id: node.project.search_index
+targetEntityType: node
+bundle: project
+mode: search_index
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_architecture:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_implementation:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_lessons:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_problem:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_solution:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_technology_tags:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+hidden:
+  field_featured: true
+  field_hrflow_image: true
+  field_kicker: true
+  field_primary_cta: true
+  field_project_status: true
+  field_related_services: true
+  field_repository: true
+  field_screenshots: true
+  field_seo_description: true
+  links: true

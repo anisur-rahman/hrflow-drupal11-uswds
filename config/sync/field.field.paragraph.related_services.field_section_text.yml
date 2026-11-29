@@ -1,0 +1,22 @@
+uuid: e0d171aa-f8c1-4169-9eae-c74a459b6d64
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_text
+    - paragraphs.paragraphs_type.related_services
+  module:
+    - text
+id: paragraph.related_services.field_section_text
+field_name: field_section_text
+entity_type: paragraph
+bundle: related_services
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

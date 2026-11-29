@@ -1,0 +1,10 @@
+uuid: 3465b97c-f18d-48a9-8246-2c184e5bfa5d
+langcode: en
+status: true
+dependencies: {  }
+id: project_showcase
+label: 'Project Showcase'
+icon_uuid: null
+icon_default: null
+description: 'Selected projects, or featured projects when empty.'
+behavior_plugins: {  }

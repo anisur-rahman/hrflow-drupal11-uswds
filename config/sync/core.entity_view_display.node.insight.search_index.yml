@@ -1,0 +1,66 @@
+uuid: 7457e2de-c62c-41ce-afa9-bbe33424faeb
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_index
+    - field.field.node.insight.body
+    - field.field.node.insight.field_article_type
+    - field.field.node.insight.field_featured
+    - field.field.node.insight.field_hrflow_image
+    - field.field.node.insight.field_kicker
+    - field.field.node.insight.field_primary_cta
+    - field.field.node.insight.field_related_services
+    - field.field.node.insight.field_sections
+    - field.field.node.insight.field_seo_description
+    - field.field.node.insight.field_summary
+    - field.field.node.insight.field_technology_tags
+    - node.type.insight
+  module:
+    - entity_reference_revisions
+    - text
+id: node.insight.search_index
+targetEntityType: node
+bundle: insight
+mode: search_index
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_technology_tags:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  field_article_type: true
+  field_featured: true
+  field_hrflow_image: true
+  field_kicker: true
+  field_primary_cta: true
+  field_related_services: true
+  field_seo_description: true
+  links: true

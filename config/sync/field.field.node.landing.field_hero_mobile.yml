@@ -1,0 +1,24 @@
+uuid: 0e16ac23-34b6-42ff-8515-c3ab3b088183
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hero_mobile
+    - media.type.video
+    - node.type.landing
+id: node.landing.field_hero_mobile
+field_name: field_hero_mobile
+entity_type: node
+bundle: landing
+label: 'Hero video for small screens (MP4)'
+description: 'Silent, seamlessly looping footage. Leave all three empty to use the generated placeholder loop bundled with the theme.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      video: video
+field_type: entity_reference

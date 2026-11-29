@@ -1,0 +1,16 @@
+uuid: e9411d46-ac6e-4c42-b7cb-999e9395dd7e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.process_step.field_heading
+    - field.field.paragraph.process_step.field_step_text
+    - paragraphs.paragraphs_type.process_step
+id: paragraph.process_step.default
+targetEntityType: paragraph
+bundle: process_step
+mode: default
+content: {  }
+hidden:
+  field_heading: true
+  field_step_text: true

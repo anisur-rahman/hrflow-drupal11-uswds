@@ -1,0 +1,9 @@
+uuid: 9e122ce1-4204-4e51-b455-d6ef8f2d2082
+langcode: en
+status: true
+dependencies: {  }
+name: Technologies
+vid: technology
+description: 'Platforms, languages and services referenced by services, projects and the technology directory.'
+weight: 0
+new_revision: false

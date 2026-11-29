@@ -1,8 +1,8 @@
 global:
+  version: VERSION
   css:
     theme:
-      dist/css/uswds.min.css: { minified: true }
-      dist/css/hrflow.css: { minified: true }
+      dist/css/hrflow.css: { minified: true, preprocess: true }
   js:
     js/site.js: {}
   dependencies:

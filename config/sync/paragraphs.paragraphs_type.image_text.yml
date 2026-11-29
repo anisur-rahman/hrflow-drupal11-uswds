@@ -1,0 +1,10 @@
+uuid: 023ac3b8-e06f-478c-bf50-9e341db1aeb3
+langcode: en
+status: true
+dependencies: {  }
+id: image_text
+label: 'Image and Text'
+icon_uuid: null
+icon_default: null
+description: 'Split layout with an image on the left or right.'
+behavior_plugins: {  }

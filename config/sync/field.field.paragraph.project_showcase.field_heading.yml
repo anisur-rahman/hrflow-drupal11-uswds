@@ -1,0 +1,19 @@
+uuid: 238cb722-247a-407f-bb7d-7d613c906a43
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.project_showcase
+id: paragraph.project_showcase.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: project_showcase
+label: Heading
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

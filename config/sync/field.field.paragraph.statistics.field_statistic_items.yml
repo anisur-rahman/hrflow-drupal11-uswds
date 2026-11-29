@@ -1,0 +1,31 @@
+uuid: 6f935a75-b929-4f2a-935f-e2e3d6835656
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_statistic_items
+    - paragraphs.paragraphs_type.statistic
+    - paragraphs.paragraphs_type.statistics
+  module:
+    - entity_reference_revisions
+id: paragraph.statistics.field_statistic_items
+field_name: field_statistic_items
+entity_type: paragraph
+bundle: statistics
+label: Figures
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      statistic: statistic
+    negate: 0
+    target_bundles_drag_drop:
+      statistic:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

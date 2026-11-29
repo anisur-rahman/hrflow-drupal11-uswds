@@ -1,0 +1,21 @@
+uuid: b29d70b2-3f01-4d18-bfa5-631743d16354
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured
+    - node.type.service
+id: node.service.field_featured
+field_name: field_featured
+entity_type: node
+bundle: service
+label: Featured
+description: 'Featured items appear on the home page.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

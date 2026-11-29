@@ -1,0 +1,26 @@
+uuid: 3b0624cf-19e3-4e72-86d6-85f51de5f363
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_technology_tags
+    - node.type.insight
+    - taxonomy.vocabulary.technology
+id: node.insight.field_technology_tags
+field_name: field_technology_tags
+entity_type: node
+bundle: insight
+label: Technologies
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      technology: technology
+    auto_create: true
+    auto_create_bundle: technology
+field_type: entity_reference

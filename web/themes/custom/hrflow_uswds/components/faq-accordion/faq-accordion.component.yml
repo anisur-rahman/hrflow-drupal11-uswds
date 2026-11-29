@@ -1,11 +1,21 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: FAQ accordion
+description: USWDS bordered accordion. Answers are visible without JavaScript and collapse once the behavior attaches.
 status: stable
 props:
   type: object
-  required: [entries]
+  required: [id, items]
   properties:
-    entries:
-      title: Entries
+    id: {title: Unique ID prefix, type: string}
+    items:
+      title: Questions and answers
       type: array
-      items: {type: string}
+      items:
+        type: object
+        properties:
+          question: {type: string}
+          answer: {type: string, description: Sanitized HTML}
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

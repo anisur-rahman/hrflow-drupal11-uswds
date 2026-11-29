@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Base section for Paragraphs. Bundle templates extend this and override the
+ * header and body blocks. Sections are full-bleed on landing pages and flow
+ * inside the content column elsewhere.
+ */
+#}
+{% set classes = [
+  'section',
+  'paragraph',
+  'paragraph--' ~ paragraph.bundle|clean_class,
+  full_bleed ? 'section--full' : 'section--inline',
+  style != 'default' ? 'section--' ~ style,
+] %}
+<section{{ attributes.addClass(classes) }}{% if anchor %} id="{{ anchor }}"{% endif %}{% if heading %} aria-labelledby="{{ heading_id }}"{% endif %}>
+  {{ title_prefix }}{{ title_suffix }}
+  {% if full_bleed %}<div class="grid-container">{% endif %}
+  {% block header %}
+    {% if heading or kicker or text %}
+      <header class="section__header reveal">
+        {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+        {% if heading %}<h2 class="section__title" id="{{ heading_id }}">{{ heading }}</h2>{% endif %}
+        {% if text %}<div class="section__lead lead">{{ text }}</div>{% endif %}
+      </header>
+    {% endif %}
+  {% endblock %}
+  {% block body %}{% endblock %}
+  {% block footer %}
+    {% if action.url %}<div class="section__footer"><a class="text-link" href="{{ action.url }}">{{ action.label }}</a></div>{% endif %}
+  {% endblock %}
+  {% if full_bleed %}</div>{% endif %}
+</section>

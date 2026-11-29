@@ -1,0 +1,22 @@
+uuid: b6c36584-8d0f-4f16-bc0a-8daf6ca53226
+langcode: en
+status: false
+dependencies:
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: hrflow_uswds_primary_local_tasks
+theme: hrflow_uswds
+region: header
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

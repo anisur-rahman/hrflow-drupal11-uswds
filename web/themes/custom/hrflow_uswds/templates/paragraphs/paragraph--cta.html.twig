@@ -1,0 +1,12 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block header %}{% endblock %}
+{% block body %}
+  {% include 'hrflow_uswds:call-to-action' with {
+    title: heading,
+    kicker: kicker,
+    description: text|render|striptags|trim,
+    action: action,
+    secondary: secondary,
+  } only %}
+{% endblock %}
+{% block footer %}{% endblock %}

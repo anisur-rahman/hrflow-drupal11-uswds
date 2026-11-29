@@ -1,0 +1,11 @@
+uuid: 41f56f8f-23c8-4f52-8c14-3409c0801ce0
+langcode: en
+status: true
+dependencies: {  }
+name: 'Landing Page'
+type: landing
+description: 'Full-bleed pages composed of Paragraph sections, such as the home page.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

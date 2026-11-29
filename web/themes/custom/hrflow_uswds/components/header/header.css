@@ -1,0 +1,33 @@
+.dialog-off-canvas-main-canvas { position: relative; }
+/* Sticky header. The admin toolbar's height is exposed as --drupal-displace-offset-top. */
+.site-header { position: sticky; top: var(--drupal-displace-offset-top, 0px); z-index: 50; color: var(--hr-white); background: var(--hr-dark); transition: background-color .3s var(--hr-ease), box-shadow .3s var(--hr-ease); }
+/* Over the hero the header is fixed and transparent; it turns solid once the page scrolls. */
+.site-header--immersive { position: fixed; left: 0; right: 0; background: linear-gradient(180deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 0)); }
+.site-header.is-scrolled { background: rgb(8 8 8 / 96%); box-shadow: 0 1px 0 rgb(255 255 255 / 10%), 0 .75rem 2rem rgb(0 0 0 / 35%); }
+@supports (backdrop-filter: blur(1px)) { .site-header.is-scrolled { background: rgb(8 8 8 / 88%); backdrop-filter: blur(12px); } }
+.site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: var(--hr-header-height); border-bottom: 1px solid rgb(255 255 255 / 16%); transition: min-height .3s var(--hr-ease); }
+.site-header.is-scrolled .site-header__bar { min-height: 4.25rem; border-bottom-color: transparent; }
+.site-header.is-scrolled .brand__name { font-size: 1.6rem; }
+.brand__name { transition: font-size .3s var(--hr-ease); }
+@media (prefers-reduced-motion: reduce) { .site-header, .site-header__bar, .brand__name { transition: none; } }
+.brand { display: inline-flex; flex-direction: column; color: var(--hr-white); text-decoration: none; line-height: 1; flex-shrink: 0; }
+.brand:visited, .brand:hover { color: var(--hr-white); }
+.brand__name { font-size: 1.9rem; font-weight: 900; letter-spacing: -.06em; }
+.brand__tag { margin-top: .35rem; font-size: .56rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; }
+.site-header__toggle { display: none; align-items: center; gap: .6rem; padding: .6rem .8rem; border: 1px solid rgb(255 255 255 / 50%); background: transparent; color: var(--hr-white); font: inherit; font-weight: 700; cursor: pointer; }
+.site-header__toggle-bars, .site-header__toggle-bars::before, .site-header__toggle-bars::after { display: block; width: 1.1rem; height: 2px; background: currentColor; position: relative; transition: transform .2s; }
+.site-header__toggle-bars::before, .site-header__toggle-bars::after { content: ""; position: absolute; left: 0; }
+.site-header__toggle-bars::before { top: -6px; }
+.site-header__toggle-bars::after { top: 6px; }
+.site-header__toggle[aria-expanded="true"] .site-header__toggle-bars { background: transparent; }
+.site-header__toggle[aria-expanded="true"] .site-header__toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+.site-header__toggle[aria-expanded="true"] .site-header__toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 63.99em) {
+  .navigation-ready .site-header__toggle { display: inline-flex; }
+  .site-header__bar { flex-wrap: wrap; }
+  .site-nav { flex-basis: 100%; }
+  .navigation-ready .site-nav { padding-bottom: 1.5rem; }
+  .site-header--immersive:has([data-mobile-menu][aria-expanded="true"]) { background: var(--hr-dark); }
+  /* An open menu scrolls inside the sticky header instead of off screen. */
+  .site-header:has([data-mobile-menu][aria-expanded="true"]) { max-height: calc(100vh - var(--drupal-displace-offset-top, 0px)); max-height: calc(100dvh - var(--drupal-displace-offset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+}

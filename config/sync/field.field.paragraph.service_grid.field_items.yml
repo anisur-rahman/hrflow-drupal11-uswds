@@ -1,0 +1,24 @@
+uuid: 0b49aac7-cc7a-48f2-8e38-247a1c6b9f79
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - node.type.service
+    - paragraphs.paragraphs_type.service_grid
+id: paragraph.service_grid.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: service_grid
+label: Items
+description: 'Leave empty to show the automatic listing.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      service: service
+field_type: entity_reference

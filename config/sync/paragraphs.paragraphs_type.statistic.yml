@@ -1,0 +1,10 @@
+uuid: cb4fb24b-6ff5-42cf-bd9a-3e68fccd67fc
+langcode: en
+status: true
+dependencies: {  }
+id: statistic
+label: Statistic
+icon_uuid: null
+icon_default: null
+description: 'Value and label (used inside Statistics).'
+behavior_plugins: {  }

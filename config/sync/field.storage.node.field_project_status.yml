@@ -1,0 +1,36 @@
+uuid: 165fcf68-2618-4082-8a12-b011ef5a0317
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_project_status
+field_name: field_project_status
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: demonstration
+      label: 'Working demonstration'
+    -
+      value: reference
+      label: 'Reference runbook and lab'
+    -
+      value: prototype
+      label: Prototype
+    -
+      value: concept
+      label: 'Proposed concept'
+    -
+      value: production
+      label: 'Production deployment'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,16 @@
+uuid: f882fdb6-7756-4a1e-a5ce-9fb3579f3fa9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.faq_item.field_answer
+    - field.field.paragraph.faq_item.field_heading
+    - paragraphs.paragraphs_type.faq_item
+id: paragraph.faq_item.default
+targetEntityType: paragraph
+bundle: faq_item
+mode: default
+content: {  }
+hidden:
+  field_answer: true
+  field_heading: true

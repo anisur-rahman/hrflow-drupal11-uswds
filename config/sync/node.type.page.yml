@@ -1,0 +1,11 @@
+uuid: c6f6f8cb-a655-484c-893b-06f7fabcf6e3
+langcode: en
+status: true
+dependencies: {  }
+name: 'Basic Page'
+type: page
+description: 'Company, resource and legal pages. Can embed a listing or the consultation form.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

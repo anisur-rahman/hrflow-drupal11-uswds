@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Portfolio project: delivery facts, narrative sections, screenshots and the
+ * repository link, followed by related services.
+ */
+#}
+<article{{ attributes.addClass('node', 'node--project') }}>
+  {{ title_prefix }}{{ title_suffix }}
+  <dl class="project-facts">
+    {% if project.status %}<div><dt>Status</dt><dd>{{ project.status }}</dd></div>{% endif %}
+    {% if project.technologies %}<div><dt>Technology stack</dt><dd>{{ project.technologies|join(', ') }}</dd></div>{% endif %}
+    {% if project.services %}<div><dt>Related services</dt><dd>{% for service in project.services %}<a href="{{ service.url }}">{{ service.label }}</a>{{ not loop.last ? ', ' }}{% endfor %}</dd></div>{% endif %}
+    <div><dt>Repository</dt><dd>{% if project.repository.url %}<a href="{{ project.repository.url }}" rel="noopener">{{ project.repository.label }}</a>{% else %}No public repository{% endif %}</dd></div>
+  </dl>
+  {% for key, section in project.sections %}
+    <section class="project-section" aria-labelledby="project-{{ key|clean_class }}">
+      <h2 id="project-{{ key|clean_class }}">{{ section.heading }}</h2>
+      <div class="prose">{{ section.text }}</div>
+    </section>
+    {% if key == 'field_architecture' and project.screenshots %}
+      <section class="project-section" aria-labelledby="project-screenshots">
+        <h2 id="project-screenshots">Screenshots</h2>
+        <div class="screenshot-gallery">
+          {% for shot in project.screenshots %}
+            <figure><img src="{{ shot.url }}" alt="{{ shot.alt }}" loading="lazy" width="1600" height="1000"><figcaption>{{ shot.alt }}</figcaption></figure>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endfor %}
+  {{ content.field_sections }}
+</article>

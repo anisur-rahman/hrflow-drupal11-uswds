@@ -1,0 +1,26 @@
+uuid: 684f867e-3b33-4ff0-859f-2a7e0940f71b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.text_section.field_anchor
+    - field.field.paragraph.text_section.field_heading
+    - field.field.paragraph.text_section.field_kicker
+    - field.field.paragraph.text_section.field_primary_cta
+    - field.field.paragraph.text_section.field_section_style
+    - field.field.paragraph.text_section.field_section_text
+    - field.field.paragraph.text_section.field_show_insights
+    - paragraphs.paragraphs_type.text_section
+id: paragraph.text_section.default
+targetEntityType: paragraph
+bundle: text_section
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_kicker: true
+  field_primary_cta: true
+  field_section_style: true
+  field_section_text: true
+  field_show_insights: true

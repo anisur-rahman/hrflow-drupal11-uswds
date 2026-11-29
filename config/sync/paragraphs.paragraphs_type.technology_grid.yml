@@ -1,0 +1,10 @@
+uuid: 862834d4-25d0-4164-9c4e-7cad0fc9b3b8
+langcode: en
+status: true
+dependencies: {  }
+id: technology_grid
+label: 'Technology Logo Grid'
+icon_uuid: null
+icon_default: null
+description: 'Selected technologies, or all technologies when empty.'
+behavior_plugins: {  }

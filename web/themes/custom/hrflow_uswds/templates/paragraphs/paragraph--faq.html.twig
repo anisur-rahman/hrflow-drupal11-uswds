@@ -1,0 +1,4 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block body %}
+  {% include 'hrflow_uswds:faq-accordion' with {id: faq_id, items: faq_items} only %}
+{% endblock %}

@@ -1,0 +1,21 @@
+uuid: cf7e654e-af24-4b61-a27b-11d44894cf65
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_style
+    - paragraphs.paragraphs_type.hero_video
+  module:
+    - options
+id: paragraph.hero_video.field_section_style
+field_name: field_section_style
+entity_type: paragraph
+bundle: hero_video
+label: Background
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

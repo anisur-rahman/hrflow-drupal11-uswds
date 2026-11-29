@@ -1,0 +1,16 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block header %}{% endblock %}
+{% block body %}
+  <div class="split{{ media_left ? ' split--media-left' : '' }}">
+    <div class="split__body reveal">
+      {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+      {% if heading %}<h2 class="section__title" id="{{ heading_id }}">{{ heading }}</h2>{% endif %}
+      {% if text %}<div class="prose">{{ text }}</div>{% endif %}
+      {% if action.url %}<div class="button-row"><a class="usa-button" href="{{ action.url }}">{{ action.label }}</a></div>{% endif %}
+    </div>
+    {% if image.url|default('') %}
+      <figure class="split__media reveal"><img src="{{ image.url }}" alt="{{ image.alt }}" loading="lazy" width="1600" height="1200"></figure>
+    {% endif %}
+  </div>
+{% endblock %}
+{% block footer %}{% endblock %}

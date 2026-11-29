@@ -1,0 +1,66 @@
+[
+  {
+    "path": "/drupal-migration-guide",
+    "title": "Drupal Migration Guide",
+    "type": "insight",
+    "article_type": "guide",
+    "featured": true,
+    "created": "2026-10-20",
+    "summary": "A practical sequence for moving from Drupal 7 to Drupal 11: inventory, mapping, rehearsals, cutover and recovery.",
+    "technologies": ["Drupal", "Migrate API", "Drush", "Composer"],
+    "related": ["/services/drupal/drupal-7-migration", "/services/drupal/drupal-11", "/services/drupal/drupal-10-upgrade"],
+    "body": "<p>A Drupal 7 to Drupal 11 migration is a move to a new site, not an upgrade in place. The new site is built with a fresh content model, and content is moved into it with the Migrate API. This guide sets out the order of work we follow and the checks that make each step safe. A longer, step-by-step version with commands is published in our <a href=\"/portfolio/drupal-7-to-drupal-11-migration-guide\">open migration guide repository</a>.</p><h2>1. Inventory before you design</h2><ol><li>List every content type, field, taxonomy, user role, text format, view and block on the source site, with record counts.</li><li>Export inbound URLs from analytics and the alias table; these define the redirect map.</li><li>Identify integrations: single sign-on, search, feeds, payment or CRM connections.</li><li>Note custom modules and what each one actually does for editors.</li></ol><h2>2. Decide what moves, changes or retires</h2><p>Review the inventory with content owners. Many Drupal 7 sites carry content types that are no longer used, fields that duplicate each other and body fields full of inline formatting. Record each decision so the migration code and the stakeholders agree.</p><h2>3. Build the destination and the migration together</h2><ul><li>Model content in Drupal 11 with structured fields and Paragraphs rather than formatted body text.</li><li>Write migrations as configuration, with custom process plugins for transformations.</li><li>Keep a mapping table from source to destination IDs; it is the basis for redirects and reconciliation.</li></ul><h2>4. Rehearse and reconcile</h2><p>Run the full migration against a recent copy of production. Compare counts by type and spot-check representative records, including edge cases such as unpublished content, translations and very long fields. Repeat until the numbers match and editors accept the samples. Time the full run and the delta run.</p><h2>5. Plan the cutover</h2><ul><li>Agree a content freeze window based on the measured delta import time.</li><li>Assign named owners for the freeze, delta import, redirect verification, DNS change and acceptance checks.</li><li>Define measurable rollback criteria and who decides to use them.</li></ul><h2>6. After launch</h2><p>Monitor 404 logs for missed redirects, review search console coverage and keep the Drupal 7 site read-only and available internally until the rollback window closes.</p>",
+    "sections": [
+      {"type": "faq", "heading": "Migration guide questions", "items": [
+        ["Can we migrate in stages?", "Yes. Content types can be migrated incrementally, but the public cutover is usually a single event to avoid running two sites."],
+        ["What about Drupal 7 Views and blocks?", "They are rebuilt in the new site rather than migrated, usually in simpler form."],
+        ["Do users and passwords migrate?", "User accounts migrate, and Drupal 11 accepts Drupal 7 password hashes so users can sign in without resetting."]
+      ]},
+      {"type": "cta", "heading": "Planning a Drupal 7 migration?", "text": "We can review your inventory and estimate the rehearsal effort.", "primary": ["Discuss Your Project", "node:/contact"], "secondary": ["Drupal 7 migration service", "node:/services/drupal/drupal-7-migration"]}
+    ]
+  },
+  {
+    "path": "/insights/pipeline-promotion",
+    "title": "Promote the Same Build Across Environments",
+    "type": "insight",
+    "article_type": "article",
+    "created": "2026-09-08",
+    "summary": "Rebuilding for every environment introduces differences that make release verification unreliable. Build once and promote the artifact.",
+    "technologies": ["Docker", "GitHub Actions", "Kubernetes"],
+    "related": ["/services/cloud-devops/ci-cd", "/services/cloud-devops/docker"],
+    "body": "<p>Many pipelines build the application separately for test, staging and production. Each build can pull slightly different dependencies or base images, so the thing you tested is not quite the thing you released.</p><h2>Build once</h2><p>Produce a single immutable artifact, such as a container image, and identify it by its content digest rather than a moving tag. Record the digest when tests pass.</p><h2>Configure at start-up</h2><p>Keep environment-specific values out of the artifact. Supply database hosts, feature flags and secrets through environment variables or mounted secrets so the same image runs everywhere.</p><h2>Promote by digest</h2><p>Deploy to each environment by referencing the recorded digest. Approvals then apply to a known artifact, and audit logs show exactly what ran where.</p><h2>Keep the last known good</h2><p>Retain the previous production digest. Rolling back becomes a redeploy of a tested artifact, not an emergency rebuild.</p>"
+  },
+  {
+    "path": "/insights/retrieval-evaluation",
+    "title": "Evaluate Retrieval Before Tuning Generation",
+    "type": "insight",
+    "article_type": "article",
+    "created": "2026-08-18",
+    "summary": "A grounded answer depends on retrieving useful, authorized evidence. Measure retrieval first, then tune prompts and models.",
+    "technologies": ["pgvector", "Amazon Bedrock", "Python"],
+    "related": ["/services/ai-engineering/rag-applications", "/services/ai-engineering/generative-ai"],
+    "body": "<p>When a retrieval-augmented assistant gives a poor answer, the instinct is to change the prompt or the model. More often, the right passage was never retrieved, or a passage the user should not see was.</p><h2>Build a small test set</h2><p>Write thirty to fifty questions with the content owners: answerable questions with the passage that answers them, ambiguous questions, and questions the documents do not cover.</p><h2>Score retrieval on its own</h2><ul><li><strong>Recall:</strong> is the answering passage among the top results?</li><li><strong>Permission handling:</strong> are restricted passages excluded for users who lack access?</li><li><strong>Freshness:</strong> are superseded versions excluded?</li></ul><h2>Then score answers</h2><p>Only once retrieval is reliable, compare prompts and models on citation accuracy, faithfulness to the retrieved text and correct abstention for out-of-scope questions.</p><h2>Re-run on every change</h2><p>Chunking, embedding models and filters all affect retrieval. Treat the test set as a regression suite in CI.</p>"
+  },
+  {
+    "path": "/insights/rehearse-the-rollback",
+    "title": "Rehearse the Rollback, Not Just the Release",
+    "type": "insight",
+    "article_type": "field_note",
+    "created": "2026-10-02",
+    "summary": "A rollback plan that has never been run is a hypothesis. Practise it in staging until it is routine.",
+    "technologies": ["Drupal", "Drush", "Pantheon", "Acquia Cloud"],
+    "related": ["/services/drupal/drupal-10-upgrade", "/services/cloud-devops/ci-cd"],
+    "body": "<p>Release checklists usually describe the happy path in detail and the rollback in one line. When something goes wrong at midnight, that one line is not enough.</p><h2>Write the rollback as steps</h2><p>Specify which backup is restored, how code is reverted, how caches and search indexes are rebuilt, and how DNS or traffic is switched back, with an owner for each step.</p><h2>Decide the trigger in advance</h2><p>Agree measurable conditions, such as error rates or failed smoke tests, and who has authority to roll back. Arguing about it during an incident costs time.</p><h2>Protect post-launch writes</h2><p>If users or editors have created content since the release, rolling back the database loses it. Freeze writes, export the changes and reconcile them after restoring.</p><h2>Run it</h2><p>Perform the rollback in staging with a timer. Fix what was missing from the runbook and repeat until it is uneventful.</p>"
+  },
+  {
+    "path": "/insights/accessibility-in-every-pull-request",
+    "title": "Accessibility Checks That Belong in Every Pull Request",
+    "type": "insight",
+    "article_type": "field_note",
+    "created": "2026-11-10",
+    "summary": "Automated tools catch a meaningful share of accessibility defects cheaply. Run them on every change and save manual testing for what tools miss.",
+    "technologies": ["Playwright", "axe-core", "WCAG 2.2", "USWDS"],
+    "related": ["/services/drupal/drupal-11", "/services/cloud-devops/ci-cd", "/services/software-development"],
+    "body": "<p>Accessibility audits at the end of a project find problems when they are most expensive to fix. Moving the cheap checks into the pull request keeps most regressions from ever reaching staging.</p><h2>What to automate</h2><ul><li>An axe-core scan of representative pages at desktop and mobile widths.</li><li>Keyboard journeys for menus, dialogs and forms: can focus reach every control, and does Escape close what it should?</li><li>A check that each page has exactly one level-one heading and a main landmark.</li><li>Form error tests: submit empty and invalid values and assert that errors are announced and linked to fields.</li></ul><h2>What still needs people</h2><p>Automated rules cannot judge whether alternative text is meaningful, whether reading order makes sense or whether a screen reader user can complete a task efficiently. Schedule manual testing with assistive technology for key journeys before each major release.</p><h2>Make failures actionable</h2><p>Report the rule, the element and the page in the pipeline output so the developer can fix the issue without reproducing it locally.</p>"
+  }
+]

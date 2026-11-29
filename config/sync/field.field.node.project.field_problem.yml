@@ -1,0 +1,22 @@
+uuid: b5ffb376-d18f-447e-b35d-c384c9130661
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_problem
+    - node.type.project
+  module:
+    - text
+id: node.project.field_problem
+field_name: field_problem
+entity_type: node
+bundle: project
+label: 'Business problem'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

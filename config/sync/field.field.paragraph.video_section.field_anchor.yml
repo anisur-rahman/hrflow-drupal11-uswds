@@ -1,0 +1,19 @@
+uuid: 44c5abc5-8254-4483-8fce-f8615fd1e9bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_anchor
+    - paragraphs.paragraphs_type.video_section
+id: paragraph.video_section.field_anchor
+field_name: field_anchor
+entity_type: paragraph
+bundle: video_section
+label: 'Section anchor'
+description: 'Optional ID for in-page links, such as "capabilities". Lowercase letters, numbers and hyphens.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

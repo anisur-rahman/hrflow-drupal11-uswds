@@ -1,0 +1,22 @@
+uuid: 0cd346c0-9082-4adb-9eaa-faf6059124be
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_text
+    - paragraphs.paragraphs_type.technology_grid
+  module:
+    - text
+id: paragraph.technology_grid.field_section_text
+field_name: field_section_text
+entity_type: paragraph
+bundle: technology_grid
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

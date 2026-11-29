@@ -1,13 +1,16 @@
 name: HRFlow USWDS
 type: theme
+description: 'HRFlow Technologies front-end theme: USWDS 3 compiled with a black-and-white token set, Single Directory Components and a cinematic hero.'
+package: HRFlow
 base theme: false
 core_version_requirement: ^11
 libraries:
   - hrflow_uswds/global
 regions:
-  header: Primary navigation
+  header: 'Primary navigation'
   breadcrumb: Breadcrumbs
-  title: Page title
-  tasks: Editorial tabs
+  highlighted: 'Status messages'
+  title: 'Page title (non-node pages without a masthead)'
+  tasks: 'Editorial tabs'
   content: Content
-  footer: Footer
+  footer: 'Footer navigation'

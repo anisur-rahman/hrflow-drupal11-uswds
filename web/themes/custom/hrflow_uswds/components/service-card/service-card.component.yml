@@ -1,16 +1,14 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Service card
+description: Whole-card link for a service, with optional index number and practice area.
 status: stable
 props:
   type: object
   required: [title, url]
   properties:
-    title:
-      title: Title
-      type: string
-    url:
-      title: Url
-      type: string
-    description:
-      title: Description
-      type: string
+    title: {title: Title, type: string}
+    url: {title: URL, type: string}
+    description: {title: Description, type: string}
+    number: {title: Index number, type: string}
+    area: {title: Practice area, type: string}
+    variant: {title: Variant, type: string, enum: [light, dark]}

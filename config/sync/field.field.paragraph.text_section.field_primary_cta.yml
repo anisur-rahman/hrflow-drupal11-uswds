@@ -1,0 +1,23 @@
+uuid: c7b4800c-1945-461a-8102-8d93e666b3c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_primary_cta
+    - paragraphs.paragraphs_type.text_section
+  module:
+    - link
+id: paragraph.text_section.field_primary_cta
+field_name: field_primary_cta
+entity_type: paragraph
+bundle: text_section
+label: 'Section link'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

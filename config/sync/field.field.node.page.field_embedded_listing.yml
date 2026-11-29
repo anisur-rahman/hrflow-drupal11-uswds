@@ -1,0 +1,21 @@
+uuid: 7ab8e8f4-b995-47ea-9f95-6f9e1d58c55d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_embedded_listing
+    - node.type.page
+  module:
+    - options
+id: node.page.field_embedded_listing
+field_name: field_embedded_listing
+entity_type: node
+bundle: page
+label: 'Embedded listing or form'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

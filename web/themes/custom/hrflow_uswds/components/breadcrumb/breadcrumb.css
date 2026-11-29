@@ -1,0 +1,5 @@
+.usa-breadcrumb.site-breadcrumb { padding: 1.25rem 0 0; background: var(--hr-dark); color: #c9ccd0; font-size: .9rem; }
+.site-breadcrumb .usa-breadcrumb__list { background: transparent; }
+.site-breadcrumb .usa-breadcrumb__link, .site-breadcrumb .usa-breadcrumb__link:visited { color: #e6e6e6; }
+.site-breadcrumb .usa-breadcrumb__link:hover { color: var(--hr-white); }
+.site-breadcrumb .usa-breadcrumb__list-item:not(:last-child)::after { background-color: #8d9297; }

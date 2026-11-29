@@ -1,0 +1,19 @@
+uuid: 17444ece-7ff5-4f04-83b1-907acb0848d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_kicker
+    - node.type.service
+id: node.service.field_kicker
+field_name: field_kicker
+entity_type: node
+bundle: service
+label: Eyebrow
+description: 'Optional label above the page title.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,8 @@
+.cta-band { display: grid; gap: 2rem; align-items: end; }
+@media (min-width: 64em) { .cta-band { grid-template-columns: minmax(0, 1.6fr) auto; gap: 4rem; } }
+.cta-band__title { margin: 0; max-width: 16ch; font-size: clamp(2.4rem, 6vw, 5.25rem); font-weight: 900; line-height: .95; letter-spacing: -.055em; }
+.cta-band__description { margin: 1.5rem 0 0; max-width: 40rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); opacity: .85; }
+.cta-band__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.cta-band__actions .usa-button { padding: 1.1rem 1.6rem; font-size: 1.05rem; }
+.section--inline .cta-band { padding: clamp(2rem, 5vw, 3.5rem); color: var(--hr-white); background: var(--hr-dark); }
+.section--inline .cta-band__title { font-size: clamp(2rem, 4vw, 3.25rem); }

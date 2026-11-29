@@ -1,9 +1,9 @@
-<div class="usa-accordion hr-faq">
-  {% for entry in entries %}
-    {% set parts = entry|split('|', 2) %}
-    <details>
-      <summary class="usa-accordion__heading">{{ parts[0] }}</summary>
-      {% if parts[1] is defined %}<div class="usa-accordion__content"><p>{{ parts[1] }}</p></div>{% endif %}
-    </details>
+<div class="usa-accordion usa-accordion--bordered usa-accordion--multiselectable faq-accordion" data-allow-multiple data-faq>
+  {% for item in items %}
+    {% set panel = id ~ '-' ~ loop.index %}
+    <h3 class="usa-accordion__heading">
+      <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="{{ panel }}">{{ item.question }}</button>
+    </h3>
+    <div id="{{ panel }}" class="usa-accordion__content usa-prose">{{ item.answer|raw }}</div>
   {% endfor %}
 </div>

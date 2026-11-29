@@ -1,0 +1,41 @@
+[
+  {
+    "path": "/solutions/content-platform-renewal",
+    "title": "Content Platform Renewal",
+    "type": "solution",
+    "summary": "A staged modernization for organizations whose website or intranet has outgrown its CMS: migration, governance and an accessible design system together.",
+    "technologies": ["Drupal", "Migrate API", "Single Directory Components", "USWDS", "Playwright"],
+    "related": ["/services/drupal/drupal-7-migration", "/services/drupal/drupal-11", "/services/hosting-support/maintenance"],
+    "body": "<p>When a content platform ages, the problems compound: unsupported software, inconsistent pages, editors working around the system and accessibility issues nobody owns. Fixing one in isolation rarely sticks.</p><p>This solution combines a content inventory, a structured content model, a component-based design system, repeatable migration and an editorial governance model, delivered in stages so the organization keeps publishing throughout.</p><h2>Who it is for</h2><ul><li>Organizations on Drupal 7 or an unsupported CMS.</li><li>Teams whose site has grown page by page without a design system.</li><li>Communications groups that need clearer ownership and review.</li></ul>",
+    "sections": [
+      {"type": "process", "heading": "How renewal is staged", "steps": [["Inventory", "Content, URLs, owners and accessibility baseline."], ["Model and design", "Content types and a component library on design tokens."], ["Migrate", "Rehearsed migrations with reconciliation and redirects."], ["Govern", "Roles, review workflow and a maintenance rhythm."]]},
+      {"type": "related_services", "heading": "Services involved", "items": ["/services/drupal/drupal-7-migration", "/services/drupal/drupal-11", "/services/hosting-support/maintenance"]}
+    ]
+  },
+  {
+    "path": "/solutions/knowledge-workflows",
+    "title": "Knowledge Workflows",
+    "type": "solution",
+    "summary": "Search and question answering over approved organizational content, with permissions enforced and every answer traceable to its source.",
+    "technologies": ["pgvector", "Amazon Bedrock", "Ollama", "Drupal", "SharePoint Online", "Python"],
+    "related": ["/services/ai-engineering/rag-applications", "/services/sharepoint-eforms", "/services/drupal"],
+    "body": "<p>Policies, procedures and guidance are often spread across a CMS, SharePoint libraries and shared drives. People ask colleagues instead of searching, and answers drift from the official text.</p><p>This solution connects approved sources to a retrieval-augmented assistant that respects existing permissions, cites the passages it used and declines when the sources are silent. Content owners stay in control: only published versions are indexed, and changes are re-indexed automatically.</p><h2>Who it is for</h2><ul><li>HR, IT and operations teams answering repeated questions.</li><li>Organizations with governed content in Drupal or SharePoint.</li><li>Environments where data must stay on local or private models.</li></ul>",
+    "sections": [
+      {"type": "process", "heading": "How it is delivered", "steps": [["Source audit", "Choose authoritative sources and confirm access rules."], ["Evaluation set", "Write test questions with content owners."], ["Build", "Ingestion, permission-aware retrieval and cited answers."], ["Operate", "Feedback capture, monitoring and periodic re-evaluation."]]},
+      {"type": "related_services", "heading": "Services involved", "items": ["/services/ai-engineering/rag-applications", "/services/ai-engineering/generative-ai", "/services/sharepoint-eforms"]}
+    ]
+  },
+  {
+    "path": "/solutions/reliable-delivery",
+    "title": "Reliable Application Delivery",
+    "type": "solution",
+    "summary": "Repeatable releases, reviewed infrastructure and a rehearsed recovery process for teams whose deployments are manual or fragile.",
+    "technologies": ["GitHub Actions", "Docker", "Terraform", "Amazon EKS", "Playwright"],
+    "related": ["/services/cloud-devops/ci-cd", "/services/cloud-devops/infrastructure-automation", "/services/cloud-devops/kubernetes-eks"],
+    "body": "<p>If releases depend on one person, happen late at night or regularly need hot-fixes, the problem is usually the process rather than the people. This solution makes delivery routine: infrastructure in code, tests on every change, one artifact promoted through environments and a rollback the team has practised.</p><h2>Who it is for</h2><ul><li>Teams releasing manually or infrequently.</li><li>Platforms moving from a managed host to their own cloud account.</li><li>Organizations without a tested recovery procedure.</li></ul>",
+    "sections": [
+      {"type": "process", "heading": "How it is delivered", "steps": [["Map", "Document today's release steps, approvals and failures."], ["Automate", "Pipelines with tests, accessibility and security checks."], ["Codify", "Infrastructure and configuration under review."], ["Rehearse", "Practise rollback and restore until routine."]]},
+      {"type": "related_services", "heading": "Services involved", "items": ["/services/cloud-devops/ci-cd", "/services/cloud-devops/infrastructure-automation", "/services/cloud-devops/docker"]}
+    ]
+  }
+]

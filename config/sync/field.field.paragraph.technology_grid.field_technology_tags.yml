@@ -1,0 +1,25 @@
+uuid: c6ccec58-e6e5-4b15-9759-067a0964b27d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_technology_tags
+    - paragraphs.paragraphs_type.technology_grid
+    - taxonomy.vocabulary.technology
+id: paragraph.technology_grid.field_technology_tags
+field_name: field_technology_tags
+entity_type: paragraph
+bundle: technology_grid
+label: Technologies
+description: 'Leave empty to show every technology.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      technology: technology
+    auto_create: false
+field_type: entity_reference

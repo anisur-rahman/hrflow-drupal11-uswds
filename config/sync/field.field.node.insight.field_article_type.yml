@@ -1,0 +1,21 @@
+uuid: 73c0e2d5-fdac-4ea3-940f-b6555b613620
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_article_type
+    - node.type.insight
+  module:
+    - options
+id: node.insight.field_article_type
+field_name: field_article_type
+entity_type: node
+bundle: insight
+label: 'Article type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

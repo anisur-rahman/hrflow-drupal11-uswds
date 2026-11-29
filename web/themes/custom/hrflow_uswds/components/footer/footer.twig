@@ -1,13 +1,23 @@
 <footer class="usa-footer usa-footer--big site-footer">
-  <div class="usa-footer__primary-section">
-    <div class="grid-container footer-grid">
-      <div>
-        <a class="brand" href="{{ home_url }}">HRFlow<span>TECHNOLOGIES</span></a>
-        <p>Independent IT consulting</p>
+  <div class="grid-container site-footer__return">
+    <a href="#main-content" class="site-footer__top-link">Return to top</a>
+  </div>
+  <div class="usa-footer__primary-section site-footer__primary">
+    <div class="grid-container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand" href="{{ home_url }}"><span class="brand__name">HRFlow</span><span class="brand__tag">Technologies</span><span class="usa-sr-only"> home page</span></a>
+        <p class="site-footer__tagline">Independent engineering for content platforms, AI, cloud and enterprise applications.</p>
+        {% if contact_url|default('') %}<a class="usa-button button-light" href="{{ contact_url }}">Discuss your project</a>{% endif %}
       </div>
-      <nav class="usa-footer__nav" aria-label="Footer navigation">
+      <nav class="usa-footer__nav site-footer__nav" aria-label="Footer">
         {% block navigation %}{% endblock %}
       </nav>
+    </div>
+  </div>
+  <div class="usa-footer__secondary-section site-footer__secondary">
+    <div class="grid-container site-footer__legal">
+      <p>&copy; {{ year|default('now'|date('Y')) }} HRFlow Technologies. An independent consulting practice, not affiliated with any government agency.</p>
+      {% if github_url|default('') %}<a href="{{ github_url }}" rel="noopener">GitHub</a>{% endif %}
     </div>
   </div>
 </footer>

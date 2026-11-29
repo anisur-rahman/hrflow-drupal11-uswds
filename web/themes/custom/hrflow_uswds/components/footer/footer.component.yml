@@ -1,13 +1,15 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Extended footer
+description: USWDS big footer with brand, consultation prompt, Drupal footer menu columns and a secondary legal row.
 status: stable
 props:
   type: object
   required: [home_url]
   properties:
-    home_url:
-      title: Home url
-      type: string
+    home_url: {title: Home URL, type: string}
+    contact_url: {title: Contact URL, type: string}
+    github_url: {title: GitHub URL, type: string}
+    year: {title: Copyright year, type: string}
 slots:
   navigation:
-    title: Drupal menu
+    title: Footer navigation (Drupal footer menu)

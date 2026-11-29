@@ -1,0 +1,22 @@
+uuid: a3a6cb0a-0f44-459f-a556-c9629b92ec30
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_text
+    - paragraphs.paragraphs_type.video_section
+  module:
+    - text
+id: paragraph.video_section.field_section_text
+field_name: field_section_text
+entity_type: paragraph
+bundle: video_section
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

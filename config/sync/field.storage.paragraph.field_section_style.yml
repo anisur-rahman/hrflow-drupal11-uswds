@@ -1,0 +1,33 @@
+uuid: 5932655e-a25b-4350-b581-3ebda49a1b27
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_section_style
+field_name: field_section_style
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: default
+      label: 'Default (white)'
+    -
+      value: light
+      label: 'Light gray'
+    -
+      value: dark
+      label: Black
+    -
+      value: ink
+      label: Ink
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

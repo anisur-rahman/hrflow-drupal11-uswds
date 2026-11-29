@@ -1,0 +1,19 @@
+uuid: 9698f8c7-35f8-4b1a-8c5d-d4e7b37c780c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.image_text
+id: paragraph.image_text.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: image_text
+label: Heading
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

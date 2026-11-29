@@ -1,0 +1,6 @@
+{# Landing pages are composed entirely of full-bleed Paragraph sections. #}
+<article{{ attributes.addClass('node', 'node--landing') }}>
+  {{ title_prefix }}{{ title_suffix }}
+  {{ content.field_sections }}
+  {{ content|without('field_sections', 'body', 'field_hrflow_image', 'field_related_services', 'links') }}
+</article>

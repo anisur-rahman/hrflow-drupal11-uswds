@@ -1,0 +1,4 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block body %}
+  <div class="reveal">{% include 'hrflow_uswds:process-timeline' with {steps: steps} only %}</div>
+{% endblock %}

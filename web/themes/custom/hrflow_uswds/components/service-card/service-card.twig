@@ -1,6 +1,7 @@
-<article class="usa-card hr-card hr-card--service-card">
-  <div class="usa-card__container">
-    <div class="usa-card__header"><h3 class="usa-card__heading"><a href="{{ url }}">{{ title }}</a></h3></div>
-    {% if description %}<div class="usa-card__body"><p>{{ description }}</p></div>{% endif %}
-  </div>
+<article class="service-card{{ variant|default('light') == 'dark' ? ' service-card--dark' : '' }}">
+  {% if number|default('') %}<span class="service-card__number" aria-hidden="true">{{ number }}</span>{% endif %}
+  {% if area|default('') %}<p class="service-card__area">{{ area }}</p>{% endif %}
+  <h3 class="service-card__title"><a class="service-card__link" href="{{ url }}">{{ title }}</a></h3>
+  {% if description|default('') %}<p class="service-card__text">{{ description }}</p>{% endif %}
+  <span class="service-card__arrow" aria-hidden="true"></span>
 </article>

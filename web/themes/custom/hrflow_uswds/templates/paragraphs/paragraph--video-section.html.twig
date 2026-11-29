@@ -1,0 +1,14 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block body %}
+  {% if video.url|default('') %}
+    <figure class="video-frame">
+      <video controls preload="metadata" playsinline{% if poster.url|default('') %} poster="{{ poster.url }}"{% endif %}{% if heading %} aria-describedby="{{ heading_id }}"{% endif %}>
+        <source src="{{ video.url }}" type="{{ video.mime }}">
+        <p>Your browser cannot play this video. <a href="{{ video.url }}">Download the video</a>.</p>
+      </video>
+    </figure>
+  {% endif %}
+  {% if transcript %}
+    <details class="video-transcript"><summary>Transcript and description</summary><div class="prose">{{ transcript }}</div></details>
+  {% endif %}
+{% endblock %}

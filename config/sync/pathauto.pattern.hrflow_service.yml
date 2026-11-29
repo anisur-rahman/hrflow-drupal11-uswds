@@ -1,0 +1,23 @@
+uuid: 3ed7c5b8-ac43-4692-bbdd-31e7bfed858f
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.service
+  module:
+    - node
+id: hrflow_service
+label: Services
+type: 'canonical_entities:node'
+pattern: '/services/[node:field_service_area:entity:name]/[node:title]'
+selection_criteria:
+  080dd3e6-1369-436a-8f29-ba29a1b66740:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      service: service
+selection_logic: and
+weight: 0
+relationships: {  }

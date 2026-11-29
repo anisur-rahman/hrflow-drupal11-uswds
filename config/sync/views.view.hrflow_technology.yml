@@ -1,0 +1,163 @@
+uuid: aa25f88c-93e1-4de1-b5ba-b928ebc41982
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_technology_category
+    - taxonomy.vocabulary.technology
+  module:
+    - hrflow
+    - options
+    - taxonomy
+    - text
+    - user
+third_party_settings:
+  hrflow:
+    seed_version: 5
+id: hrflow_technology
+label: 'Technology directory'
+module: views
+description: 'Technologies grouped by category.'
+tag: hrflow
+base_table: taxonomy_term_field_data
+base_field: tid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Technology directory'
+      fields:
+        field_technology_category:
+          id: field_technology_category
+          table: taxonomy_term__field_technology_category
+          field: field_technology_category
+          plugin_id: field
+          label: ''
+          exclude: true
+          element_label_colon: false
+          type: list_default
+          settings: {  }
+        name:
+          id: name
+          table: taxonomy_term_field_data
+          field: name
+          plugin_id: field
+          label: ''
+          element_label_colon: false
+          type: string
+          settings:
+            link_to_entity: false
+        description__value:
+          id: description__value
+          table: taxonomy_term_field_data
+          field: description__value
+          plugin_id: field
+          label: ''
+          alter:
+            alter_text: false
+            strip_tags: true
+          element_label_colon: false
+          type: text_default
+          settings: {  }
+      pager:
+        type: none
+        options:
+          offset: 0
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      sorts:
+        field_technology_category_value:
+          id: field_technology_category_value
+          table: taxonomy_term__field_technology_category
+          field: field_technology_category_value
+          plugin_id: standard
+          order: ASC
+        weight:
+          id: weight
+          table: taxonomy_term_field_data
+          field: weight
+          plugin_id: standard
+          order: ASC
+      filters:
+        status:
+          id: status
+          table: taxonomy_term_field_data
+          field: status
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: boolean
+          operator: '='
+          value: '1'
+          group: 1
+          exposed: false
+          is_grouped: false
+        vid:
+          id: vid
+          table: taxonomy_term_field_data
+          field: vid
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: bundle
+          operator: in
+          value:
+            technology: technology
+          group: 1
+          exposed: false
+          is_grouped: false
+      style:
+        type: html_list
+        options:
+          grouping:
+            -
+              field: field_technology_category
+              rendered: true
+              rendered_strip: true
+          row_class: ''
+          type: ul
+          wrapper_class: technology-group
+          class: ''
+      row:
+        type: fields
+        options:
+          default_field_elements: false
+          inline: {  }
+          separator: ''
+          hide_empty: true
+      query:
+        type: views_query
+        options: {  }
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - user.permissions
+      tags:
+        - 'config:field.storage.taxonomy_term.field_technology_category'
+  block_directory:
+    id: block_directory
+    display_title: Directory
+    display_plugin: block
+    position: 1
+    display_options:
+      display_extenders: {  }
+      block_description: 'Technology directory'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - user.permissions
+      tags:
+        - 'config:field.storage.taxonomy_term.field_technology_category'

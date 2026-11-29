@@ -1,0 +1,21 @@
+uuid: 37bd3659-ada1-47b5-b614-77c4b99c2399
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_style
+    - paragraphs.paragraphs_type.technology_grid
+  module:
+    - options
+id: paragraph.technology_grid.field_section_style
+field_name: field_section_style
+entity_type: paragraph
+bundle: technology_grid
+label: Background
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

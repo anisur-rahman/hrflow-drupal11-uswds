@@ -1,0 +1,19 @@
+uuid: 5637fc43-02d1-4080-a9b4-d17d4d562a55
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_anchor
+    - paragraphs.paragraphs_type.statistics
+id: paragraph.statistics.field_anchor
+field_name: field_anchor
+entity_type: paragraph
+bundle: statistics
+label: 'Section anchor'
+description: 'Optional ID for in-page links, such as "capabilities". Lowercase letters, numbers and hyphens.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

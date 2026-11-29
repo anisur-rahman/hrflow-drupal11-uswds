@@ -1,0 +1,19 @@
+.service-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 2rem 1.75rem 4.25rem; color: var(--hr-ink); background: var(--hr-white); border: 1px solid var(--hr-line); transition: background-color .3s var(--hr-ease), color .3s var(--hr-ease), border-color .3s; }
+.service-card--dark { color: var(--hr-white); background: #111; border-color: #2c2c2c; }
+.service-card:hover, .service-card:focus-within { color: var(--hr-white); background: var(--hr-ink); border-color: var(--hr-ink); }
+.service-card--dark:hover, .service-card--dark:focus-within { color: var(--hr-black); background: var(--hr-white); border-color: var(--hr-white); }
+.service-card__number { font-size: .85rem; font-weight: 700; letter-spacing: .12em; opacity: .7; margin-bottom: 2.5rem; }
+.service-card__area { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.service-card__title { margin: 0 0 .75rem; font-size: 1.45rem; line-height: 1.15; }
+.service-card__link, .service-card__link:visited, .service-card__link:hover { color: inherit; text-decoration: none; }
+.service-card__link::after { content: ""; position: absolute; inset: 0; }
+.service-card__link:focus-visible { outline: none; }
+.service-card:has(.service-card__link:focus-visible) { outline: 3px solid var(--hr-focus); outline-offset: 3px; }
+.service-card__text { margin: 0; font-size: .98rem; line-height: 1.55; opacity: .85; }
+.service-card__arrow { position: absolute; left: 1.75rem; bottom: 1.75rem; width: 1.75rem; height: 2px; background: currentColor; transition: width .3s var(--hr-ease); }
+.service-card__arrow::after { content: ""; position: absolute; right: 0; top: -4px; width: 10px; height: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.service-card:hover .service-card__arrow { width: 3rem; }
+:is(.section--dark, .section--ink) .service-card { color: var(--hr-white); background: #111; border-color: #2c2c2c; }
+:is(.section--dark, .section--ink) .service-card:is(:hover, :focus-within) { color: var(--hr-black); background: var(--hr-white); border-color: var(--hr-white); }
+:is(.card-grid--numbered, .card-grid-host--numbered .card-grid) { counter-reset: service-card; }
+:is(.card-grid--numbered, .card-grid-host--numbered .card-grid) .service-card::before { counter-increment: service-card; content: counter(service-card, decimal-leading-zero); margin-bottom: 2.5rem; font-size: .85rem; font-weight: 700; letter-spacing: .12em; opacity: .7; }

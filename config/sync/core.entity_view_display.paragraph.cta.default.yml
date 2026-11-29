@@ -1,0 +1,26 @@
+uuid: 352f27ff-b38b-43a8-a7bf-1e7d983c5f61
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.cta.field_anchor
+    - field.field.paragraph.cta.field_heading
+    - field.field.paragraph.cta.field_kicker
+    - field.field.paragraph.cta.field_primary_cta
+    - field.field.paragraph.cta.field_secondary_cta
+    - field.field.paragraph.cta.field_section_style
+    - field.field.paragraph.cta.field_section_text
+    - paragraphs.paragraphs_type.cta
+id: paragraph.cta.default
+targetEntityType: paragraph
+bundle: cta
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_kicker: true
+  field_primary_cta: true
+  field_secondary_cta: true
+  field_section_style: true
+  field_section_text: true

@@ -1,0 +1,19 @@
+uuid: ec256046-5389-42a4-b714-7c0b9efa5693
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_anchor
+    - paragraphs.paragraphs_type.technology_grid
+id: paragraph.technology_grid.field_anchor
+field_name: field_anchor
+entity_type: paragraph
+bundle: technology_grid
+label: 'Section anchor'
+description: 'Optional ID for in-page links, such as "capabilities". Lowercase letters, numbers and hyphens.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

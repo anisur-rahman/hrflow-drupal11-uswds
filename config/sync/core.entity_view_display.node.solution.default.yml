@@ -1,0 +1,87 @@
+uuid: d17277c7-7f90-42c2-b710-3f10400711d3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.solution.body
+    - field.field.node.solution.field_featured
+    - field.field.node.solution.field_hrflow_image
+    - field.field.node.solution.field_kicker
+    - field.field.node.solution.field_primary_cta
+    - field.field.node.solution.field_related_services
+    - field.field.node.solution.field_sections
+    - field.field.node.solution.field_seo_description
+    - field.field.node.solution.field_summary
+    - field.field.node.solution.field_technology_tags
+    - field.field.node.solution.layout_builder__layout
+    - node.type.solution
+  module:
+    - layout_builder
+    - layout_discovery
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: true
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Content
+        components:
+          b2d6d8b4-52a7-a213-c543-321246dcc1b7:
+            uuid: b2d6d8b4-52a7-a213-c543-321246dcc1b7
+            region: content
+            configuration:
+              id: 'field_block:node:solution:body'
+              label: body
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          7808a9d1-e1da-3d48-d9a7-35e64b595038:
+            uuid: 7808a9d1-e1da-3d48-d9a7-35e64b595038
+            region: content
+            configuration:
+              id: 'field_block:node:solution:field_sections'
+              label: field_sections
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_revisions_entity_view
+                label: hidden
+                settings:
+                  view_mode: default
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+        third_party_settings: {  }
+id: node.solution.default
+targetEntityType: node
+bundle: solution
+mode: default
+content: {  }
+hidden:
+  body: true
+  field_featured: true
+  field_hrflow_image: true
+  field_kicker: true
+  field_primary_cta: true
+  field_related_services: true
+  field_sections: true
+  field_seo_description: true
+  field_summary: true
+  field_technology_tags: true
+  layout_builder__layout: true
+  links: true

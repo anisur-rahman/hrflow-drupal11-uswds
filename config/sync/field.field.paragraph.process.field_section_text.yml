@@ -1,0 +1,22 @@
+uuid: 351dad70-f62f-4a35-b39f-7c3096cf0dc7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_text
+    - paragraphs.paragraphs_type.process
+  module:
+    - text
+id: paragraph.process.field_section_text
+field_name: field_section_text
+entity_type: paragraph
+bundle: process
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

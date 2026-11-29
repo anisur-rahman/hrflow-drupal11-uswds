@@ -1,0 +1,10 @@
+uuid: 4a085a5f-8a99-427c-9f38-1a6a72a3cd51
+langcode: en
+status: true
+dependencies: {  }
+id: hero_image
+label: 'Hero Image'
+icon_uuid: null
+icon_default: null
+description: 'Dark page hero with an image.'
+behavior_plugins: {  }

@@ -1,0 +1,10 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block body %}
+  {% if items %}
+    <ul class="card-grid{{ numbered ? ' card-grid--numbered' : '' }} reveal">
+      {% for item in items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <div class="{{ numbered ? 'card-grid-host--numbered' : '' }} reveal">{{ listing }}</div>
+  {% endif %}
+{% endblock %}

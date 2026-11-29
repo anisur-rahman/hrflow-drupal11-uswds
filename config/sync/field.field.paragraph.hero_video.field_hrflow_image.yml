@@ -1,0 +1,24 @@
+uuid: 9babb78a-def7-48c2-9e1f-11bbb93bf4a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hrflow_image
+    - media.type.image
+    - paragraphs.paragraphs_type.hero_video
+id: paragraph.hero_video.field_hrflow_image
+field_name: field_hrflow_image
+entity_type: paragraph
+bundle: hero_video
+label: 'Poster or image'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

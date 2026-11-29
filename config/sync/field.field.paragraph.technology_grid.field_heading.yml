@@ -1,0 +1,19 @@
+uuid: cced7661-7f8b-4051-bd79-6a8ef5aab7e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.technology_grid
+id: paragraph.technology_grid.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: technology_grid
+label: Heading
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

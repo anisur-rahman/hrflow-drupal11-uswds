@@ -1,0 +1,23 @@
+uuid: cb365202-0ceb-421d-ae11-bfd54d21dd39
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.insight
+  module:
+    - node
+id: hrflow_insight
+label: Insights
+type: 'canonical_entities:node'
+pattern: '/insights/[node:title]'
+selection_criteria:
+  6bf97155-8e9b-4639-ab8e-366d62ba016e:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      insight: insight
+selection_logic: and
+weight: 0
+relationships: {  }

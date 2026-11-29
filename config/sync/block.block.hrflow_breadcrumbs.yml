@@ -1,0 +1,20 @@
+uuid: b6fe5f59-2e2b-41d7-b288-79be84ab1aa6
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - hrflow_uswds
+id: hrflow_breadcrumbs
+theme: hrflow_uswds
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: ''
+  label_display: ''
+  provider: system
+visibility: {  }

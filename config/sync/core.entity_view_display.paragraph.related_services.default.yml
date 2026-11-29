@@ -1,0 +1,26 @@
+uuid: 08ca3635-b3f6-4569-9879-f286e3ad665b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.related_services.field_anchor
+    - field.field.paragraph.related_services.field_heading
+    - field.field.paragraph.related_services.field_items
+    - field.field.paragraph.related_services.field_kicker
+    - field.field.paragraph.related_services.field_primary_cta
+    - field.field.paragraph.related_services.field_section_style
+    - field.field.paragraph.related_services.field_section_text
+    - paragraphs.paragraphs_type.related_services
+id: paragraph.related_services.default
+targetEntityType: paragraph
+bundle: related_services
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_items: true
+  field_kicker: true
+  field_primary_cta: true
+  field_section_style: true
+  field_section_text: true

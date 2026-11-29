@@ -1,0 +1,283 @@
+uuid: 9a8b779a-8cca-4411-871b-4a16d3c7cee4
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - node.type.project
+    - taxonomy.vocabulary.technology
+  module:
+    - hrflow
+    - node
+    - options
+    - taxonomy
+    - user
+third_party_settings:
+  hrflow:
+    seed_version: 5
+id: hrflow_portfolio
+label: Portfolio
+module: views
+description: 'Portfolio listing with status and technology filters, and featured projects.'
+tag: hrflow
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Portfolio
+      pager:
+        type: full
+        options:
+          offset: 0
+          items_per_page: 9
+          quantity: 5
+      exposed_form:
+        type: basic
+        options:
+          submit_button: 'Apply filters'
+          reset_button: true
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          expose_sort_order: false
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: 'Nothing matches these filters. Try removing a filter or searching for a broader term.'
+          tokenize: false
+      sorts:
+        sticky:
+          id: sticky
+          table: node_field_data
+          field: sticky
+          plugin_id: boolean
+          order: DESC
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          plugin_id: date
+          order: DESC
+          granularity: second
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: boolean
+          operator: '='
+          value: '1'
+          group: 1
+          exposed: false
+          is_grouped: false
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: bundle
+          operator: in
+          value:
+            project: project
+          group: 1
+          exposed: false
+          is_grouped: false
+        field_project_status_value:
+          id: field_project_status_value
+          table: node__field_project_status
+          field: field_project_status_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: list_field
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_project_status_value_op
+            label: Status
+            description: ''
+            use_operator: false
+            operator: field_project_status_value_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: status
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          reduce_duplicates: true
+        field_technology_tags_target_id:
+          id: field_technology_tags_target_id
+          table: node__field_technology_tags
+          field: field_technology_tags_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_technology_tags_target_id_op
+            label: Technology
+            description: ''
+            use_operator: false
+            operator: field_technology_tags_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: technology
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          reduce_duplicates: true
+          vid: technology
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
+      style:
+        type: html_list
+        options:
+          grouping: {  }
+          row_class: ''
+          type: ul
+          wrapper_class: ''
+          class: card-grid
+      row:
+        type: 'entity:node'
+        options:
+          view_mode: teaser
+      query:
+        type: views_query
+        options:
+          distinct: true
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  block_featured:
+    id: block_featured
+    display_title: 'Featured projects'
+    display_plugin: block
+    position: 2
+    display_options:
+      pager:
+        type: some
+        options:
+          offset: 0
+          items_per_page: 3
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: boolean
+          operator: '='
+          value: '1'
+          group: 1
+          exposed: false
+          is_grouped: false
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: bundle
+          operator: in
+          value:
+            project: project
+          group: 1
+          exposed: false
+          is_grouped: false
+        field_featured_value:
+          id: field_featured_value
+          table: node__field_featured
+          field: field_featured_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: boolean
+          operator: '='
+          value: '1'
+          group: 1
+          exposed: false
+          is_grouped: false
+      style:
+        type: html_list
+        options:
+          grouping: {  }
+          row_class: ''
+          type: ul
+          wrapper_class: ''
+          class: 'card-grid card-grid--3'
+      defaults:
+        pager: false
+        filters: false
+        filter_groups: false
+      display_extenders: {  }
+      block_description: 'Featured projects'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  block_listing:
+    id: block_listing
+    display_title: Listing
+    display_plugin: block
+    position: 1
+    display_options:
+      display_extenders: {  }
+      block_description: 'Portfolio listing'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }

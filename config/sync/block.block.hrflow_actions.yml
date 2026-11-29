@@ -1,0 +1,18 @@
+uuid: ec90e79b-1993-413b-b925-942e75f3764b
+langcode: en
+status: true
+dependencies:
+  theme:
+    - hrflow_uswds
+id: hrflow_actions
+theme: hrflow_uswds
+region: tasks
+weight: 0
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: ''
+  label_display: ''
+  provider: core
+visibility: {  }

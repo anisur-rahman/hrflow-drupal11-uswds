@@ -1,0 +1,70 @@
+uuid: 4d917a72-8a34-4530-ba84-b96eec10b551
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.technology_grid.field_anchor
+    - field.field.paragraph.technology_grid.field_heading
+    - field.field.paragraph.technology_grid.field_kicker
+    - field.field.paragraph.technology_grid.field_section_style
+    - field.field.paragraph.technology_grid.field_section_text
+    - field.field.paragraph.technology_grid.field_technology_tags
+    - paragraphs.paragraphs_type.technology_grid
+  module:
+    - text
+id: paragraph.technology_grid.default
+targetEntityType: paragraph
+bundle: technology_grid
+mode: default
+content:
+  field_anchor:
+    type: string_textfield
+    weight: 41
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_kicker:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_section_style:
+    type: options_select
+    weight: 40
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_section_text:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_technology_tags:
+    type: entity_reference_autocomplete_tags
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

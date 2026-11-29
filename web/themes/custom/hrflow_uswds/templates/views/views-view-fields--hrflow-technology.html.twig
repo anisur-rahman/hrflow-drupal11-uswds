@@ -1,0 +1,4 @@
+{# One technology in the directory: name and plain-text description. #}
+<strong>{{ fields.name.content|striptags|trim }}</strong>
+{% set description = fields.description__value.content|default('')|striptags|trim %}
+{% if description %}<span>{{ description }}</span>{% endif %}

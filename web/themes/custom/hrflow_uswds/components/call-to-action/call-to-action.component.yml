@@ -1,19 +1,13 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/assets/v1/metadata.schema.json
 name: Call to action
+description: High-contrast call-to-action band with primary and secondary actions.
 status: stable
 props:
   type: object
   required: [title]
   properties:
-    title:
-      title: Title
-      type: string
-    description:
-      title: Description
-      type: string
-    action:
-      title: Action
-      type: object
-      properties:
-        url: {type: string}
-        label: {type: string}
+    title: {title: Title, type: string}
+    kicker: {title: Eyebrow, type: string}
+    description: {title: Description, type: string}
+    action: {type: object, properties: {url: {type: string}, label: {type: string}}}
+    secondary: {type: object, properties: {url: {type: string}, label: {type: string}}}

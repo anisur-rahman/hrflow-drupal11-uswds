@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Footer menu: top-level items are column headings, children are links.
+ */
+#}
+<ul class="footer-columns">
+  {% for column in items %}
+    <li>
+      <h2 class="footer-columns__heading">{{ column.title }}</h2>
+      {% if column.below %}
+        <ul>{% for item in column.below %}<li>{{ link(item.title, item.url) }}</li>{% endfor %}</ul>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,52 @@
+uuid: 1132e5d7-8d49-4144-a21b-b82283ad2f9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sections
+    - node.type.landing
+    - paragraphs.paragraphs_type.cta
+    - paragraphs.paragraphs_type.faq
+    - paragraphs.paragraphs_type.hero_image
+    - paragraphs.paragraphs_type.hero_video
+    - paragraphs.paragraphs_type.image_text
+    - paragraphs.paragraphs_type.process
+    - paragraphs.paragraphs_type.project_showcase
+    - paragraphs.paragraphs_type.related_services
+    - paragraphs.paragraphs_type.service_grid
+    - paragraphs.paragraphs_type.statistics
+    - paragraphs.paragraphs_type.technology_grid
+    - paragraphs.paragraphs_type.text_section
+    - paragraphs.paragraphs_type.two_column
+    - paragraphs.paragraphs_type.video_section
+  module:
+    - entity_reference_revisions
+id: node.landing.field_sections
+field_name: field_sections
+entity_type: node
+bundle: landing
+label: Sections
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero_video: hero_video
+      hero_image: hero_image
+      text_section: text_section
+      image_text: image_text
+      service_grid: service_grid
+      project_showcase: project_showcase
+      technology_grid: technology_grid
+      faq: faq
+      statistics: statistics
+      cta: cta
+      process: process
+      related_services: related_services
+      two_column: two_column
+      video_section: video_section
+field_type: entity_reference_revisions

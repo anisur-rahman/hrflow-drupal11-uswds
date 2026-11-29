@@ -1,6 +1,9 @@
-<article class="usa-card hr-card hr-card--article-card">
-  <div class="usa-card__container">
-    <div class="usa-card__header"><h3 class="usa-card__heading"><a href="{{ url }}">{{ title }}</a></h3></div>
-    {% if description %}<div class="usa-card__body"><p>{{ description }}</p></div>{% endif %}
-  </div>
+<article class="article-card">
+  <p class="article-card__meta">
+    {% if type|default('') %}<span>{{ type }}</span>{% endif %}
+    {% if date|default('') %}<time datetime="{{ datetime|default('') }}">{{ date }}</time>{% endif %}
+  </p>
+  <h3 class="article-card__title"><a class="article-card__link" href="{{ url }}">{{ title }}</a></h3>
+  {% if description|default('') %}<p class="article-card__text">{{ description }}</p>{% endif %}
+  <span class="article-card__more" aria-hidden="true">Read article</span>
 </article>

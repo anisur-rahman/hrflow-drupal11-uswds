@@ -1,0 +1,18 @@
+uuid: ba975aad-a5f6-465a-ac9b-751dd595045a
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sL588ui1E_8-2c_UupwyYxcqX2OVyMFp3HTLbbFqvPc
+id: global
+label: Global
+tags:
+  title: '[current-page:title] | [site:name]'
+  description: '[site:slogan]'
+  canonical_url: '[current-page:url]'
+  og_site_name: '[site:name]'
+  og_type: website
+  og_url: '[current-page:url]'
+  og_title: '[current-page:title]'
+  og_image: '[site:url]themes/custom/hrflow_uswds/images/hero-poster.jpg'
+  twitter_cards_type: summary_large_image

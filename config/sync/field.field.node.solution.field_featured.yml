@@ -1,0 +1,21 @@
+uuid: fffdadca-5223-470d-8016-b3ae4ad5f39f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured
+    - node.type.solution
+id: node.solution.field_featured
+field_name: field_featured
+entity_type: node
+bundle: solution
+label: Featured
+description: 'Featured items appear on the home page.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

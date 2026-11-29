@@ -1,0 +1,112 @@
+[
+  {
+    "path": "/home",
+    "title": "Home",
+    "type": "landing",
+    "kicker": "Enterprise technology consulting",
+    "headline": "INNOVATION WITHOUT LIMITS.",
+    "summary": "Transforming enterprises through artificial intelligence, cloud engineering, secure software development, and digital modernization.",
+    "seo": "HRFlow Technologies helps enterprises modernize with AI engineering, cloud and DevOps, Drupal and secure software development.",
+    "image": "hero-poster",
+    "primary": ["Explore Our Services", "internal:/#capabilities"],
+    "secondary": ["Discuss Your Project", "node:/contact"],
+    "sections": [
+      {
+        "type": "service_grid",
+        "anchor": "capabilities",
+        "style": "dark",
+        "kicker": "Our capabilities",
+        "heading": "Engineering for the systems your organization runs on.",
+        "text": "Seven practice areas, one delivery discipline. We plan, build and operate content platforms, AI workflows, cloud infrastructure and enterprise applications, and we hand them over in a state your team can own.",
+        "items": ["/services/drupal", "/services/ai-engineering", "/services/cloud-devops", "/services/software-development", "/services/sharepoint-eforms", "/services/mobile-development", "/services/hosting-support"],
+        "primary": ["Browse the full services directory", "internal:/services"]
+      },
+      {
+        "type": "image_text",
+        "kicker": "Drupal modernization",
+        "heading": "Move off legacy Drupal without losing what your editors depend on.",
+        "html": "<p>Drupal 7 has reached end of life, and many Drupal 10 sites need a planned path to Drupal 11. We treat a migration as an inventory and a rehearsal, not a one-time import.</p><ul><li>Content, URL and permission inventory before any code is written</li><li>Repeatable Migrate API pipelines with reconciled counts</li><li>Structured authoring with Paragraphs, Layout Builder and reusable components</li><li>Redirects, accessibility checks and a rollback plan reviewed before cutover</li></ul>",
+        "image": "data-center",
+        "position": "right",
+        "primary": ["Explore Drupal services", "node:/services/drupal"]
+      },
+      {
+        "type": "image_text",
+        "style": "dark",
+        "kicker": "AI engineering and intelligent automation",
+        "heading": "AI that answers from your sources and knows when to stop.",
+        "html": "<p>We build retrieval-augmented assistants, document pipelines and bounded agents around a measurable task, with evaluation sets agreed with the people who own the content.</p><ul><li>Cited answers grounded in approved, access-controlled material</li><li>Evaluation before prompt tuning, and monitoring after release</li><li>Human approval for actions with external consequences</li><li>Hosted models or local models when data cannot leave your network</li></ul>",
+        "image": "ai-network",
+        "position": "left",
+        "primary": ["Explore AI engineering", "node:/services/ai-engineering"]
+      },
+      {
+        "type": "image_text",
+        "style": "light",
+        "kicker": "Cloud and DevOps",
+        "heading": "Releases you can repeat, and recoveries you have already rehearsed.",
+        "html": "<p>From a first container image to a multi-site Kubernetes platform, we make infrastructure reviewable and deployments boring.</p><ul><li>Infrastructure as code with peer review and drift detection</li><li>One build promoted unchanged from test to production</li><li>Amazon EKS and ECS platforms sized to the workload</li><li>Runbooks, alerts and rollback rehearsed with the on-call team</li></ul>",
+        "image": "network-panel",
+        "position": "right",
+        "primary": ["Explore cloud and DevOps", "node:/services/cloud-devops"]
+      },
+      {
+        "type": "project_showcase",
+        "kicker": "Featured portfolio projects",
+        "heading": "Working code, documented honestly.",
+        "text": "Each project links to its public repository and states plainly whether it is a working demonstration, a reference runbook or a proposed concept.",
+        "items": ["/portfolio/hrflow-ai-knowledge-hub", "/portfolio/ai-enabled-drupal-platform", "/portfolio/acquia-blt-multisite-to-aws-eks"],
+        "primary": ["View the full portfolio", "node:/portfolio"]
+      },
+      {
+        "type": "technology",
+        "style": "dark",
+        "kicker": "Technologies and platforms",
+        "heading": "Chosen for the problem, not the trend.",
+        "text": "A focused toolset we use in production-style work and in the public projects behind our portfolio.",
+        "terms": ["Drupal", "PHP", "Python", "FastAPI", "Vue.js", "React", "TypeScript", "AWS", "Amazon EKS", "Kubernetes", "Docker", "Terraform", "GitHub Actions", "Amazon Bedrock", "pgvector", "SharePoint Online", "Adobe Acrobat", "Playwright"],
+        "primary": ["See the complete technology stack", "node:/technology-stack"]
+      },
+      {
+        "type": "process",
+        "kicker": "Our engineering approach",
+        "heading": "Four stages, the same in every engagement.",
+        "steps": [
+          ["Discover", "Map users, data, integrations and constraints. Agree on what success means and how it will be measured."],
+          ["Design", "Make the architecture decisions that are expensive to reverse, and test the riskiest assumption first."],
+          ["Deliver", "Ship in reviewed increments with automated tests, accessibility checks and a working staging environment."],
+          ["Transfer", "Hand over runbooks, admin training and a rehearsed release so your team can operate without us."]
+        ],
+        "primary": ["Read about our approach", "node:/our-approach"]
+      },
+      {
+        "type": "features",
+        "style": "light",
+        "kicker": "Why work with us",
+        "heading": "Senior engineering, plainly reported.",
+        "items": [
+          ["Evidence over claims.", "Our portfolio links to public code. We label demonstrations as demonstrations and never invent client outcomes."],
+          ["Accessibility from the first sprint.", "Semantic markup, keyboard testing and automated axe checks run with every change, not in a final audit."],
+          ["Built for handover.", "Documentation, configuration in version control and rehearsed runbooks are part of done."],
+          ["One team across the stack.", "Content platforms, AI, cloud and applications are planned together, so integration risks surface early."]
+        ]
+      },
+      {
+        "type": "insights",
+        "kicker": "Latest insights and technical articles",
+        "heading": "Field notes from the work.",
+        "text": "Practical guidance on migration, release engineering, AI evaluation and accessible delivery.",
+        "primary": ["Read all insights", "node:/insights"]
+      },
+      {
+        "type": "cta",
+        "style": "dark",
+        "kicker": "Project consultation",
+        "heading": "Have a platform decision to make?",
+        "text": "Tell us about the deadline, the legacy system or the workflow you want to change. We will reply with questions and a suggested first step.",
+        "primary": ["Discuss Your Project", "node:/contact"],
+        "secondary": ["Explore Our Services", "internal:/services"]
+      }
+    ]
+  }
+]

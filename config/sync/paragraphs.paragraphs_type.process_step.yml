@@ -1,0 +1,10 @@
+uuid: 17a45d11-6049-41ad-9cb3-17d80008cc8b
+langcode: en
+status: true
+dependencies: {  }
+id: process_step
+label: 'Process step'
+icon_uuid: null
+icon_default: null
+description: 'Step title and description (used inside Process Timeline).'
+behavior_plugins: {  }

@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
+langcode: en
+uuid: ee6ab0e8-5a82-4362-9751-4d0b4dd75b4a
+name: 'HRFlow Technologies'
+mail: website@hrflow.example
+slogan: 'Enterprise engineering for AI, cloud, Drupal and digital modernization'
+page:
+  403: ''
+  404: ''
+  front: /node/1
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

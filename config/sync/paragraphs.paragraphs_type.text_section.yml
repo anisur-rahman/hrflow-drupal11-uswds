@@ -1,0 +1,10 @@
+uuid: fb65b102-86de-4a99-a188-9efbf0d0a645
+langcode: en
+status: true
+dependencies: {  }
+id: text_section
+label: 'Rich Text'
+icon_uuid: null
+icon_default: null
+description: 'Heading and formatted text. Lists render as a two-column feature grid. Can show the latest insights.'
+behavior_plugins: {  }

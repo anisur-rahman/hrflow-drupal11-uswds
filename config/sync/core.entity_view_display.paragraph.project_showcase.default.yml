@@ -1,0 +1,26 @@
+uuid: 8c15cf12-b902-45d6-b836-d0464b7a2869
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.project_showcase.field_anchor
+    - field.field.paragraph.project_showcase.field_heading
+    - field.field.paragraph.project_showcase.field_items
+    - field.field.paragraph.project_showcase.field_kicker
+    - field.field.paragraph.project_showcase.field_primary_cta
+    - field.field.paragraph.project_showcase.field_section_style
+    - field.field.paragraph.project_showcase.field_section_text
+    - paragraphs.paragraphs_type.project_showcase
+id: paragraph.project_showcase.default
+targetEntityType: paragraph
+bundle: project_showcase
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_items: true
+  field_kicker: true
+  field_primary_cta: true
+  field_section_style: true
+  field_section_text: true

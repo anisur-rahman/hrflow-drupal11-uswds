@@ -1,0 +1,172 @@
+[
+  {
+    "path": "/services/drupal",
+    "title": "Drupal",
+    "type": "service",
+    "area": "Drupal",
+    "featured": true,
+    "summary": "Accessible, structured publishing platforms on Drupal 11, from first build through migration, upgrade and multisite governance.",
+    "technologies": ["Drupal", "PHP", "Symfony", "Layout Builder", "Paragraphs", "Single Directory Components", "Composer", "Drush"],
+    "related": ["/services/cloud-devops/kubernetes-eks", "/services/hosting-support/maintenance", "/services/ai-engineering/rag-applications"],
+    "body": "<p>Drupal is at its best when the content model reflects how an organization actually publishes: who drafts, who approves, what must be reused and what must never change without review. We start there, and choose modules and components afterwards.</p><p>Our Drupal practice covers new Drupal 11 builds, migrations from Drupal 7, upgrades from Drupal 10, and multisite platforms that share code while keeping each site's content and editorial policy separate. Every engagement ends with configuration in version control, a documented release process and editors who have rehearsed their real tasks.</p><h2>Signs it is time to talk</h2><ul><li>A Drupal 7 site is still in production, or a Drupal 10 site has no dated upgrade plan.</li><li>Editors work around the CMS with copied pages, inline styles or spreadsheets.</li><li>Several sites run on diverging codebases that are updated at different speeds.</li><li>Accessibility issues are found after launch rather than during review.</li></ul>",
+    "sections": [
+      {"type": "service_grid", "kicker": "Drupal services", "heading": "Choose where to start", "items": ["/services/drupal/drupal-development", "/services/drupal/drupal-7-migration", "/services/drupal/drupal-10-upgrade", "/services/drupal/drupal-11", "/services/drupal/multisite"]},
+      {"type": "process", "heading": "How a Drupal engagement runs", "steps": [
+        ["Content and editorial audit", "Inventory content types, fields, roles, workflows, integrations and inbound URLs."],
+        ["Architecture", "Define the content model, module set, component library and hosting topology."],
+        ["Build and migrate", "Deliver in increments with automated tests, accessibility checks and repeatable migrations."],
+        ["Launch and handover", "Rehearse cutover, train editors and transfer runbooks to the operating team."]
+      ]},
+      {"type": "faq", "heading": "Drupal questions we hear", "items": [
+        ["Should we move to Drupal 11 or rebuild on something else?", "It depends on your content model, integrations and team. We compare the effort honestly; Drupal is strongest for structured, multilingual and permission-heavy publishing."],
+        ["Can editors build pages without a developer?", "Yes. We combine Paragraphs and Layout Builder with a constrained component library so editors can compose pages while the design system stays consistent."],
+        ["Do you work with our existing hosting provider?", "Yes. We have runbooks for Acquia Cloud, Pantheon and container platforms on AWS, and we adapt to the provider you already use."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/drupal/drupal-development",
+    "title": "Drupal Development",
+    "type": "service",
+    "area": "Drupal",
+    "summary": "Custom Drupal sites and features built around the people who publish, review and maintain your content.",
+    "technologies": ["Drupal", "PHP", "Twig", "Paragraphs", "Layout Builder", "Webform", "PHPUnit"],
+    "related": ["/services/software-development/php", "/services/drupal/drupal-11", "/services/hosting-support/maintenance"],
+    "body": "<p>Good Drupal development is mostly modelling. We define content types, fields, taxonomies and roles from real publishing tasks, then build the presentation layer as reusable components so that new pages do not need new code.</p><p>Where contributed modules fit, we use them and keep them current. Where they do not, we write small custom modules with automated tests and clear service boundaries, so the next upgrade is predictable.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Content model.", "Content types, fields, view modes and taxonomies documented alongside the configuration that implements them."],
+        ["Component-based theme.", "Twig and Single Directory Components with a schema for every component and accessible defaults."],
+        ["Editorial workflow.", "Roles, moderation states, revisions and previews matched to how your team approves content."],
+        ["Custom modules.", "Focused PHP modules with dependency injection, PHPUnit coverage and coding-standard checks."]
+      ]},
+      {"type": "process", "heading": "How we build", "steps": [
+        ["Model", "Workshop real publishing tasks and turn them into a content model and permission matrix."],
+        ["Prototype", "Build the hardest page type first and test it with editors."],
+        ["Increment", "Deliver features behind code review, automated tests and configuration export."],
+        ["Stabilize", "Performance review, accessibility testing and an editor training session."]
+      ]},
+      {"type": "faq", "heading": "Questions about Drupal development", "items": [
+        ["Do you use contributed modules or custom code?", "Contributed modules first when they are maintained and fit the requirement. Custom code is kept small, tested and documented."],
+        ["How is configuration managed?", "All configuration is exported to version control and deployed with drush config:import, so environments stay consistent."],
+        ["Can you work alongside our internal developers?", "Yes. We pair on architecture and code review, and leave coding standards and CI that your team can keep using."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/drupal/drupal-7-migration",
+    "title": "Drupal 7 Migration",
+    "type": "service",
+    "area": "Drupal",
+    "summary": "Move content, files, users and URLs from Drupal 7 to Drupal 11 with rehearsed, reconciled migrations and a planned cutover.",
+    "technologies": ["Drupal", "Migrate API", "Drush", "Paragraphs", "PHP", "MariaDB"],
+    "related": ["/services/drupal/drupal-11", "/services/cloud-devops/ci-cd", "/services/hosting-support/consulting"],
+    "body": "<p>Drupal 7 reached end of life in January 2025. A migration is the moment to carry forward what matters and retire what does not: obsolete content types, unused fields and ad hoc formatting that editors no longer need.</p><p>We migrate with the Drupal Migrate API so every run is repeatable. Each rehearsal is reconciled against source counts and spot-checked records, and the final delta import is timed before the cutover window is agreed.</p><p>Our public <a href=\"/portfolio/drupal-7-to-drupal-11-migration-guide\">Drupal 7 to Drupal 11 migration guide</a> shows the approach end to end.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Source inventory.", "Content types, fields, files, users, translations, menus and inbound URLs with owners for each decision."],
+        ["Field mapping.", "A reviewed mapping from Drupal 7 structures to the new content model, including what is intentionally retired."],
+        ["Repeatable migrations.", "Migrate API configuration and custom process plugins that can be run, rolled back and re-run."],
+        ["Cutover runbook.", "Content freeze, delta import, redirect verification, DNS change and rollback criteria with named owners."]
+      ]},
+      {"type": "process", "heading": "Migration in four rehearsals", "steps": [
+        ["Inventory", "Measure the source site and agree what moves, what changes and what is retired."],
+        ["Map and build", "Write migrations and the destination model together, testing against a copy of production."],
+        ["Rehearse", "Run full migrations, reconcile counts and have editors review representative content."],
+        ["Cut over", "Freeze, import the delta, switch traffic and monitor against agreed rollback criteria."]
+      ]},
+      {"type": "faq", "heading": "Drupal 7 migration questions", "items": [
+        ["Can we keep our existing URLs?", "Yes. We migrate URL aliases and generate redirects for anything that changes, then test the redirect map before launch."],
+        ["How long does content freeze last?", "Usually hours, not days. Rehearsals let us measure the delta import time before agreeing the window."],
+        ["Is an upgrade path from Drupal 7 different from Drupal 10?", "Yes. Drupal 7 to 11 is a migration to a new site; Drupal 10 to 11 is an in-place upgrade of the same codebase and database."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/drupal/drupal-10-upgrade",
+    "title": "Drupal 10 Upgrade",
+    "type": "service",
+    "area": "Drupal",
+    "summary": "Upgrade Drupal 10 sites to Drupal 11 with a dependency audit, code fixes, rehearsed database updates and a tested rollback.",
+    "technologies": ["Drupal", "Composer", "Drush", "PHP", "Acquia Cloud", "Pantheon", "DDEV"],
+    "related": ["/services/drupal/drupal-11", "/services/hosting-support/maintenance", "/services/cloud-devops/ci-cd"],
+    "body": "<p>Moving from Drupal 10 to Drupal 11 is an in-place upgrade, but it still touches every layer: PHP version, Composer constraints, contributed modules, custom code and the database. Most delays come from one unmaintained module or one deprecated API discovered late.</p><p>We run the compatibility audit first, fix or replace blockers, then upgrade once in an isolated environment and apply database updates on every rehearsal against that exact release candidate. Our public runbooks for <a href=\"/portfolio/drupal-11-pantheon-migration\">Pantheon</a> and Acquia document each step.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Readiness report.", "Contributed and custom code compatibility, PHP and database requirements, and a ranked list of blockers."],
+        ["Code remediation.", "Deprecated API replacements, patches upstreamed where possible and module substitutions where necessary."],
+        ["Release candidate.", "A single upgraded commit that every later environment is upgraded against."],
+        ["Verification and rollback.", "Content counts, smoke tests and a restore procedure rehearsed before go-live."]
+      ]},
+      {"type": "process", "heading": "Upgrade sequence", "steps": [
+        ["Audit", "Run Upgrade Status, review custom code and confirm platform PHP and database versions."],
+        ["Remediate", "Fix deprecations and resolve module blockers on a branch with automated tests."],
+        ["Rehearse", "Upgrade a production copy, run database updates and verify editorial workflows."],
+        ["Release", "Deploy the release candidate with backups, monitoring and an agreed rollback window."]
+      ]},
+      {"type": "faq", "heading": "Upgrade questions", "items": [
+        ["How long does a Drupal 10 to 11 upgrade take?", "It depends on custom code and module readiness. The readiness report gives a grounded estimate before any remediation starts."],
+        ["Do we need to change hosting?", "Not usually. Confirm your platform supports the PHP and database versions Drupal 11 requires; we check this in the audit."],
+        ["What if a module has no Drupal 11 release?", "We patch it, replace it with a maintained alternative, or move the functionality into a small custom module, and document the choice."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/drupal/drupal-11",
+    "title": "Drupal 11 Development",
+    "type": "service",
+    "area": "Drupal",
+    "summary": "New Drupal 11 platforms with structured authoring, accessible components and a dependency baseline that stays upgradeable.",
+    "technologies": ["Drupal", "Single Directory Components", "Layout Builder", "Paragraphs", "USWDS", "Playwright", "axe-core"],
+    "related": ["/services/drupal/drupal-development", "/services/cloud-devops/docker", "/services/hosting-support/security"],
+    "body": "<p>Drupal 11 brings Single Directory Components, recipes, a modern Symfony base and a faster release cadence. Starting fresh is the chance to adopt them properly rather than carrying forward old patterns.</p><p>We build on Drupal 11 with Composer-managed dependencies, configuration in version control, a component library whose schema documents every prop, and automated browser and accessibility tests running in CI. This site is an example: a Drupal 11 build using USWDS design tokens, Paragraphs, Layout Builder and Playwright with axe-core.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Platform foundation.", "Composer project, DDEV environment, configuration management and CI from the first commit."],
+        ["Component library.", "Single Directory Components with schema, Twig, CSS and JavaScript kept together."],
+        ["Authoring experience.", "Paragraph types, Layout Builder defaults and media library tuned to editorial tasks."],
+        ["Quality gates.", "Playwright journeys across viewports and axe-core accessibility checks on every pull request."]
+      ]},
+      {"type": "process", "heading": "From blank repository to launch", "steps": [
+        ["Foundation", "Repository, local environment, CI and deployment pipeline before feature work."],
+        ["Design system", "Tokens and core components agreed and built, then reused everywhere."],
+        ["Features", "Content types and pages delivered in increments, each with tests."],
+        ["Launch", "Performance, security and accessibility review followed by a rehearsed release."]
+      ]},
+      {"type": "faq", "heading": "Drupal 11 questions", "items": [
+        ["Can we use a design system like USWDS?", "Yes. We compile USWDS from source with your tokens and wrap its patterns as Drupal components."],
+        ["Is a decoupled front end required?", "No. Twig with Single Directory Components is fast and accessible. We recommend decoupling only when another channel needs the same content API."],
+        ["How do you keep Drupal 11 sites current?", "Automated dependency updates, a monthly maintenance window and tests that run before every deployment."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/drupal/multisite",
+    "title": "Drupal Multisite",
+    "type": "service",
+    "area": "Drupal",
+    "summary": "Run a fleet of Drupal sites on shared code with clear boundaries for data, configuration, releases and editorial ownership.",
+    "technologies": ["Drupal", "Docker", "Kubernetes", "Helm", "Amazon EKS", "Composer", "Drush"],
+    "related": ["/services/cloud-devops/kubernetes-eks", "/services/cloud-devops/infrastructure-automation", "/services/drupal/drupal-10-upgrade"],
+    "body": "<p>Multisite saves effort only when the boundaries are explicit. Each site needs its own database, files, configuration sync directory and release expectations, even when the codebase is shared.</p><p>We assess whether a true multisite, a distribution or separate installations fits best, then build the platform with site-to-database mapping checks, per-site configuration and deployments that update one site or all of them predictably. Our <a href=\"/portfolio/acquia-blt-multisite-to-aws-eks\">BLT to Amazon EKS reference architecture</a> shows one such design.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Topology decision.", "A documented comparison of multisite, distribution and separate installs for your portfolio."],
+        ["Site isolation.", "Per-site databases, files, settings and configuration sync directories with automated validation."],
+        ["Fleet operations.", "Scripts and pipelines to update, back up and verify one site or every site."],
+        ["Governance model.", "Who can change shared code, how sites request features and how releases are scheduled."]
+      ]},
+      {"type": "process", "heading": "Building a multisite platform", "steps": [
+        ["Assess", "Inventory sites, owners, traffic and divergence between codebases."],
+        ["Design", "Choose topology, hosting and the shared versus per-site boundary."],
+        ["Consolidate", "Bring sites onto the shared platform one at a time with rehearsed cutovers."],
+        ["Operate", "Fleet-wide updates, monitoring and a regular release train."]
+      ]},
+      {"type": "faq", "heading": "Multisite questions", "items": [
+        ["Does one site's failure affect the others?", "With shared code, a bad release can. That is why we stage releases and keep databases and files isolated per site."],
+        ["Can sites have different modules enabled?", "Yes, through per-site configuration, while the codebase stays shared."],
+        ["Can we run multisite on Kubernetes?", "Yes. Our reference architecture routes hostnames to site directories and validates the database mapping at startup."]
+      ]}
+    ]
+  }
+]

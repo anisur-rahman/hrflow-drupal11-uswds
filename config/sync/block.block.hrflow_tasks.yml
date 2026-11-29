@@ -1,0 +1,20 @@
+uuid: 3c06ace4-d871-4d27-b6cb-c28128f8ef5b
+langcode: en
+status: true
+dependencies:
+  theme:
+    - hrflow_uswds
+id: hrflow_tasks
+theme: hrflow_uswds
+region: tasks
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: ''
+  label_display: ''
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

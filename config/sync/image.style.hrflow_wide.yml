@@ -1,0 +1,15 @@
+uuid: 79a6fd2e-48b3-4f5a-959c-e3732e553ff8
+langcode: en
+status: true
+dependencies: {  }
+name: hrflow_wide
+label: 'Wide (1600 wide)'
+effects:
+  6a5fc15e-f917-40b8-b087-d4b0b6b1a09b:
+    uuid: 6a5fc15e-f917-40b8-b087-d4b0b6b1a09b
+    id: image_scale
+    weight: 0
+    data:
+      width: 1600
+      height: null
+      upscale: false

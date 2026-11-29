@@ -1,0 +1,26 @@
+uuid: 233e8189-8c23-4d59-997c-797af548d6eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero_image.field_anchor
+    - field.field.paragraph.hero_image.field_heading
+    - field.field.paragraph.hero_image.field_hrflow_image
+    - field.field.paragraph.hero_image.field_kicker
+    - field.field.paragraph.hero_image.field_primary_cta
+    - field.field.paragraph.hero_image.field_section_style
+    - field.field.paragraph.hero_image.field_section_text
+    - paragraphs.paragraphs_type.hero_image
+id: paragraph.hero_image.default
+targetEntityType: paragraph
+bundle: hero_image
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_hrflow_image: true
+  field_kicker: true
+  field_primary_cta: true
+  field_section_style: true
+  field_section_text: true

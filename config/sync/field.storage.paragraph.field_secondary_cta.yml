@@ -1,0 +1,19 @@
+uuid: ed81b9f1-3036-40c1-ac77-43caf2a452da
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_secondary_cta
+field_name: field_secondary_cta
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

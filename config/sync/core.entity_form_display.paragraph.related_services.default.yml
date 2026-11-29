@@ -1,0 +1,80 @@
+uuid: c876a6a0-9c23-4853-b834-3caf5489493b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.related_services.field_anchor
+    - field.field.paragraph.related_services.field_heading
+    - field.field.paragraph.related_services.field_items
+    - field.field.paragraph.related_services.field_kicker
+    - field.field.paragraph.related_services.field_primary_cta
+    - field.field.paragraph.related_services.field_section_style
+    - field.field.paragraph.related_services.field_section_text
+    - paragraphs.paragraphs_type.related_services
+  module:
+    - link
+    - text
+id: paragraph.related_services.default
+targetEntityType: paragraph
+bundle: related_services
+mode: default
+content:
+  field_anchor:
+    type: string_textfield
+    weight: 41
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_items:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_kicker:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_primary_cta:
+    type: link_default
+    weight: 20
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_section_style:
+    type: options_select
+    weight: 40
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_section_text:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

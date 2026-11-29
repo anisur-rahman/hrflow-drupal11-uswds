@@ -1,0 +1,50 @@
+uuid: 8b38374b-0b26-4408-9c47-0c6f94645082
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.page.body
+    - field.field.node.page.field_embedded_listing
+    - field.field.node.page.field_hrflow_image
+    - field.field.node.page.field_kicker
+    - field.field.node.page.field_primary_cta
+    - field.field.node.page.field_related_services
+    - field.field.node.page.field_sections
+    - field.field.node.page.field_seo_description
+    - field.field.node.page.field_summary
+    - field.field.node.page.field_technology_tags
+    - node.type.page
+  module:
+    - entity_reference_revisions
+    - text
+id: node.page.default
+targetEntityType: node
+bundle: page
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_embedded_listing: true
+  field_hrflow_image: true
+  field_kicker: true
+  field_primary_cta: true
+  field_related_services: true
+  field_seo_description: true
+  field_summary: true
+  field_technology_tags: true
+  links: true

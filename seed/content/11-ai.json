@@ -1,0 +1,173 @@
+[
+  {
+    "path": "/services/ai-engineering",
+    "title": "AI Engineering",
+    "type": "service",
+    "area": "AI Engineering",
+    "featured": true,
+    "summary": "Generative AI, retrieval, agents and machine learning built around a measurable task, an evaluation set and a human review path.",
+    "technologies": ["Python", "FastAPI", "Amazon Bedrock", "pgvector", "Ollama", "scikit-learn", "MLflow"],
+    "related": ["/services/software-development/python", "/services/cloud-devops/aws", "/services/drupal"],
+    "body": "<p>Useful AI starts with a narrow, valuable task and a way to tell whether the system is doing it well. We work from representative examples, write evaluation rubrics with the people who own the content, and carry those checks into release reviews and production monitoring.</p><p>Our AI engineering practice covers generative workflows, agentic automation with explicit limits, retrieval-augmented question answering over approved sources, classical machine learning and the MLOps needed to run models reliably. We work with hosted models such as Amazon Bedrock and with local models through Ollama when data cannot leave your environment.</p><h2>Principles we hold to</h2><ul><li>Answers cite their sources, and the system says so when sources do not cover a question.</li><li>Access controls are enforced before retrieval, not after generation.</li><li>Actions with external consequences need a human approval.</li><li>Model and prompt changes ship through the same review and testing as code.</li></ul>",
+    "sections": [
+      {"type": "service_grid", "kicker": "AI engineering services", "heading": "Choose where to start", "items": ["/services/ai-engineering/generative-ai", "/services/ai-engineering/agentic-ai", "/services/ai-engineering/rag-applications", "/services/ai-engineering/machine-learning", "/services/ai-engineering/mlops"]},
+      {"type": "process", "heading": "How an AI engagement runs", "steps": [
+        ["Frame the task", "Pick one workflow, define what a good result looks like and collect real examples."],
+        ["Evaluate first", "Build an evaluation set and a baseline before choosing models or tuning prompts."],
+        ["Build with guardrails", "Implement retrieval, tools and review steps with logging and access control."],
+        ["Operate", "Monitor quality, cost and latency, and re-run evaluations on every change."]
+      ]},
+      {"type": "faq", "heading": "AI questions we hear", "items": [
+        ["Will our data be used to train a vendor's model?", "Not with the configurations we recommend. We document data flows, use enterprise endpoints with training disabled, or run models locally."],
+        ["How do you stop the model from making things up?", "By retrieving approved sources, requiring citations, scoring answers against an evaluation set and abstaining when evidence is weak."],
+        ["Do we need a data science team to maintain this?", "No. We design for operation by a software team, with dashboards, alerts and documented evaluation runs."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/ai-engineering/generative-ai",
+    "title": "Generative AI",
+    "type": "service",
+    "area": "AI Engineering",
+    "summary": "Drafting, summarization, classification and structured extraction workflows with measured quality and a clear human review step.",
+    "technologies": ["Python", "Amazon Bedrock", "Ollama", "FastAPI", "TypeScript"],
+    "related": ["/services/ai-engineering/rag-applications", "/services/sharepoint-eforms/adobe-eforms", "/services/drupal/drupal-development"],
+    "body": "<p>Generative models are well suited to first drafts, summaries, classification and turning unstructured documents into structured records. They are poorly suited to unsupervised decisions. We design generation as one step in a workflow, with reviewers who see the source material next to the output and can correct it quickly.</p><p>Before choosing a model we measure candidates on your examples for accuracy, format compliance, latency and cost. Prompts, schemas and model versions are versioned and tested like code.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Task evaluation set.", "Representative inputs with expected outputs and a scoring rubric agreed with domain owners."],
+        ["Model comparison.", "Measured accuracy, latency and cost for candidate models on your data."],
+        ["Production workflow.", "Generation with structured output validation, retries and a reviewer interface."],
+        ["Editorial AI tools.", "Summarize, rewrite and translate assistance inside your CMS, with results reviewed before insertion."]
+      ]},
+      {"type": "process", "heading": "From prototype to workflow", "steps": [
+        ["Collect examples", "Gather real documents and the outputs a skilled person would produce."],
+        ["Compare", "Score models and prompts against the examples before building the interface."],
+        ["Integrate", "Add the workflow to the tools people already use, with review and audit logging."],
+        ["Monitor", "Track correction rates and re-evaluate when models or prompts change."]
+      ]},
+      {"type": "faq", "heading": "Generative AI questions", "items": [
+        ["Which model should we use?", "The one that meets your quality bar at acceptable cost on your examples. We measure rather than assume."],
+        ["Can generated text be published automatically?", "We recommend a human review step for anything public or consequential, and design the interface to make review fast."],
+        ["Can this run without sending data to the cloud?", "Yes. Local models through Ollama work for many summarization and classification tasks; we measure whether quality is sufficient."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/ai-engineering/agentic-ai",
+    "title": "Agentic AI",
+    "type": "service",
+    "area": "AI Engineering",
+    "summary": "Multi-step assistants that use tools within explicit limits, record every decision and hand consequential actions to a person.",
+    "technologies": ["Python", "TypeScript", "Amazon Bedrock", "FastAPI", "Node.js"],
+    "related": ["/services/ai-engineering/generative-ai", "/services/software-development/api-development", "/services/hosting-support/security"],
+    "body": "<p>An agent is a model that chooses which tools to call and in what order. That flexibility is useful for multi-step work such as triaging requests, gathering information across systems or preparing a draft for approval. It is also a security and reliability risk if the agent's permissions are broad.</p><p>We design agents with a narrow tool set, least-privilege credentials, capped steps and spending, full decision logs and a human approval step before anything leaves the system: sending messages, changing records or spending money.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Tool and permission design.", "A documented tool set, scoped credentials and data boundaries for each agent."],
+        ["Approval workflow.", "Queues and interfaces where people approve, edit or reject proposed actions."],
+        ["Observability.", "Traces of every model call and tool use, with cost and latency per run."],
+        ["Adversarial testing.", "Prompt-injection and misuse scenarios tested before release."]
+      ]},
+      {"type": "process", "heading": "Building a bounded agent", "steps": [
+        ["Map the workflow", "Write down each step a person takes today and where judgement is required."],
+        ["Limit the tools", "Expose only the operations needed, with read-only access wherever possible."],
+        ["Add approvals", "Route consequential actions to a person with the context needed to decide."],
+        ["Test misuse", "Run injection, escalation and runaway-loop scenarios before go-live."]
+      ]},
+      {"type": "faq", "heading": "Agentic AI questions", "items": [
+        ["Can an agent act fully autonomously?", "For low-risk, reversible actions it can. For anything external or costly we keep a person in the loop."],
+        ["How do you defend against prompt injection?", "We treat retrieved and user content as data, restrict tools, validate tool arguments and require approval for sensitive actions."],
+        ["How do we know what the agent did?", "Every run is traced: inputs, tool calls, outputs, approvals and cost, retained according to your policy."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/ai-engineering/rag-applications",
+    "title": "Retrieval-Augmented Generation (RAG)",
+    "type": "service",
+    "area": "AI Engineering",
+    "menu_title": "Retrieval-Augmented Generation (RAG)",
+    "summary": "Question answering over your approved documents with permission-aware retrieval, cited answers and evaluated abstention.",
+    "technologies": ["pgvector", "PostgreSQL", "Amazon Bedrock", "Ollama", "Python", "FastAPI", "Drupal"],
+    "related": ["/services/ai-engineering/generative-ai", "/services/drupal", "/services/sharepoint-eforms"],
+    "body": "<p>Retrieval-augmented generation answers questions from your own material instead of from a model's memory. Quality depends far more on retrieval than on the model: whether the right passages are found, whether they are current, and whether the user is allowed to see them.</p><p>We build ingestion pipelines that split documents by structure, keep page and section references, and index only published, approved versions. Retrieval is filtered by the user's permissions in the query itself. Answers cite the passages used, and the system declines to answer when the evidence score is too low.</p><p>Two of our public projects use this pattern: the <a href=\"/portfolio/hrflow-ai-knowledge-hub\">AI Knowledge Hub on AWS</a> and the <a href=\"/portfolio/ai-enabled-drupal-platform\">AI-enabled Drupal platform</a>.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Ingestion pipeline.", "Text extraction including scanned documents, structure-aware chunking and metadata for citations."],
+        ["Permission-aware retrieval.", "Vector and keyword search filtered by document status and the user's groups."],
+        ["Cited answers.", "Responses that link to the exact page or section used, with an explicit not-covered response."],
+        ["Retrieval evaluation.", "A test set of answerable, ambiguous and out-of-scope questions scored on every change."]
+      ]},
+      {"type": "process", "heading": "How we build RAG", "steps": [
+        ["Source audit", "Identify authoritative documents, owners, freshness and access rules."],
+        ["Index", "Extract, chunk and embed with references preserved; publish only approved versions."],
+        ["Evaluate retrieval", "Score whether the right passages are found before tuning the generation step."],
+        ["Release", "Ship with citations, abstention, feedback capture and monitoring."]
+      ]},
+      {"type": "faq", "heading": "RAG questions", "items": [
+        ["Do we need a separate vector database?", "Often not. PostgreSQL with pgvector handles many document collections and keeps permissions in one place."],
+        ["How do you handle documents that change?", "Updates trigger re-indexing of the changed document only, and retired versions are removed from retrieval."],
+        ["What happens when the documents do not answer the question?", "The system says the sources do not cover it, without calling the model to guess."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/ai-engineering/machine-learning",
+    "title": "Machine Learning",
+    "type": "service",
+    "area": "AI Engineering",
+    "summary": "Predictive models built against a defensible baseline, with leakage checks, segment-level error analysis and clear launch criteria.",
+    "technologies": ["Python", "scikit-learn", "FastAPI", "MLflow", "Docker", "PostgreSQL"],
+    "related": ["/services/ai-engineering/mlops", "/services/software-development/python", "/services/cloud-devops/aws"],
+    "body": "<p>Many prediction problems are solved well by classical machine learning: gradient-boosted trees, linear models and careful features. The hard parts are data quality, leakage between training and test data, and choosing thresholds that match the business cost of each kind of error.</p><p>We begin with the simplest credible baseline, split data the way production will see it, and analyse errors by segment before recommending launch. Models are served behind a typed API and tracked from the first experiment.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Problem framing.", "Target definition, decision threshold and the cost of false positives and negatives."],
+        ["Baseline and model.", "A simple baseline, an improved model and an honest comparison between them."],
+        ["Error analysis.", "Performance by segment, with known weaknesses documented."],
+        ["Serving API.", "A FastAPI service with input validation, model versioning and monitoring hooks."]
+      ]},
+      {"type": "process", "heading": "Model development", "steps": [
+        ["Frame", "Define the decision the model supports and how success will be measured."],
+        ["Baseline", "Establish a simple reference model and check data for leakage."],
+        ["Iterate", "Improve features and models with tracked experiments."],
+        ["Decide", "Review segment errors and agree launch thresholds with stakeholders."]
+      ]},
+      {"type": "faq", "heading": "Machine learning questions", "items": [
+        ["Do we have enough data?", "We check during framing. Sometimes a rules-based approach or a smaller scope is the better first step."],
+        ["Should we use a large language model instead?", "For structured tabular prediction, classical models are usually cheaper, faster and easier to explain."],
+        ["How do you explain predictions?", "Feature importance, partial dependence and example-based explanations, chosen for the audience."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/ai-engineering/mlops",
+    "title": "MLOps",
+    "type": "service",
+    "area": "AI Engineering",
+    "summary": "Versioned data, reproducible training, automated evaluation and accountable promotion of models between environments.",
+    "technologies": ["MLflow", "Docker", "GitHub Actions", "AWS", "Amazon S3", "Python"],
+    "related": ["/services/ai-engineering/machine-learning", "/services/cloud-devops/ci-cd", "/services/cloud-devops/docker"],
+    "body": "<p>A model that cannot be retrained, reproduced or rolled back is a liability. MLOps applies the habits of good software delivery to models: version everything, automate the checks, promote the same artifact through environments, and watch it once it is live.</p><p>We connect training runs to the data and code that produced them, gate promotion on evaluation results, package models in containers and deploy them with the same pipelines as the rest of your applications.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Experiment tracking.", "Runs, parameters, metrics and artifacts recorded and linked to commits."],
+        ["Training pipeline.", "Reproducible training in containers, triggered by data or code changes."],
+        ["Promotion gates.", "Automated evaluation that must pass before a model is registered or deployed."],
+        ["Monitoring.", "Input drift, prediction distribution and service health with alert thresholds."]
+      ]},
+      {"type": "process", "heading": "Putting models into operation", "steps": [
+        ["Track", "Record every experiment and its lineage."],
+        ["Automate", "Build training and evaluation pipelines in CI."],
+        ["Promote", "Register approved models and deploy the same artifact everywhere."],
+        ["Observe", "Monitor drift and retrain on a schedule or trigger."]
+      ]},
+      {"type": "faq", "heading": "MLOps questions", "items": [
+        ["Do we need a dedicated ML platform?", "Not at first. A registry, containers and your existing CI cover most needs; we add platform tooling when scale requires it."],
+        ["How do we roll back a bad model?", "Deploy the previous registered version, which the pipeline keeps available by design."],
+        ["Can this run on AWS?", "Yes. We use S3 for artifacts and ECS, EKS or Lambda for serving, depending on load and latency needs."]
+      ]}
+    ]
+  }
+]

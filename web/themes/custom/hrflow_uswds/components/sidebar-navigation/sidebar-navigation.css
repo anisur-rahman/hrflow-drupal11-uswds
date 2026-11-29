@@ -1,0 +1,7 @@
+.sidebar-nav__heading { margin: 0 0 1rem; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--hr-gray); }
+.sidebar-nav .usa-sidenav { border-bottom: 1px solid var(--hr-line); }
+.sidebar-nav .usa-sidenav__item { border-top: 1px solid var(--hr-line); }
+.sidebar-nav .usa-sidenav a:not(.usa-button) { padding: .7rem 0 .7rem 1rem; color: var(--hr-ink); }
+.sidebar-nav .usa-sidenav a:not(.usa-button):hover { background: var(--hr-light); color: var(--hr-black); }
+.sidebar-nav .usa-sidenav a:not(.usa-button).usa-current { color: var(--hr-black); font-weight: 800; }
+.sidebar-nav .usa-sidenav a:not(.usa-button).usa-current::after { background-color: var(--hr-ink); border-radius: 0; }

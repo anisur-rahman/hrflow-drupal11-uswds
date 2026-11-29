@@ -1,0 +1,24 @@
+uuid: fcc56c24-14e1-4317-aad7-514f0e62556d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hrflow_image
+    - media.type.image
+    - node.type.insight
+id: node.insight.field_hrflow_image
+field_name: field_hrflow_image
+entity_type: node
+bundle: insight
+label: 'Hero image'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

@@ -1,5 +1,13 @@
-<div class="section-action">
-  <h2>{{ title }}</h2>
-  {% if description|default('') %}<p>{{ description }}</p>{% endif %}
-  {% if action.url|default('') %}<a class="usa-button button-light" href="{{ action.url }}">{{ action.label }}</a>{% endif %}
+<div class="cta-band">
+  <div class="cta-band__text">
+    {% if kicker|default('') %}<p class="kicker">{{ kicker }}</p>{% endif %}
+    <h2 class="cta-band__title">{{ title }}</h2>
+    {% if description|default('') %}<p class="cta-band__description">{{ description }}</p>{% endif %}
+  </div>
+  {% if action.url|default('') or secondary.url|default('') %}
+    <div class="cta-band__actions">
+      {% if action.url|default('') %}<a class="usa-button button-light" href="{{ action.url }}">{{ action.label }}</a>{% endif %}
+      {% if secondary.url|default('') %}<a class="usa-button button-inverse" href="{{ secondary.url }}">{{ secondary.label }}</a>{% endif %}
+    </div>
+  {% endif %}
 </div>

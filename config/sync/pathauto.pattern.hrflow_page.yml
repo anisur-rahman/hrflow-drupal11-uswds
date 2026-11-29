@@ -1,0 +1,23 @@
+uuid: 93277d63-f0e4-46bd-8c56-fa3e6230764a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - node
+id: hrflow_page
+label: Pages
+type: 'canonical_entities:node'
+pattern: '/[node:title]'
+selection_criteria:
+  c89b119a-e55a-46ed-883c-79a7ab1df71d:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      page: page
+selection_logic: and
+weight: 0
+relationships: {  }

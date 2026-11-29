@@ -1,0 +1,25 @@
+uuid: 1327f63e-c3fe-426b-b1cc-2b88717225e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - hrflow_uswds
+id: hrflow_footer
+theme: hrflow_uswds
+region: footer
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: ''
+  label_display: ''
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: true
+visibility: {  }

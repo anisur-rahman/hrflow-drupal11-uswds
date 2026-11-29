@@ -1,0 +1,18 @@
+uuid: 4bd029f2-6021-436e-9cec-cbe6178f1cb4
+langcode: en
+status: true
+dependencies:
+  theme:
+    - hrflow_uswds
+id: hrflow_title
+theme: hrflow_uswds
+region: title
+weight: 0
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: ''
+  label_display: ''
+  provider: core
+visibility: {  }

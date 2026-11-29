@@ -1,0 +1,24 @@
+uuid: 86c3f8e1-1ce2-432a-ae12-a4c847c8d1bf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - node.type.project
+    - paragraphs.paragraphs_type.project_showcase
+id: paragraph.project_showcase.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: project_showcase
+label: Items
+description: 'Leave empty to show the automatic listing.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      project: project
+field_type: entity_reference

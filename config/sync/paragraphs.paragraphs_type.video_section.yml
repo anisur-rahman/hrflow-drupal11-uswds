@@ -1,0 +1,10 @@
+uuid: 6929d9d5-53d3-479a-8321-280c8f8e3f64
+langcode: en
+status: true
+dependencies: {  }
+id: video_section
+label: 'Video Section'
+icon_uuid: null
+icon_default: null
+description: 'Video with native controls and an optional transcript.'
+behavior_plugins: {  }

@@ -1,0 +1,23 @@
+uuid: 6300cade-b9b4-4af7-b580-7a5df35fb43d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_primary_cta
+    - node.type.landing
+  module:
+    - link
+id: node.landing.field_primary_cta
+field_name: field_primary_cta
+entity_type: node
+bundle: landing
+label: 'Primary action'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

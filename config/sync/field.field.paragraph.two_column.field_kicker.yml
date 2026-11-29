@@ -1,0 +1,19 @@
+uuid: 83d8741e-94f4-4d00-bf46-14a7a34ded33
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_kicker
+    - paragraphs.paragraphs_type.two_column
+id: paragraph.two_column.field_kicker
+field_name: field_kicker
+entity_type: paragraph
+bundle: two_column
+label: Eyebrow
+description: 'Short label above the heading.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

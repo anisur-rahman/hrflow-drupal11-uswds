@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Full pager rendered as USWDS pagination.
+ */
+#}
+{% if items %}
+  <nav class="usa-pagination" aria-label="Pagination">
+    <ul class="usa-pagination__list">
+      {% if items.previous %}
+        <li class="usa-pagination__item usa-pagination__arrow">
+          <a href="{{ items.previous.href }}" class="usa-pagination__link usa-pagination__previous-page" aria-label="Previous page" rel="prev"><span class="usa-pagination__link-text">Previous</span></a>
+        </li>
+      {% endif %}
+      {% for key, item in items.pages %}
+        <li class="usa-pagination__item usa-pagination__page-no">
+          <a href="{{ item.href }}" class="usa-pagination__button{{ current == key ? ' usa-current' : '' }}" aria-label="Page {{ key }}"{% if current == key %} aria-current="page"{% endif %}>{{ key }}</a>
+        </li>
+      {% endfor %}
+      {% if items.next %}
+        <li class="usa-pagination__item usa-pagination__arrow">
+          <a href="{{ items.next.href }}" class="usa-pagination__link usa-pagination__next-page" aria-label="Next page" rel="next"><span class="usa-pagination__link-text">Next</span></a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

@@ -1,0 +1,8 @@
+{% extends '@hrflow_uswds/paragraphs/paragraph.html.twig' %}
+{% block body %}
+  <dl class="statistic-grid reveal">
+    {% for statistic in statistics %}
+      <div><dt>{{ statistic.label }}</dt><dd>{{ statistic.value }}</dd></div>
+    {% endfor %}
+  </dl>
+{% endblock %}

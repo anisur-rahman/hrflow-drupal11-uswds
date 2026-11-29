@@ -1,0 +1,11 @@
+uuid: 3ef2d65d-be7e-4a91-a4ab-9e170e266857
+langcode: en
+status: true
+dependencies: {  }
+name: Insight
+type: insight
+description: 'An article, guide or field note.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

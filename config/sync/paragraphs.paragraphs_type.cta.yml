@@ -1,0 +1,10 @@
+uuid: f451715a-e0cf-41cf-99fa-ccf672b86520
+langcode: en
+status: true
+dependencies: {  }
+id: cta
+label: 'Call to Action'
+icon_uuid: null
+icon_default: null
+description: 'High-contrast band with primary and secondary actions.'
+behavior_plugins: {  }

@@ -1,0 +1,23 @@
+uuid: cc453aee-404a-4cbd-a962-897461d3d83b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_primary_cta
+    - paragraphs.paragraphs_type.hero_video
+  module:
+    - link
+id: paragraph.hero_video.field_primary_cta
+field_name: field_primary_cta
+entity_type: paragraph
+bundle: hero_video
+label: 'Primary action'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

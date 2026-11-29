@@ -1,0 +1,10 @@
+uuid: 87487f99-dbf9-42c7-9dfe-775cec6f8a6d
+langcode: en
+status: true
+dependencies: {  }
+id: service_grid
+label: 'Service Card Grid'
+icon_uuid: null
+icon_default: null
+description: 'Selected services, or featured services when empty.'
+behavior_plugins: {  }

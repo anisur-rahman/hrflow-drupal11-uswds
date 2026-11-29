@@ -1,3 +1,8 @@
-<ol class="usa-process-list">
-  {% for step in steps %}<li class="usa-process-list__item"><p>{{ step }}</p></li>{% endfor %}
+<ol class="usa-process-list process-timeline">
+  {% for step in steps %}
+    <li class="usa-process-list__item process-timeline__step">
+      <h3 class="usa-process-list__heading process-timeline__title">{{ step.title }}</h3>
+      {% if step.text|default('') %}<p class="process-timeline__text">{{ step.text }}</p>{% endif %}
+    </li>
+  {% endfor %}
 </ol>

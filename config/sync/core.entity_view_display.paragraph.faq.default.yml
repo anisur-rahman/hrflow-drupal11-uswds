@@ -1,0 +1,24 @@
+uuid: e54c3120-233c-4870-8153-9ce46ae0b6a2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.faq.field_anchor
+    - field.field.paragraph.faq.field_faq_items
+    - field.field.paragraph.faq.field_heading
+    - field.field.paragraph.faq.field_kicker
+    - field.field.paragraph.faq.field_section_style
+    - field.field.paragraph.faq.field_section_text
+    - paragraphs.paragraphs_type.faq
+id: paragraph.faq.default
+targetEntityType: paragraph
+bundle: faq
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_faq_items: true
+  field_heading: true
+  field_kicker: true
+  field_section_style: true
+  field_section_text: true

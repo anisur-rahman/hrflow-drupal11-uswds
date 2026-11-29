@@ -1,0 +1,10 @@
+uuid: 8e78b083-cbb2-49ce-9645-40bce6e2d9bf
+langcode: en
+status: true
+dependencies: {  }
+id: statistics
+label: Statistics
+icon_uuid: null
+icon_default: null
+description: 'Figures with labels. Use verifiable facts only.'
+behavior_plugins: {  }

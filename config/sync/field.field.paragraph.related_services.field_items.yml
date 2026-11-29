@@ -1,0 +1,24 @@
+uuid: 6014b10f-0fdd-410e-aa10-395e14784794
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - node.type.service
+    - paragraphs.paragraphs_type.related_services
+id: paragraph.related_services.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: related_services
+label: Items
+description: 'Leave empty to show the automatic listing.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      service: service
+field_type: entity_reference

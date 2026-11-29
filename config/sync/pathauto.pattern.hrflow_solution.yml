@@ -1,0 +1,23 @@
+uuid: 3f6a4cbc-b25b-46f6-a692-6a0b22d21276
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.solution
+  module:
+    - node
+id: hrflow_solution
+label: Solutions
+type: 'canonical_entities:node'
+pattern: '/solutions/[node:title]'
+selection_criteria:
+  79c4e4d0-2eda-4536-84c7-8133fa7d8299:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      solution: solution
+selection_logic: and
+weight: 0
+relationships: {  }

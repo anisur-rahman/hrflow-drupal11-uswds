@@ -1,0 +1,26 @@
+uuid: 588959f6-3dd8-4052-b53e-5c1930f8ee69
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.service_grid.field_anchor
+    - field.field.paragraph.service_grid.field_heading
+    - field.field.paragraph.service_grid.field_items
+    - field.field.paragraph.service_grid.field_kicker
+    - field.field.paragraph.service_grid.field_primary_cta
+    - field.field.paragraph.service_grid.field_section_style
+    - field.field.paragraph.service_grid.field_section_text
+    - paragraphs.paragraphs_type.service_grid
+id: paragraph.service_grid.default
+targetEntityType: paragraph
+bundle: service_grid
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_heading: true
+  field_items: true
+  field_kicker: true
+  field_primary_cta: true
+  field_section_style: true
+  field_section_text: true

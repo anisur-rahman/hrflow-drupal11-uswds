@@ -1,0 +1,24 @@
+uuid: 1f90d9b5-b318-498a-932f-16b4df497fc1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_related_services
+    - node.type.service
+    - node.type.solution
+id: node.solution.field_related_services
+field_name: field_related_services
+entity_type: node
+bundle: solution
+label: 'Related services'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      service: service
+field_type: entity_reference

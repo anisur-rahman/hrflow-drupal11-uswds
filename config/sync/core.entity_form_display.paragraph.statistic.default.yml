@@ -1,0 +1,32 @@
+uuid: d832955e-6f3a-4ba0-abb7-9413e46efa27
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.statistic.field_heading
+    - field.field.paragraph.statistic.field_statistic_value
+    - paragraphs.paragraphs_type.statistic
+id: paragraph.statistic.default
+targetEntityType: paragraph
+bundle: statistic
+mode: default
+content:
+  field_heading:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_statistic_value:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

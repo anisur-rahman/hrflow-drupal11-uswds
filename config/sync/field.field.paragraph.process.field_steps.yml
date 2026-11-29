@@ -1,0 +1,31 @@
+uuid: 7c14f981-6649-4a33-b761-7957c45d34bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_steps
+    - paragraphs.paragraphs_type.process
+    - paragraphs.paragraphs_type.process_step
+  module:
+    - entity_reference_revisions
+id: paragraph.process.field_steps
+field_name: field_steps
+entity_type: paragraph
+bundle: process
+label: Steps
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      process_step: process_step
+    negate: 0
+    target_bundles_drag_drop:
+      process_step:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

@@ -1,0 +1,172 @@
+[
+  {
+    "path": "/services/cloud-devops",
+    "title": "Cloud and DevOps",
+    "type": "service",
+    "area": "Cloud and DevOps",
+    "featured": true,
+    "summary": "Repeatable environments, reviewed infrastructure and release pipelines that promote one tested build all the way to production.",
+    "technologies": ["AWS", "Amazon EKS", "Kubernetes", "Docker", "Terraform", "GitHub Actions", "Helm"],
+    "related": ["/services/hosting-support", "/services/drupal/multisite", "/services/ai-engineering/mlops"],
+    "body": "<p>Reliable delivery is a set of habits: infrastructure described in code and reviewed like code, one build artifact promoted through every environment, and a recovery procedure the team has actually practised. We put those habits in place and leave your team able to keep them.</p><p>Our cloud and DevOps practice works mainly on AWS, with Kubernetes on Amazon EKS, containers on ECS Fargate, serverless functions on Lambda and infrastructure managed with Terraform. Pipelines run on GitHub Actions or the CI system you already use.</p><h2>Typical starting points</h2><ul><li>Deployments are manual, undocumented or depend on one person.</li><li>Environments drift because they were built by hand.</li><li>A move from a managed host such as Acquia to your own AWS account is planned.</li><li>Nobody is sure the backups restore.</li></ul>",
+    "sections": [
+      {"type": "service_grid", "kicker": "Cloud and DevOps services", "heading": "Choose where to start", "items": ["/services/cloud-devops/aws", "/services/cloud-devops/kubernetes-eks", "/services/cloud-devops/docker", "/services/cloud-devops/ci-cd", "/services/cloud-devops/infrastructure-automation"]},
+      {"type": "process", "heading": "How a platform engagement runs", "steps": [
+        ["Assess", "Map current environments, deployment steps, dependencies and recovery objectives."],
+        ["Codify", "Describe infrastructure and pipelines in code and bring them under review."],
+        ["Migrate", "Move workloads one at a time with rehearsed cutovers."],
+        ["Operate", "Hand over runbooks, alerts and a recovery drill your team has run."]
+      ]},
+      {"type": "faq", "heading": "Cloud and DevOps questions", "items": [
+        ["Do we need Kubernetes?", "Not always. For a few services, ECS Fargate or a managed platform is simpler. We recommend Kubernetes when the number of workloads or teams justifies it."],
+        ["Can you work in our existing AWS organization?", "Yes. We work within your accounts, guardrails and identity setup, using least-privilege roles."],
+        ["How do you keep cloud costs under control?", "Tagging, right-sizing, scaling policies and a monthly cost review are part of the operating model."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/cloud-devops/aws",
+    "title": "AWS Cloud",
+    "type": "service",
+    "area": "Cloud and DevOps",
+    "summary": "Well-structured AWS environments for web platforms, APIs and AI workloads, with identity, networking and cost designed in from the start.",
+    "technologies": ["AWS", "Amazon ECS", "AWS Lambda", "Amazon S3", "Terraform", "Amazon Bedrock"],
+    "related": ["/services/cloud-devops/infrastructure-automation", "/services/ai-engineering/rag-applications", "/services/hosting-support/security"],
+    "body": "<p>AWS offers several ways to run almost anything. We choose the simplest services that meet your availability, security and cost requirements, and document why, so the choice can be revisited as needs change.</p><p>A typical design separates accounts by environment, places workloads in private subnets behind a load balancer or API Gateway, uses managed databases with automated backups, and authenticates users with Cognito or your identity provider. Our <a href=\"/portfolio/hrflow-ai-knowledge-hub\">AI Knowledge Hub</a> is a public example built on ECS Fargate, Lambda, SQS, S3, RDS with pgvector, Bedrock and Cognito.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Reference architecture.", "Diagrams and decision records for compute, data, networking and identity."],
+        ["Account foundation.", "Environment separation, least-privilege roles, logging and budget alerts."],
+        ["Workload deployment.", "Terraform modules and pipelines for your applications and data stores."],
+        ["Operations handover.", "Dashboards, alarms, backup verification and cost reports."]
+      ]},
+      {"type": "process", "heading": "AWS engagement", "steps": [
+        ["Requirements", "Availability, data residency, compliance and budget constraints."],
+        ["Design", "Choose services and write decision records."],
+        ["Build", "Provision with Terraform through reviewed pull requests."],
+        ["Verify", "Load, failover and restore tests before production traffic."]
+      ]},
+      {"type": "faq", "heading": "AWS questions", "items": [
+        ["Serverless or containers?", "Serverless suits spiky, event-driven work; containers suit steady services and long-running processes. Many systems use both."],
+        ["Can we deploy AI models inside AWS?", "Yes. Amazon Bedrock provides managed models with enterprise data controls, and containers can host open models."],
+        ["Do you support GovCloud or regulated workloads?", "We design to your compliance requirements and work with your security team; formal authorization remains your organization's responsibility."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/cloud-devops/kubernetes-eks",
+    "title": "Kubernetes and Amazon EKS",
+    "type": "service",
+    "area": "Cloud and DevOps",
+    "summary": "Production Kubernetes on Amazon EKS with Helm-packaged applications, ingress, autoscaling, secrets handling and rehearsed upgrades.",
+    "technologies": ["Kubernetes", "Amazon EKS", "Helm", "Docker", "Terraform", "GitHub Actions"],
+    "related": ["/services/drupal/multisite", "/services/cloud-devops/docker", "/services/cloud-devops/ci-cd"],
+    "body": "<p>Kubernetes rewards teams that standardize. We provide one way to package an application, one way to expose it, one way to supply configuration and secrets, and one way to deploy, so that each new workload is routine.</p><p>On Amazon EKS we provision clusters with Terraform, package applications as Helm charts, configure ingress and TLS, set resource requests and autoscaling, and connect workloads to AWS services through IAM roles for service accounts rather than static keys. Cluster upgrades are rehearsed on a non-production cluster first.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Cluster foundation.", "EKS clusters, node groups, networking and add-ons defined in Terraform."],
+        ["Application charts.", "Helm charts with health checks, resource limits and environment values."],
+        ["Secure configuration.", "Secrets from AWS services, workload IAM roles and network policies."],
+        ["Upgrade runbook.", "A rehearsed procedure for Kubernetes version and add-on upgrades."]
+      ]},
+      {"type": "process", "heading": "From containers to cluster", "steps": [
+        ["Containerize", "Production-ready images with health endpoints and non-root users."],
+        ["Package", "Helm charts with values per environment."],
+        ["Deploy", "Pipelines that install, verify and roll back releases automatically."],
+        ["Harden", "Autoscaling, disruption budgets, policies and observability."]
+      ]},
+      {"type": "faq", "heading": "Kubernetes questions", "items": [
+        ["Can Drupal run well on Kubernetes?", "Yes, with shared file storage or object storage for uploads, a managed database, and cron and Drush run as Kubernetes jobs."],
+        ["Who manages the cluster after launch?", "Your team, with our runbooks, or us under a support agreement. Either way the procedures are written down."],
+        ["How do you test before touching AWS?", "We validate charts and smoke tests on a local kind cluster in CI before deploying to EKS."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/cloud-devops/docker",
+    "title": "Docker",
+    "type": "service",
+    "area": "Cloud and DevOps",
+    "summary": "Small, secure, reproducible container images and local environments that match production closely enough to trust.",
+    "technologies": ["Docker", "DDEV", "GitHub Actions"],
+    "related": ["/services/cloud-devops/kubernetes-eks", "/services/cloud-devops/ci-cd", "/services/software-development/api-development"],
+    "body": "<p>Containers make environments reproducible only when images are built carefully: pinned base images, multi-stage builds that leave compilers behind, non-root users, health checks and no secrets baked in.</p><p>We containerize applications in PHP, Python and Node.js, set up local development with Docker Compose or DDEV, and add image scanning and size budgets to the pipeline so images stay lean and patched.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Production images.", "Multi-stage Dockerfiles with pinned versions, non-root users and health checks."],
+        ["Local environments.", "Docker Compose or DDEV setups that new developers can start in minutes."],
+        ["Image pipeline.", "Builds, vulnerability scans and signed pushes to your registry."],
+        ["Runtime configuration.", "Twelve-factor settings through environment variables and mounted secrets."]
+      ]},
+      {"type": "process", "heading": "Containerization steps", "steps": [
+        ["Assess", "List runtime dependencies, file writes and external services."],
+        ["Build", "Write the image and a compose file, then test start-up and shutdown."],
+        ["Secure", "Scan, minimize and remove credentials from the image."],
+        ["Automate", "Build, tag and publish from CI on every merge."]
+      ]},
+      {"type": "faq", "heading": "Docker questions", "items": [
+        ["Do containers work on Apple Silicon Macs?", "Yes. We build multi-architecture images and test local environments on arm64 and amd64."],
+        ["Should the database run in a container?", "Locally, yes. In production we usually recommend a managed database service."],
+        ["How do you handle uploaded files?", "Through mounted volumes or object storage, never inside the image."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/cloud-devops/ci-cd",
+    "title": "CI/CD",
+    "type": "service",
+    "area": "Cloud and DevOps",
+    "summary": "Pipelines that test every change, build once, promote the same artifact through environments and make rollback routine.",
+    "technologies": ["GitHub Actions", "Docker", "Playwright", "axe-core", "PHPUnit", "pytest"],
+    "related": ["/services/cloud-devops/infrastructure-automation", "/services/hosting-support/maintenance", "/services/drupal/drupal-11"],
+    "body": "<p>A delivery pipeline should answer two questions for every change: is it safe to release, and can we undo it? We build pipelines that run unit, integration, browser and accessibility tests on every pull request, build a single versioned artifact, and promote that exact artifact from test to production with approvals where your process requires them.</p><p>Deployments record what was released and by whom. Rollback is a pipeline action, not an emergency procedure.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Pull request checks.", "Linting, unit tests, Playwright journeys and axe-core scans with clear failure output."],
+        ["Build once, promote.", "A single artifact identified by digest, deployed unchanged to each environment."],
+        ["Release controls.", "Environment approvals, deployment history and one-step rollback."],
+        ["Pipeline documentation.", "What each stage checks, how to add tests and how to recover a failed release."]
+      ]},
+      {"type": "process", "heading": "Building the pipeline", "steps": [
+        ["Map the release", "Write down today's steps, approvals and failure points."],
+        ["Automate checks", "Add fast tests first, then browser and accessibility tests."],
+        ["Promote artifacts", "Build once and deploy by digest to every environment."],
+        ["Practise rollback", "Roll back on purpose in staging until it is routine."]
+      ]},
+      {"type": "faq", "heading": "CI/CD questions", "items": [
+        ["We use GitLab or Azure DevOps. Can you help?", "Yes. The practices carry across CI systems; most of our public examples use GitHub Actions."],
+        ["How long should a pipeline take?", "Pull request feedback in under ten minutes is a good target; we parallelize and cache to get there."],
+        ["How do database changes fit in?", "Schema and configuration updates run as an explicit deployment step with a backup taken first."]
+      ]}
+    ]
+  },
+  {
+    "path": "/services/cloud-devops/infrastructure-automation",
+    "title": "Infrastructure Automation",
+    "type": "service",
+    "area": "Cloud and DevOps",
+    "summary": "Terraform modules, policy checks and drift detection so every environment can be rebuilt from reviewed code.",
+    "technologies": ["Terraform", "AWS", "GitHub Actions", "Helm"],
+    "related": ["/services/cloud-devops/aws", "/services/cloud-devops/ci-cd", "/services/hosting-support/security"],
+    "body": "<p>Infrastructure built by hand is hard to review, hard to reproduce and easy to change by accident. We describe networks, compute, databases, identity and DNS in Terraform, apply changes only through reviewed pull requests, and detect drift between code and reality on a schedule.</p><p>Where existing resources were created manually, we import them into state rather than rebuilding, so automation can be introduced without downtime.</p>",
+    "sections": [
+      {"type": "features", "kicker": "Deliverables", "heading": "What we deliver", "items": [
+        ["Reusable modules.", "Terraform modules for your common patterns, versioned and documented."],
+        ["Remote state.", "Encrypted, locked state with separate workspaces per environment."],
+        ["Plan in review.", "Pull requests show the planned change; applies run from the pipeline."],
+        ["Drift detection.", "Scheduled plans that alert when infrastructure no longer matches code."]
+      ]},
+      {"type": "process", "heading": "Introducing infrastructure as code", "steps": [
+        ["Inventory", "List existing resources and their owners."],
+        ["Import", "Bring resources under Terraform without recreating them."],
+        ["Modularize", "Extract repeated patterns into tested modules."],
+        ["Govern", "Require review and pipeline applies for every change."]
+      ]},
+      {"type": "faq", "heading": "Infrastructure automation questions", "items": [
+        ["Terraform or CloudFormation?", "Either works. We default to Terraform for multi-service and multi-cloud teams and follow your standard if you have one."],
+        ["Can developers still make quick changes?", "Yes, through small pull requests. Emergency changes are reconciled back into code immediately."],
+        ["How are secrets handled?", "Secrets live in a secrets manager and are referenced by Terraform, never stored in code or state outputs."]
+      ]}
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+uuid: dcafebb4-2d84-4a2f-86b0-4cc55db01468
+langcode: en
+status: false
+dependencies:
+  module:
+    - search
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: _nZjxxdypO6xrOAJkCYD81v0L7wh2zbCAVO7_C-UKIc
+id: hrflow_uswds_search_form_narrow
+theme: hrflow_uswds
+region: header
+weight: -4
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (narrow)'
+  label_display: '0'
+  provider: search
+  page_id: null
+visibility: {  }

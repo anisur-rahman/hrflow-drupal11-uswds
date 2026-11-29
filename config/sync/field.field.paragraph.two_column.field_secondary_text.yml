@@ -1,0 +1,22 @@
+uuid: 665d3f5e-5a01-4d82-ad62-6d5341aa7446
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_secondary_text
+    - paragraphs.paragraphs_type.two_column
+  module:
+    - text
+id: paragraph.two_column.field_secondary_text
+field_name: field_secondary_text
+entity_type: paragraph
+bundle: two_column
+label: 'Second column'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

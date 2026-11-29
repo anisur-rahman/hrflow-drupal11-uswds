@@ -1,0 +1,38 @@
+uuid: f17d28fc-12f9-4112-8167-a36d0d4e98b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.service.body
+    - field.field.node.service.field_featured
+    - field.field.node.service.field_hrflow_image
+    - field.field.node.service.field_kicker
+    - field.field.node.service.field_primary_cta
+    - field.field.node.service.field_related_services
+    - field.field.node.service.field_sections
+    - field.field.node.service.field_seo_description
+    - field.field.node.service.field_service_area
+    - field.field.node.service.field_summary
+    - field.field.node.service.field_technology_tags
+    - field.field.node.service.layout_builder__layout
+    - node.type.service
+id: node.service.teaser
+targetEntityType: node
+bundle: service
+mode: teaser
+content: {  }
+hidden:
+  body: true
+  field_featured: true
+  field_hrflow_image: true
+  field_kicker: true
+  field_primary_cta: true
+  field_related_services: true
+  field_sections: true
+  field_seo_description: true
+  field_service_area: true
+  field_summary: true
+  field_technology_tags: true
+  layout_builder__layout: true
+  links: true
